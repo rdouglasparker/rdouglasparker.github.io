@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Depreciation: Allocating the Cost of Property, Plant, and Equipment</title>
+<meta name="description" content="Detailed notes on depreciation concepts and methods: straight-line, SYD, declining balance, and units-of-production, with worked examples and practice.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+--purple: #4B2E83; --purple-dark: #341f5c; --gold: #C8A24A; --gold-light: #E8CF86;
+--ink: #232023; --paper: #fdfcfb; --panel: #f7f3ec; --rule: #e2d9c8; --grid: #8a8076;
+--muted: #5f5a56;
+--key-bg: #f3eef9; --watch: #9C4221; --watch-title: #7a3418; --watch-bg: #FBEAE2;
+--ex-bg: #fbf5e4; --good: #2E6B45; --good-bg: #E7F3EB; --link: #4B2E83; --visited: #5b3a9a;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 1.0625rem; line-height: 1.7; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 0.75rem; top: -4rem; z-index: 100; background: #fff; color: var(--purple-dark); font-family: 'Inter', system-ui, sans-serif; font-weight: 700; padding: 0.7rem 1.1rem; border: 3px solid var(--purple-dark); border-radius: 6px; text-decoration: none; }
+.skip-link:focus { top: 0.75rem; }
+:focus-visible { outline: 3px solid var(--purple-dark); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+main:focus { outline: none; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+a:visited { color: var(--visited); }
+a:hover { text-decoration-thickness: 0.16em; }
+
+.site-header { background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%); color: #fff; border-bottom: 6px solid var(--gold); }
+.header-inner { max-width: 70rem; margin: 0 auto; padding: 2.3rem 1.5rem 2rem; }
+.eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em; color: var(--gold-light); margin: 0 0 0.5rem; }
+.site-header h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; margin: 0 0 0.6rem; max-width: 52rem; }
+.header-sub { margin: 0; color: #ece6f6; font-family: 'Inter', system-ui, sans-serif; font-size: 1.05rem; line-height: 1.5; max-width: 42rem; }
+
+.layout { display: grid; grid-template-columns: 15rem minmax(0, 46rem); gap: 3rem; max-width: 70rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+.toc { align-self: start; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; font-family: 'Inter', system-ui, sans-serif; font-size: 0.92rem; line-height: 1.4; background: var(--panel); border: 1px solid var(--rule); border-top: 5px solid var(--gold); border-radius: 8px; padding: 0.9rem 1rem 1rem; }
+.toc-title { margin: 0 0 0.5rem; font-weight: 700; color: var(--purple-dark); }
+.toc ol { margin: 0; padding-left: 1.2rem; }
+.toc li { margin: 0.35rem 0; }
+main { min-width: 0; }
+
+h2, h3, h4 { font-family: 'Source Serif 4', Georgia, serif; color: var(--purple-dark); line-height: 1.3; }
+h2 { font-size: 1.65rem; margin: 3rem 0 0.9rem; padding-bottom: 0.4rem; border-bottom: 3px solid var(--gold); }
+main > section:first-child > h2:first-child { margin-top: 0; }
+h3 { font-size: 1.3rem; margin: 2.2rem 0 0.6rem; }
+h4 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; }
+p { margin: 0.8rem 0; }
+ul, ol { margin: 0.8rem 0; padding-left: 1.5rem; }
+li { margin: 0.35rem 0; }
+strong { color: var(--purple-dark); }
+code, .mono { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.92em; }
+
+.lede { font-size: 1.2rem; line-height: 1.6; }
+.note-small { font-family: 'Inter', system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); }
+
+.callout { font-family: 'Inter', system-ui, sans-serif; font-size: 0.98rem; line-height: 1.6; border-radius: 8px; border: 1px solid var(--rule); border-left-width: 7px; padding: 0.8rem 1.1rem 0.9rem; margin: 1.5rem 0; }
+.callout p { margin: 0.5rem 0; }
+.callout ul, .callout ol { margin: 0.5rem 0; }
+.callout-title { margin: 0 0 0.25rem !important; font-weight: 700; font-size: 1rem; }
+.callout.key { background: var(--key-bg); border-color: #d6c9ec; border-left-color: var(--purple); }
+.callout.key .callout-title { color: var(--purple-dark); }
+.callout.watch { background: var(--watch-bg); border-color: #efc7b6; border-left-color: var(--watch); }
+.callout.watch .callout-title { color: var(--watch-title); }
+.callout.example { background: var(--ex-bg); border-color: #ecdca8; border-left-color: var(--gold); }
+.callout.example .callout-title { color: #4a3a0c; }
+.callout.codif { background: #fff; border-color: var(--purple); border-left-color: var(--purple-dark); }
+.callout.codif .callout-title { color: var(--purple-dark); }
+.callout.codif ul { padding-left: 1.2rem; }
+.asc { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.86em; font-weight: 600; color: var(--purple-dark); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 0.05em 0.35em; white-space: nowrap; }
+.callout.global { background: #fff; border-color: var(--grid); border-left-color: var(--grid); }
+.callout.global .callout-title { color: var(--purple-dark); }
+
+.example-box { border: 1px solid var(--rule); border-top: 5px solid var(--purple); border-radius: 8px; background: #fff; padding: 0.4rem 1.2rem 1rem; margin: 1.8rem 0; }
+.example-box > h3, .example-box > h4 { margin-top: 1rem; }
+.example-box > h3:first-child { margin-top: 0.9rem; border: 0; }
+.facts { font-family: 'Inter', system-ui, sans-serif; font-size: 0.97rem; background: var(--panel); border-radius: 6px; padding: 0.7rem 1rem; margin: 0.8rem 0; }
+.facts p { margin: 0.35rem 0; }
+
+.table-scroll { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 26rem; border-top: 1px solid var(--grid); border-left: 1px solid var(--grid); font-family: 'Inter', system-ui, sans-serif; font-size: 0.92rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 700; color: var(--purple-dark); padding: 0 0 0.5rem; font-size: 0.98rem; }
+th, td { border: 0; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); padding: 0.45rem 0.65rem; vertical-align: top; text-align: left; }
+thead th { background: var(--panel); color: var(--purple-dark); }
+tbody th[scope="row"] { background: #fff; font-weight: 600; color: var(--ink); position: sticky; left: 0; z-index: 1; min-width: 9.5rem; }
+thead th:first-child { position: sticky; left: 0; z-index: 2; min-width: 9.5rem; }
+td.num, th.num { text-align: right; }
+td.num { white-space: nowrap; }
+tr.sub th, tr.sub td { background: var(--panel); font-weight: 700; }
+tr.plug th, tr.plug td { background: var(--ex-bg); font-weight: 700; box-shadow: inset 0 3px 0 var(--gold); }
+tr.step th { border-left: 6px solid var(--purple); }
+tr.plug th { border-left: 6px solid var(--gold); }
+table.compact { font-size: 0.88rem; min-width: 24rem; }
+table.je { min-width: 22rem; }
+table.je td.num { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; }
+table.je td.cr-acct { padding-left: 2.2rem; }
+table.je th.acct-col { width: 62%; }
+.je-wrap { margin: 1.1rem 0; }
+.je-date { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; margin: 0 0 0.3rem; color: var(--purple-dark); }
+
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 1.2rem 0; display: grid; gap: 0.7rem; }
+ol.steps > li { counter-increment: step; font-family: 'Inter', system-ui, sans-serif; font-size: 0.98rem; line-height: 1.55; margin: 0; padding: 0.7rem 1rem 0.8rem 3.5rem; background: #fff; border: 1px solid var(--rule); border-left: 6px solid var(--purple); border-radius: 8px; position: relative; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0.9rem; top: 0.6rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--purple); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+ol.steps > li:last-child { border-left-color: var(--gold); }
+ol.steps > li:last-child::before { background: var(--gold); color: var(--ink); }
+ol.steps strong { display: block; font-size: 1.02rem; }
+
+dl.glossary { font-family: 'Inter', system-ui, sans-serif; font-size: 0.96rem; line-height: 1.55; }
+dl.glossary dt { font-weight: 700; color: var(--purple-dark); margin-top: 0.9rem; }
+dl.glossary dd { margin: 0.1rem 0 0 0; }
+
+details { font-family: 'Inter', system-ui, sans-serif; font-size: 0.97rem; line-height: 1.6; border: 1px solid var(--grid); border-radius: 8px; background: #fff; margin: 0.9rem 0; }
+details > summary { cursor: pointer; font-weight: 700; color: var(--purple-dark); padding: 0.7rem 1rem; min-height: 2.75rem; }
+details[open] > summary { border-bottom: 1px solid var(--rule); }
+details > .answer { padding: 0.2rem 1rem 0.9rem; }
+.practice { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 0.2rem 1.2rem 0.9rem; margin: 1.2rem 0; }
+.practice h3, .practice h4 { margin-top: 1rem; }
+
+figure { margin: 1.5rem 0; }
+figcaption { font-family: 'Inter', system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; }
+svg text { font-family: 'Inter', system-ui, sans-serif; }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; padding: 0; list-style: none; }
+.pill-row li { margin: 0; font-family: 'Inter', system-ui, sans-serif; font-size: 0.9rem; font-weight: 600; background: var(--panel); border: 1px solid var(--grid); border-radius: 999px; padding: 0.2rem 0.8rem; }
+
+.next-box { font-family: 'Inter', system-ui, sans-serif; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1.2rem; margin-top: 2.5rem; }
+footer { font-family: 'Inter', system-ui, sans-serif; text-align: center; font-size: 0.88rem; color: var(--muted); padding: 1.5rem 1rem 2.5rem; border-top: 1px solid var(--rule); }
+
+@media (max-width: 62rem) {
+.layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 1.5rem; }
+.toc { position: static; max-height: none; }
+}
+@media (max-width: 30rem) {
+body { font-size: 1rem; }
+.header-inner { padding: 1.6rem 1rem 1.4rem; }
+.layout { padding-left: 1rem; padding-right: 1rem; }
+ol.steps > li { padding-left: 3.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+@media print {
+body { font-size: 11pt; }
+.skip-link, .toc { display: none; }
+.layout { display: block; padding: 0; }
+.site-header { background: #fff; color: #000; border-bottom: 3px solid #000; }
+.site-header h1, .header-sub, .eyebrow { color: #000; }
+.table-scroll { overflow: visible; }
+a { color: #000; }
+details > summary { list-style: none; }
+}
+</style>
+<style id="a11y-fixes">
+/* Accessibility fixes: visible keyboard focus, scrollable wide tables, and text colors adjusted to meet WCAG AA contrast. */
+:focus-visible { outline: 3px solid #341f5c !important; outline-offset: 2px !important; box-shadow: 0 0 0 5px #ffffff !important; }
+.a11y-scroll { overflow-x: auto; max-width: 100%; }
+.table-scroll, .a11y-scroll { position: relative; }
+.a11y-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+</style>
+<style id="print-pdf">
+.print-btn { font-family: 'Inter', system-ui, sans-serif; font-size: 0.98rem; font-weight: 700; color: #232023; background: #C8A24A; border: 2px solid #C8A24A; border-radius: 6px; padding: 0.55rem 1.1rem; min-height: 2.75rem; margin-top: 1.1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; }
+.print-btn:hover { background: #E8CF86; border-color: #E8CF86; }
+.print-btn:focus-visible { outline: 3px solid #fff !important; outline-offset: 2px !important; box-shadow: 0 0 0 6px #341f5c !important; }
+.print-only { display: none; }
+@page { size: letter; margin: 0.5in 0.55in 0.55in; }
+@media print {
+*, *::before, *::after { background: transparent !important; box-shadow: none !important; color: #000 !important; }
+html, body { background: #fff !important; }
+body, p, li, dd, dt, td, th, caption, .callout, .facts, details, table, .eyebrow, .header-sub, .note-small, .lede, ol.steps > li, dl.glossary { font-family: Georgia, 'Times New Roman', serif !important; }
+body { font-size: 10pt; line-height: 1.32; }
+.callout, .callout p, .callout li, .facts, .facts p, details, .answer, .answer p, .answer li, ol.steps > li, dl.glossary, dl.glossary dd, .note-small, .lede { font-size: 10pt !important; line-height: 1.32 !important; }
+.print-btn, .skip-link, .toc, .next-box, figure { display: none !important; }
+.site-header { border-bottom: 1.5pt solid #000; margin-bottom: 0.15in; }
+.header-inner { padding: 0 0 0.08in; max-width: none; }
+.eyebrow { font-size: 8.5pt; margin: 0 0 0.03in; font-weight: 400; }
+.site-header h1 { font-size: 16pt; margin: 0 0 0.03in; }
+.header-sub { font-size: 9.5pt; font-style: italic; }
+.layout { display: block; max-width: none; padding: 0; gap: 0; }
+main { max-width: none; }
+p { margin: 0.07in 0; }
+ul, ol { margin: 0.05in 0; padding-left: 0.25in; }
+li { margin: 0.02in 0; }
+h2 { font-size: 12.5pt; margin: 0.18in 0 0.05in; padding-bottom: 0.02in; border-bottom: 0.75pt solid #000; }
+main > section:first-child > h2:first-child { margin-top: 0; }
+h3 { font-size: 11pt; margin: 0.12in 0 0.04in; }
+h4 { font-size: 10pt; margin: 0.08in 0 0.03in; }
+h2, h3, h4, .callout-title, .je-date, caption, dt { break-after: avoid; page-break-after: avoid; }
+p, li, dd { orphans: 2; widows: 2; }
+strong { color: #000 !important; }
+.lede { font-size: 10pt; }
+.callout, .example-box, .facts, .practice, details { border: 0 !important; border-radius: 0; padding: 0 !important; margin: 0.07in 0 !important; }
+.callout { border-left: 2pt solid #000 !important; padding-left: 0.1in !important; }
+.callout-title { font-size: 10pt; margin: 0 !important; }
+.example-box > h3:first-child { margin-top: 0.1in; }
+.facts p { margin: 0.03in 0; font-style: italic; }
+ol.steps { gap: 0; margin: 0.05in 0; list-style: decimal; padding-left: 0.25in; }
+ol.steps > li { border: 0 !important; padding: 0 !important; margin: 0.03in 0; font-size: 10pt; }
+ol.steps > li::before { content: none !important; display: none !important; }
+ol.steps strong { display: inline; font-size: 10pt; }
+.asc { border: 0; padding: 0; font-size: 9pt; font-weight: 400; }
+.table-scroll { overflow: visible !important; margin: 0.05in 0 0.08in; }
+table { min-width: 0 !important; width: 100%; font-size: 8.5pt; line-height: 1.2; border-top: 0.5pt solid #000; border-left: 0; }
+caption { font-size: 9pt; padding: 0 0 0.03in; }
+th, td { padding: 0.025in 0.05in !important; border-right: 0 !important; border-bottom: 0.5pt solid #999 !important; }
+thead th { border-bottom: 0.75pt solid #000 !important; font-weight: 700; }
+tbody th[scope="row"] { font-weight: 400; min-width: 0; }
+thead th:first-child { min-width: 0; }
+tr.sub th, tr.sub td, tr.plug th, tr.plug td { font-weight: 700; border-top: 0.75pt solid #000 !important; }
+tr.step th, tr.plug th { border-left: 0 !important; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+tbody th[scope="row"], thead th:first-child { position: static !important; }
+.je-wrap { margin: 0.04in 0 0.06in; break-inside: avoid; page-break-inside: avoid; }
+.je-date { font-size: 9pt; margin: 0 0 0.02in; }
+table.je { width: 70%; }
+table.je td.cr-acct { padding-left: 0.3in !important; }
+footer { font-family: Georgia, 'Times New Roman', serif !important; }
+a { text-decoration: none; }
+a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; }
+details > summary { list-style: none; padding: 0 !important; min-height: 0; font-size: 0; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "Answer: "; font-size: 10pt; font-weight: 700; }
+details > .answer { padding: 0 !important; }
+.practice > h3 { font-size: 10pt; }
+dl.glossary dt { margin-top: 0.05in; }
+footer { border-top: 0.5pt solid #000; padding: 0.06in 0 0; margin-top: 0.1in; font-size: 8pt; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="header-inner">
+<p class="eyebrow">ACCT 351 · Intermediate Accounting I · Detailed Notes A</p>
+<h1>Depreciation: Allocating the Cost of Property, Plant, and Equipment</h1>
+<p class="header-sub">Why depreciation is allocation rather than valuation, and how straight-line, sum-of-the-years&rsquo;-digits, double-declining-balance, and units-of-production work.</p>
+<button type="button" class="print-btn" onclick="window.print()">Print or save as PDF</button>
+</div>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol><li><a href="#s-puzzle">A puzzle to start</a></li><li><a href="#s-codif">Where these rules live: the FASB Codification</a></li><li><a href="#s-alloc">Depreciation is allocation, not valuation</a></li><li><a href="#s-sl">Straight-line depreciation</a></li><li><a href="#s-activity">Activity-based depreciation: units of production</a></li><li><a href="#s-accel">Accelerated methods: sum-of-the-years&rsquo;-digits and declining balance</a></li><li><a href="#s-compare">Comparing the methods</a></li><li><a href="#s-mistakes">Common mistakes</a></li><li><a href="#s-practice">Practice with answers</a></li><li><a href="#s-map">Codification map</a></li><li><a href="#s-terms">Key terms</a></li></ol>
+</nav>
+<main id="main" tabindex="-1">
+
+<section>
+<h2 id="s-puzzle">A puzzle to start</h2>
+
+<p class="lede">Mountain Laurel Fabrication buys a CNC press for $360,000 and expects to use it for five years, after which it should sell for about $60,000. How much of that $360,000 should be expensed in the first year: $60,000, $100,000, $144,000, or $90,000? Every one of those answers is defensible under GAAP, depending on the method the company chooses.</p>
+<p>Once an asset is on the books, the accounting question shifts from <em>how much did it cost?</em> to <em>how should that cost reach the income statement?</em> The answer is <strong>depreciation</strong> for tangible assets, <strong>depletion</strong> for natural resources, and <strong>amortization</strong> for intangible assets. These notes cover the logic behind all three, then focus on the methods for calculating depreciation. Detailed Notes B adds partial years, disposals, groups of assets, depletion, and amortization.</p><div class="callout example"><p class="callout-title">About the examples</p><p>Every company in these notes is fictional. Amounts are kept round so you can focus on the reasoning.</p></div>
+</section>
+
+<section>
+<h2 id="s-codif">Where these rules live: the FASB Codification</h2>
+
+<p>Depreciation of property, plant, and equipment falls under <strong>Topic 360, Property, Plant, and Equipment</strong>, subtopic 360-10, section <strong>35, Subsequent Measurement</strong>. The Codification requires that the cost of a productive asset be allocated over its useful life in a systematic and rational way, but it does not pick the method for you. That choice is a judgment each company makes and then applies consistently.</p><div class="callout codif"><p class="callout-title">In the FASB Codification</p><ul><li><span class="asc">ASC 360-10-35-4</span>: the cost of a productive facility is one of the costs of the services it renders during its useful life, and it is allocated to the periods benefited using a systematic and rational pattern.</li><li><span class="asc">ASC 360-10-35-4 to 35-6</span>: depreciation accounting is a process of allocation, not of valuation; it does not aim to track the asset&rsquo;s market value.</li><li><span class="asc">ASC 250-10-45</span>: a change in depreciation method or estimate is applied prospectively (covered in Detailed Notes C).</li></ul></div>
+</section>
+
+<section>
+<h2 id="s-alloc">Depreciation is allocation, not valuation</h2>
+
+<p>Depreciation spreads an asset&rsquo;s cost across the periods that benefit from using it. This is the matching principle at work: the expense is recorded in the same periods as the revenue the asset helps produce. It is <strong>not</strong> an attempt to show what the asset is worth. A building may be rising in market value while the company is still recording depreciation, and that is perfectly consistent with GAAP.</p>
+<p>Three decisions are needed before any depreciation can be calculated:</p><div class="table-scroll"><table class="compact"><caption>The three inputs to every depreciation calculation</caption><thead><tr><th scope="col">Input</th><th scope="col">What it is</th><th scope="col">Who decides</th></tr></thead><tbody><tr><th scope="row">Cost (the depreciable asset base)</th><td>Everything capitalized when the asset was acquired</td><td>Set by the acquisition rules</td></tr><tr><th scope="row">Residual (salvage) value</th><td>The amount the company expects to recover when it disposes of the asset</td><td>Management estimate</td></tr><tr><th scope="row">Useful life</th><td>How long the asset will be used by this company, in years or in units of activity</td><td>Management estimate; may be shorter than the physical or legal life</td></tr></tbody></table></div><p>Cost minus residual value is the <strong>depreciable base</strong>. Land is never depreciated, because its useful life is considered unlimited. Depreciation is also not a cash event: it is a non-cash expense that reduces net income and the asset&rsquo;s carrying amount, not cash.</p><div class="callout watch"><p class="callout-title">Useful life is the company&rsquo;s life, not the asset&rsquo;s</p><p>If a company plans to trade in a delivery truck after four years, the truck&rsquo;s useful life <em>to that company</em> is four years, even if the truck could run for twelve. The residual value is then the expected trade-in price.</p></div><div class="callout key"><p class="callout-title">Depreciation is recorded with one entry</p><p>Each period the company debits <strong>Depreciation expense</strong> and credits <strong>Accumulated depreciation</strong>, a contra-asset account. The asset account keeps showing original cost. <em>Carrying amount</em> (book value) = cost &minus; accumulated depreciation.</p></div>
+</section>
+
+<section>
+<h2 id="s-sl">Straight-line depreciation</h2>
+
+<p>Straight-line is the simplest and most widely used method. It treats each year of the asset&rsquo;s life as equally valuable, so the depreciable base is divided evenly:</p>
+<p class="lede">Annual depreciation = (Cost &minus; Residual value) &divide; Useful life in years</p><div class="example-box"><h3>Mountain Laurel Fabrication: the CNC press</h3><div class="facts"><p>The press costs $360,000, has a residual value of $60,000, a five-year life, and is expected to produce 200,000 parts over that life. All the methods in these notes use these same facts.</p></div><div class="table-scroll"><table class="compact"><caption>Straight-line schedule</caption><thead><tr><th scope="col">Year</th><th scope="col" class="num">Depreciation expense</th><th scope="col" class="num">Accumulated depreciation</th><th scope="col" class="num">Carrying amount</th></tr></thead><tbody><tr><th scope="row">At purchase</th><td class="num"></td><td class="num"></td><td class="num">$360,000</td></tr><tr><th scope="row">Year 1</th><td class="num">$60,000</td><td class="num">$60,000</td><td class="num">$300,000</td></tr><tr><th scope="row">Year 2</th><td class="num">$60,000</td><td class="num">$120,000</td><td class="num">$240,000</td></tr><tr><th scope="row">Year 3</th><td class="num">$60,000</td><td class="num">$180,000</td><td class="num">$180,000</td></tr><tr><th scope="row">Year 4</th><td class="num">$60,000</td><td class="num">$240,000</td><td class="num">$120,000</td></tr><tr><th scope="row">Year 5</th><td class="num">$60,000</td><td class="num">$300,000</td><td class="num">$60,000</td></tr></tbody></table></div><p>($360,000 &minus; $60,000) &divide; 5 = <strong>$60,000</strong> per year. Notice the carrying amount ends at exactly the $60,000 residual value.</p><div class="je-wrap"><p class="je-date">Each year-end: record depreciation</p><div class="table-scroll"><table class="je compact"><caption class="sr-only">Journal entry: Each year-end: record depreciation</caption><thead><tr><th scope="col" class="acct-col">Account</th><th scope="col" class="num">Debit</th><th scope="col" class="num">Credit</th></tr></thead><tbody><tr><td>Depreciation expense</td><td class="num">60,000</td><td class="num"></td></tr><tr><td class="cr-acct">Accumulated depreciation</td><td class="num"></td><td class="num">60,000</td></tr></tbody></table></div></div></div><p>Straight-line fits assets whose benefit is spread fairly evenly over time, such as buildings, furniture, and office equipment. Its main weakness is that it ignores usage and the fact that many assets are more productive, and cheaper to maintain, when they are new.</p>
+</section>
+
+<section>
+<h2 id="s-activity">Activity-based depreciation: units of production</h2>
+
+<p>Activity-based methods tie depreciation to how much the asset is <em>used</em> rather than to how much time has passed. The asset&rsquo;s life is measured in units of output, miles driven, or machine hours, and each period&rsquo;s depreciation depends on that period&rsquo;s activity.</p>
+<p class="lede">Depreciation per unit = (Cost &minus; Residual value) &divide; Total expected units<br>Depreciation expense = Units used this period &times; Depreciation per unit</p><div class="example-box"><h3>Mountain Laurel Fabrication: units-of-production</h3><div class="facts"><p>The press is expected to make 200,000 parts in total. Actual output: 30,000, 50,000, 60,000, 40,000, and 20,000 parts in years 1 through 5.</p></div><p>Rate = $300,000 &divide; 200,000 = <strong>$1.50 per part</strong>.</p><div class="table-scroll"><table class="compact"><caption>Units-of-production schedule</caption><thead><tr><th scope="col">Year</th><th scope="col" class="num">Parts made</th><th scope="col" class="num">Depreciation expense</th><th scope="col" class="num">Carrying amount</th></tr></thead><tbody><tr><th scope="row">Year 1</th><td class="num">30,000</td><td class="num">$45,000</td><td class="num">$315,000</td></tr><tr><th scope="row">Year 2</th><td class="num">50,000</td><td class="num">$75,000</td><td class="num">$240,000</td></tr><tr><th scope="row">Year 3</th><td class="num">60,000</td><td class="num">$90,000</td><td class="num">$150,000</td></tr><tr><th scope="row">Year 4</th><td class="num">40,000</td><td class="num">$60,000</td><td class="num">$90,000</td></tr><tr><th scope="row">Year 5</th><td class="num">20,000</td><td class="num">$30,000</td><td class="num">$60,000</td></tr></tbody></table></div><div class="je-wrap"><p class="je-date">Year 1: record depreciation for 30,000 parts</p><div class="table-scroll"><table class="je compact"><caption class="sr-only">Journal entry: Year 1: record depreciation for 30,000 parts</caption><thead><tr><th scope="col" class="acct-col">Account</th><th scope="col" class="num">Debit</th><th scope="col" class="num">Credit</th></tr></thead><tbody><tr><td>Depreciation expense</td><td class="num">45,000</td><td class="num"></td></tr><tr><td class="cr-acct">Accumulated depreciation</td><td class="num"></td><td class="num">45,000</td></tr></tbody></table></div></div></div><p>This method matches cost to benefit very closely, but it is often impractical. A building has no natural measure of output, and even for machinery it may cost more to track activity every period than the information is worth. For that reason most companies use time-based methods. If actual activity falls short of the estimate, the asset may not reach its residual value by the end of its useful life, and the company must decide how to treat the shortfall (it is a change in estimate if the life is revised).</p>
+</section>
+
+<section>
+<h2 id="s-accel">Accelerated methods: sum-of-the-years&rsquo;-digits and declining balance</h2>
+
+<p>Accelerated methods record <strong>more depreciation early and less later</strong>. They are used when the asset is more productive early in life, or when repair costs rise as it ages, so that depreciation plus repairs stays roughly level. Total depreciation over the life is the same as under any other method; only the timing differs.</p>
+<h3>Sum-of-the-years&rsquo;-digits (SYD)</h3>
+<p>Multiply the depreciable base by a declining fraction. The denominator is the sum of the digits from 1 to the useful life (for five years: 1+2+3+4+5 = 15, or use n(n+1)/2). The numerator is the number of years of life remaining at the start of the year.</p><div class="table-scroll"><table class="compact"><caption>Mountain Laurel Fabrication: SYD fractions and depreciation</caption><thead><tr><th scope="col">Year</th><th scope="col">Fraction</th><th scope="col" class="num">Depreciable base</th><th scope="col" class="num">Depreciation expense</th></tr></thead><tbody><tr><th scope="row">Year 1</th><td>5/15</td><td class="num">$300,000</td><td class="num">$100,000</td></tr><tr><th scope="row">Year 2</th><td>4/15</td><td class="num">$300,000</td><td class="num">$80,000</td></tr><tr><th scope="row">Year 3</th><td>3/15</td><td class="num">$300,000</td><td class="num">$60,000</td></tr><tr><th scope="row">Year 4</th><td>2/15</td><td class="num">$300,000</td><td class="num">$40,000</td></tr><tr><th scope="row">Year 5</th><td>1/15</td><td class="num">$300,000</td><td class="num">$20,000</td></tr><tr class="plug"><th scope="row">Total</th><td></td><td class="num"></td><td class="num">$300,000</td></tr></tbody></table></div><h3>Declining-balance methods</h3>
+<p>Declining-balance methods multiply the asset&rsquo;s <strong>beginning-of-year carrying amount</strong> by a fixed rate. The most common is <strong>double-declining-balance (DDB)</strong>, whose rate is twice the straight-line rate (200%). Two features set it apart from every other method: <strong>residual value is ignored in the calculation</strong>, and depreciation <strong>cannot take the carrying amount below the residual value</strong>.</p><div class="example-box"><h3>Mountain Laurel Fabrication: DDB</h3><div class="facts"><p>Straight-line rate = 1 &divide; 5 = 20%. DDB rate = 2 &times; 20% = 40% of beginning carrying amount.</p></div><div class="table-scroll"><table class="compact"><caption>Double-declining-balance schedule</caption><thead><tr><th scope="col">Year</th><th scope="col" class="num">Beginning carrying amount</th><th scope="col">Calculation</th><th scope="col" class="num">Depreciation expense</th><th scope="col" class="num">Ending carrying amount</th></tr></thead><tbody><tr><th scope="row">Year 1</th><td class="num">$360,000</td><td>40% &times; $360,000</td><td class="num">$144,000</td><td class="num">$216,000</td></tr><tr><th scope="row">Year 2</th><td class="num">$216,000</td><td>40% &times; $216,000</td><td class="num">$86,400</td><td class="num">$129,600</td></tr><tr><th scope="row">Year 3</th><td class="num">$129,600</td><td>40% &times; $129,600</td><td class="num">$51,840</td><td class="num">$77,760</td></tr><tr><th scope="row">Year 4</th><td class="num">$77,760</td><td>Limited to reach residual</td><td class="num">$17,760</td><td class="num">$60,000</td></tr><tr><th scope="row">Year 5</th><td class="num">$60,000</td><td>Already at residual</td><td class="num">$0</td><td class="num">$60,000</td></tr></tbody></table></div><p>In year 4, 40% of $77,760 would be $31,104, but that would push the carrying amount below the $60,000 residual value. Depreciation is limited to $77,760 &minus; $60,000 = <strong>$17,760</strong>, and year 5 has none.</p></div><p>Other declining-balance rates exist, such as 150% declining balance (rate = 1.5 &divide; life) or a rate of 125%. The mechanics are identical; only the multiplier changes. Some companies begin with a declining-balance method and later switch to straight-line when it would give a larger deduction, but that switch is a change in method (see Detailed Notes C).</p>
+</section>
+
+<section>
+<h2 id="s-compare">Comparing the methods</h2>
+
+<p>All four methods depreciate exactly $300,000 over five years. They differ only in how that amount is distributed.</p><div class="table-scroll"><table class="compact"><caption>Depreciation by year under each method (Mountain Laurel Fabrication)</caption><thead><tr><th scope="col">Year</th><th scope="col" class="num">Straight-line</th><th scope="col" class="num">Sum-of-the-years&rsquo;-digits</th><th scope="col" class="num">Double-declining-balance</th><th scope="col" class="num">Units-of-production</th></tr></thead><tbody><tr><th scope="row">Year 1</th><td class="num">$60,000</td><td class="num">$100,000</td><td class="num">$144,000</td><td class="num">$45,000</td></tr><tr><th scope="row">Year 2</th><td class="num">$60,000</td><td class="num">$80,000</td><td class="num">$86,400</td><td class="num">$75,000</td></tr><tr><th scope="row">Year 3</th><td class="num">$60,000</td><td class="num">$60,000</td><td class="num">$51,840</td><td class="num">$90,000</td></tr><tr><th scope="row">Year 4</th><td class="num">$60,000</td><td class="num">$40,000</td><td class="num">$17,760</td><td class="num">$60,000</td></tr><tr><th scope="row">Year 5</th><td class="num">$60,000</td><td class="num">$20,000</td><td class="num">$0</td><td class="num">$30,000</td></tr><tr class="plug"><th scope="row">Total</th><td class="num">$300,000</td><td class="num">$300,000</td><td class="num">$300,000</td><td class="num">$300,000</td></tr></tbody></table></div><ul><li><strong>Straight-line</strong> produces the same expense every year.</li><li><strong>SYD and DDB</strong> front-load expense; DDB is the most aggressive.</li><li><strong>Units-of-production</strong> follows actual usage, so expense rises and falls with output.</li></ul>
+<p>Because early-year expense is higher under accelerated methods, net income is lower early and higher late compared with straight-line, and the asset&rsquo;s carrying amount falls faster. In the long run the cumulative depreciation is the same.</p><div class="callout watch"><p class="callout-title">Choosing a method</p><p>Companies pick the method that best mirrors how the asset&rsquo;s benefits are consumed, and then use it consistently. Financial statement users should check the depreciation policy note before comparing two companies, since identical assets can produce quite different income under different methods.</p></div>
+</section>
+
+<section>
+<h2 id="s-mistakes">Common mistakes</h2>
+
+<ul><li><strong>Using cost instead of depreciable base.</strong> Straight-line, SYD, and units-of-production all use cost minus residual value. DDB is the one method that starts from full carrying amount.</li><li><strong>Depreciating below residual value.</strong> In DDB, the last year&rsquo;s depreciation is a plug that stops at the residual value.</li><li><strong>Confusing carrying amount with market value.</strong> Depreciation never tries to measure value.</li><li><strong>Depreciating land.</strong> Land is not depreciated.</li><li><strong>Forgetting that SYD&rsquo;s numerator counts down.</strong> Year 1 uses n/sum, year 2 uses (n&minus;1)/sum, and so on.</li></ul>
+</section>
+
+<section>
+<h2 id="s-practice">Practice with answers</h2>
+
+<p>Try each problem on paper, then open the answer to check your work.</p><div class="practice"><h3>Problem 1: Straight-line and SYD</h3>Piedmont Print Shop buys a press for $95,000 with a $5,000 residual value and a six-year life. Find year-1 and year-2 depreciation under straight-line and under SYD.<details><summary>Show the answer</summary><div class="answer"><p>Depreciable base = $90,000. Straight-line: $90,000 &divide; 6 = <strong>$15,000</strong> each year. SYD denominator = 1+2+3+4+5+6 = 21. Year 1: 6/21 &times; $90,000 = <strong>$25,714</strong> (rounded). Year 2: 5/21 &times; $90,000 = <strong>$21,429</strong> (rounded).</p></div></details></div><div class="practice"><h3>Problem 2: Double-declining-balance</h3>Balsam Ridge Dairy buys a bottling line for $240,000 with a $30,000 residual value and a five-year life. Compute DDB depreciation for years 1 through 3, and then year 4 and 5 amounts.<details><summary>Show the answer</summary><div class="answer"><p>Rate = 2 &times; 20% = 40%. Year 1: $240,000 &times; 40% = <strong>$96,000</strong> (carrying amount $144,000). Year 2: $144,000 &times; 40% = <strong>$57,600</strong> ($86,400). Year 3: $86,400 &times; 40% = <strong>$34,560</strong> ($51,840). Year 4: 40% would give $20,736, but the limit is $51,840 &minus; $30,000 = $21,840, so the full <strong>$20,736</strong> is recorded ($31,104 carrying amount). Year 5: the limit is $31,104 &minus; $30,000 = <strong>$1,104</strong>, which brings the asset to residual value.</p></div></details></div><div class="practice"><h3>Problem 3: Units-of-production</h3>Tuckasegee Quarry Services buys a crusher for $420,000 with a $30,000 residual value, expecting 600,000 tons of output. It crushes 90,000 tons in year 1 and 140,000 in year 2. Find each year&rsquo;s depreciation and the year-2 carrying amount.<details><summary>Show the answer</summary><div class="answer"><p>Rate = $390,000 &divide; 600,000 = <strong>$0.65 per ton</strong>. Year 1: 90,000 &times; $0.65 = <strong>$58,500</strong>. Year 2: 140,000 &times; $0.65 = <strong>$91,000</strong>. Carrying amount after year 2 = $420,000 &minus; $149,500 = <strong>$270,500</strong>.</p></div></details></div>
+</section>
+
+<section>
+<h2 id="s-map">Codification map</h2>
+
+<div class="table-scroll"><table class="compact"><caption>Where to find the rules for depreciation methods</caption><thead><tr><th scope="col">Topic</th><th scope="col">Where to read it</th><th scope="col">In plain words</th></tr></thead><tbody><tr><th scope="row">Depreciation as allocation</th><td><span class="asc">ASC 360-10-35-4</span></td><td>Cost is allocated over the useful life in a systematic and rational way.</td></tr><tr><th scope="row">Residual value and useful life</th><td><span class="asc">ASC 360-10-35</span></td><td>Management estimates both and reviews them when circumstances change.</td></tr><tr><th scope="row">Changes in method or estimate</th><td><span class="asc">ASC 250-10-45</span></td><td>Applied prospectively; disclosure is required.</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="s-terms">Key terms</h2>
+
+<dl class="glossary"><dt>Depreciation</dt><dd>The systematic allocation of the cost of a tangible long-lived asset, less residual value, to the periods that benefit from its use.</dd><dt>Depreciable base</dt><dd>Cost minus residual value.</dd><dt>Residual (salvage) value</dt><dd>The estimated amount the company expects to recover when the asset is disposed of.</dd><dt>Useful life</dt><dd>The period over which, or the activity level at which, the company expects to use the asset.</dd><dt>Carrying amount</dt><dd>Cost minus accumulated depreciation; also called book value.</dd><dt>Accumulated depreciation</dt><dd>A contra-asset account holding total depreciation recorded to date.</dd><dt>Straight-line</dt><dd>Equal depreciation each period.</dd><dt>Sum-of-the-years&rsquo;-digits</dt><dd>An accelerated method multiplying the depreciable base by a declining fraction.</dd><dt>Declining-balance</dt><dd>An accelerated method applying a fixed rate to the beginning carrying amount.</dd><dt>Units-of-production</dt><dd>An activity-based method allocating cost by output or usage.</dd></dl>
+</section>
+
+<div class="next-box"><p><strong>Where to go next.</strong> Detailed Notes B covers partial-year depreciation, selling or retiring assets, group and composite depreciation, depletion, and amortization of intangibles.</p></div>
+
+</main>
+</div>
+<footer>Detailed Notes A: Depreciation Methods &middot; ACCT 351 &middot; Western Carolina University<br>All companies in these notes are fictional.</footer>
+<script>
+/* Progressive enhancements (the page works without them):
+1. Expand the answer boxes when printing, then restore them.
+2. Make a table wrapper keyboard-focusable only when the table is wider than the screen. */
+(function () {
+var opened = [];
+window.addEventListener('beforeprint', function () {
+opened = [];
+document.querySelectorAll('details:not([open])').forEach(function (d) { d.setAttribute('open', ''); opened.push(d); });
+});
+window.addEventListener('afterprint', function () {
+opened.forEach(function (d) { d.removeAttribute('open'); });
+opened = [];
+});
+var n = 0;
+function sizeScrollers() {
+document.querySelectorAll('.table-scroll').forEach(function (w) {
+var cap = w.querySelector('caption');
+if (w.scrollWidth > w.clientWidth + 1) {
+if (cap && !cap.id) { cap.id = 'tcap-' + (++n); }
+w.setAttribute('tabindex', '0');
+w.setAttribute('role', 'group');
+if (cap) { w.setAttribute('aria-labelledby', cap.id); }
+} else {
+w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-labelledby');
+}
+});
+}
+var t;
+window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(sizeScrollers, 150); });
+window.addEventListener('load', sizeScrollers);
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(sizeScrollers); }
+})();
+</script>
+<script id="a11y-fixes-js">
+/* Accessibility support: names for unlabeled form fields, scrollable wide tables, and screen-reader announcements of results. */
+(function () {
+var LIVE = !document.querySelector('[aria-live],[role="status"],[role="alert"]');
+function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+function hasName(el) {
+if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.getAttribute('title')) return true;
+if (el.id) { try { if (document.querySelector('label[for="' + CSS.escape(el.id) + '"]')) return true; } catch (e) {} }
+return !!el.closest('label');
+}
+function heading(el) {
+var box = el.closest('fieldset,[class*="block"],[class*="part"],[class*="card"],section,article,.example,.problem');
+while (box) {
+var h = box.querySelector('legend,caption,h2,h3,h4,h5,[class*="title"],[class*="label"],[class*="recap"]');
+if (h && txt(h)) return txt(h).slice(0, 80);
+box = box.parentElement ? box.parentElement.closest('fieldset,section,article,[class*="block"],[class*="part"]') : null;
+}
+return '';
+}
+function nameFor(el) {
+var bits = [], tr = el.closest('tr'), table = el.closest('table');
+var cap = table && table.querySelector('caption');
+var h = heading(el); if (h) bits.push(h); else if (cap && txt(cap)) bits.push(txt(cap).slice(0, 80));
+if (tr && table) {
+var cell = el.closest('td,th'), rows = Array.prototype.slice.call(table.rows), ri = rows.indexOf(tr);
+var rowHead = tr.querySelector('th[scope="row"]') || (tr.cells[0] && tr.cells[0] !== cell && !tr.cells[0].querySelector('input,select,textarea') ? tr.cells[0] : null);
+var head = table.tHead && table.tHead.rows.length ? table.tHead.rows[table.tHead.rows.length - 1] : (rows[0] && rows[0] !== tr && !rows[0].querySelector('input,select') ? rows[0] : null);
+var colHead = head && cell ? head.cells[cell.cellIndex] : null;
+var bodyIdx = table.tHead ? ri - table.tHead.rows.length + 1 : ri + (head ? 0 : 1);
+if (rowHead && txt(rowHead)) bits.push(txt(rowHead).slice(0, 80)); else bits.push('line ' + bodyIdx);
+if (colHead && txt(colHead)) bits.push(txt(colHead).slice(0, 40));
+else if (el.tagName === 'SELECT') bits.push('account');
+} else {
+var prev = el.previousElementSibling; if (prev && txt(prev)) bits.push(txt(prev).slice(0, 80));
+if (el.placeholder) bits.push(el.placeholder);
+}
+if (!bits.length) bits.push(el.tagName === 'SELECT' ? 'Choose an option' : 'Answer');
+return bits.join(', ');
+}
+function labelAll(root) {
+(root || document).querySelectorAll('input:not([type="hidden"]):not([type="button"]):not([type="submit"]),select,textarea').forEach(function (el) {
+if (!hasName(el)) el.setAttribute('aria-label', nameFor(el));
+});
+}
+function wrapTables() {
+document.querySelectorAll('table').forEach(function (t) {
+if (t.closest('.a11y-scroll')) return;
+var p = t.parentElement, s = p ? getComputedStyle(p) : null;
+if (s && /auto|scroll/.test(s.overflowX)) return;
+var avail = p ? p.clientWidth : 0;
+if (!avail || t.scrollWidth <= avail + 1) return;
+var w = document.createElement('div'); w.className = 'a11y-scroll';
+if (!t.querySelector('input,select,textarea,button,a[href]')) {
+w.setAttribute('role', 'region'); w.tabIndex = 0;
+var c = t.querySelector('caption'); w.setAttribute('aria-label', (c && txt(c)) || 'Table (scrolls sideways)');
+}
+p.insertBefore(w, t); w.appendChild(t);
+});
+}
+var live = null;
+if (LIVE) {
+live = document.createElement('div'); live.className = 'a11y-sr'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+document.body.appendChild(live);
+}
+var RESULT = /(score|result|feedback|status|summary|message|msg|grade|total|verdict|outcome)/i;
+var collecting = false, found = [];
+function say(msg) { if (!live || !msg) return; live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60); }
+var pending;
+var mo = new MutationObserver(function (muts) {
+clearTimeout(pending);
+pending = setTimeout(function () { labelAll(); wrapTables(); }, 50);
+if (!collecting) return;
+muts.forEach(function (m) {
+var n = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+while (n && n !== document.body) {
+if (n === live) return;
+if (RESULT.test((n.id || '') + ' ' + (typeof n.className === 'string' ? n.className : ''))) { if (found.indexOf(n) < 0) found.push(n); return; }
+n = n.parentElement;
+}
+});
+});
+function start() {
+labelAll(); wrapTables();
+mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+document.addEventListener('click', function (e) {
+if (!live || !e.target.closest('button')) return;
+collecting = true; found = [];
+setTimeout(function () {
+collecting = false;
+var msg = found.map(txt).filter(Boolean).join(' ').slice(0, 300);
+say(msg);
+}, 400);
+}, true);
+var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(wrapTables, 150); });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>

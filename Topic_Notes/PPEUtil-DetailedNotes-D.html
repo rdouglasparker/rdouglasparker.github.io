@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impairment of Long-Lived Assets, Intangibles, and Goodwill</title>
+<meta name="description" content="Detailed notes on impairment of long-lived assets, assets held for sale, indefinite-life intangibles, goodwill, and the IFRS comparison.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+--purple: #4B2E83; --purple-dark: #341f5c; --gold: #C8A24A; --gold-light: #E8CF86;
+--ink: #232023; --paper: #fdfcfb; --panel: #f7f3ec; --rule: #e2d9c8; --grid: #8a8076;
+--muted: #5f5a56;
+--key-bg: #f3eef9; --watch: #9C4221; --watch-title: #7a3418; --watch-bg: #FBEAE2;
+--ex-bg: #fbf5e4; --good: #2E6B45; --good-bg: #E7F3EB; --link: #4B2E83; --visited: #5b3a9a;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 1.0625rem; line-height: 1.7; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 0.75rem; top: -4rem; z-index: 100; background: #fff; color: var(--purple-dark); font-family: 'Inter', system-ui, sans-serif; font-weight: 700; padding: 0.7rem 1.1rem; border: 3px solid var(--purple-dark); border-radius: 6px; text-decoration: none; }
+.skip-link:focus { top: 0.75rem; }
+:focus-visible { outline: 3px solid var(--purple-dark); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+main:focus { outline: none; }
+a { color: var(--link); text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 0.08em; }
+a:visited { color: var(--visited); }
+a:hover { text-decoration-thickness: 0.16em; }
+
+.site-header { background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%); color: #fff; border-bottom: 6px solid var(--gold); }
+.header-inner { max-width: 70rem; margin: 0 auto; padding: 2.3rem 1.5rem 2rem; }
+.eyebrow { font-family: 'Inter', system-ui, sans-serif; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em; color: var(--gold-light); margin: 0 0 0.5rem; }
+.site-header h1 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.2; margin: 0 0 0.6rem; max-width: 52rem; }
+.header-sub { margin: 0; color: #ece6f6; font-family: 'Inter', system-ui, sans-serif; font-size: 1.05rem; line-height: 1.5; max-width: 42rem; }
+
+.layout { display: grid; grid-template-columns: 15rem minmax(0, 46rem); gap: 3rem; max-width: 70rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+.toc { align-self: start; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; font-family: 'Inter', system-ui, sans-serif; font-size: 0.92rem; line-height: 1.4; background: var(--panel); border: 1px solid var(--rule); border-top: 5px solid var(--gold); border-radius: 8px; padding: 0.9rem 1rem 1rem; }
+.toc-title { margin: 0 0 0.5rem; font-weight: 700; color: var(--purple-dark); }
+.toc ol { margin: 0; padding-left: 1.2rem; }
+.toc li { margin: 0.35rem 0; }
+main { min-width: 0; }
+
+h2, h3, h4 { font-family: 'Source Serif 4', Georgia, serif; color: var(--purple-dark); line-height: 1.3; }
+h2 { font-size: 1.65rem; margin: 3rem 0 0.9rem; padding-bottom: 0.4rem; border-bottom: 3px solid var(--gold); }
+main > section:first-child > h2:first-child { margin-top: 0; }
+h3 { font-size: 1.3rem; margin: 2.2rem 0 0.6rem; }
+h4 { font-size: 1.1rem; margin: 1.6rem 0 0.4rem; }
+p { margin: 0.8rem 0; }
+ul, ol { margin: 0.8rem 0; padding-left: 1.5rem; }
+li { margin: 0.35rem 0; }
+strong { color: var(--purple-dark); }
+code, .mono { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.92em; }
+
+.lede { font-size: 1.2rem; line-height: 1.6; }
+.note-small { font-family: 'Inter', system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); }
+
+.callout { font-family: 'Inter', system-ui, sans-serif; font-size: 0.98rem; line-height: 1.6; border-radius: 8px; border: 1px solid var(--rule); border-left-width: 7px; padding: 0.8rem 1.1rem 0.9rem; margin: 1.5rem 0; }
+.callout p { margin: 0.5rem 0; }
+.callout ul, .callout ol { margin: 0.5rem 0; }
+.callout-title { margin: 0 0 0.25rem !important; font-weight: 700; font-size: 1rem; }
+.callout.key { background: var(--key-bg); border-color: #d6c9ec; border-left-color: var(--purple); }
+.callout.key .callout-title { color: var(--purple-dark); }
+.callout.watch { background: var(--watch-bg); border-color: #efc7b6; border-left-color: var(--watch); }
+.callout.watch .callout-title { color: var(--watch-title); }
+.callout.example { background: var(--ex-bg); border-color: #ecdca8; border-left-color: var(--gold); }
+.callout.example .callout-title { color: #4a3a0c; }
+.callout.codif { background: #fff; border-color: var(--purple); border-left-color: var(--purple-dark); }
+.callout.codif .callout-title { color: var(--purple-dark); }
+.callout.codif ul { padding-left: 1.2rem; }
+.asc { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.86em; font-weight: 600; color: var(--purple-dark); background: var(--panel); border: 1px solid var(--rule); border-radius: 4px; padding: 0.05em 0.35em; white-space: nowrap; }
+.callout.global { background: #fff; border-color: var(--grid); border-left-color: var(--grid); }
+.callout.global .callout-title { color: var(--purple-dark); }
+
+.example-box { border: 1px solid var(--rule); border-top: 5px solid var(--purple); border-radius: 8px; background: #fff; padding: 0.4rem 1.2rem 1rem; margin: 1.8rem 0; }
+.example-box > h3, .example-box > h4 { margin-top: 1rem; }
+.example-box > h3:first-child { margin-top: 0.9rem; border: 0; }
+.facts { font-family: 'Inter', system-ui, sans-serif; font-size: 0.97rem; background: var(--panel); border-radius: 6px; padding: 0.7rem 1rem; margin: 0.8rem 0; }
+.facts p { margin: 0.35rem 0; }
+
+.table-scroll { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 26rem; border-top: 1px solid var(--grid); border-left: 1px solid var(--grid); font-family: 'Inter', system-ui, sans-serif; font-size: 0.92rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 700; color: var(--purple-dark); padding: 0 0 0.5rem; font-size: 0.98rem; }
+th, td { border: 0; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); padding: 0.45rem 0.65rem; vertical-align: top; text-align: left; }
+thead th { background: var(--panel); color: var(--purple-dark); }
+tbody th[scope="row"] { background: #fff; font-weight: 600; color: var(--ink); position: sticky; left: 0; z-index: 1; min-width: 9.5rem; }
+thead th:first-child { position: sticky; left: 0; z-index: 2; min-width: 9.5rem; }
+td.num, th.num { text-align: right; }
+td.num { white-space: nowrap; }
+tr.sub th, tr.sub td { background: var(--panel); font-weight: 700; }
+tr.plug th, tr.plug td { background: var(--ex-bg); font-weight: 700; box-shadow: inset 0 3px 0 var(--gold); }
+tr.step th { border-left: 6px solid var(--purple); }
+tr.plug th { border-left: 6px solid var(--gold); }
+table.compact { font-size: 0.88rem; min-width: 24rem; }
+table.je { min-width: 22rem; }
+table.je td.num { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; }
+table.je td.cr-acct { padding-left: 2.2rem; }
+table.je th.acct-col { width: 62%; }
+.je-wrap { margin: 1.1rem 0; }
+.je-date { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; margin: 0 0 0.3rem; color: var(--purple-dark); }
+
+ol.steps { list-style: none; counter-reset: step; padding: 0; margin: 1.2rem 0; display: grid; gap: 0.7rem; }
+ol.steps > li { counter-increment: step; font-family: 'Inter', system-ui, sans-serif; font-size: 0.98rem; line-height: 1.55; margin: 0; padding: 0.7rem 1rem 0.8rem 3.5rem; background: #fff; border: 1px solid var(--rule); border-left: 6px solid var(--purple); border-radius: 8px; position: relative; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0.9rem; top: 0.6rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--purple); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+ol.steps > li:last-child { border-left-color: var(--gold); }
+ol.steps > li:last-child::before { background: var(--gold); color: var(--ink); }
+ol.steps strong { display: block; font-size: 1.02rem; }
+
+dl.glossary { font-family: 'Inter', system-ui, sans-serif; font-size: 0.96rem; line-height: 1.55; }
+dl.glossary dt { font-weight: 700; color: var(--purple-dark); margin-top: 0.9rem; }
+dl.glossary dd { margin: 0.1rem 0 0 0; }
+
+details { font-family: 'Inter', system-ui, sans-serif; font-size: 0.97rem; line-height: 1.6; border: 1px solid var(--grid); border-radius: 8px; background: #fff; margin: 0.9rem 0; }
+details > summary { cursor: pointer; font-weight: 700; color: var(--purple-dark); padding: 0.7rem 1rem; min-height: 2.75rem; }
+details[open] > summary { border-bottom: 1px solid var(--rule); }
+details > .answer { padding: 0.2rem 1rem 0.9rem; }
+.practice { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 0.2rem 1.2rem 0.9rem; margin: 1.2rem 0; }
+.practice h3, .practice h4 { margin-top: 1rem; }
+
+figure { margin: 1.5rem 0; }
+figcaption { font-family: 'Inter', system-ui, sans-serif; font-size: 0.9rem; color: var(--muted); margin-top: 0.4rem; }
+svg text { font-family: 'Inter', system-ui, sans-serif; }
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; padding: 0; list-style: none; }
+.pill-row li { margin: 0; font-family: 'Inter', system-ui, sans-serif; font-size: 0.9rem; font-weight: 600; background: var(--panel); border: 1px solid var(--grid); border-radius: 999px; padding: 0.2rem 0.8rem; }
+
+.next-box { font-family: 'Inter', system-ui, sans-serif; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1.2rem; margin-top: 2.5rem; }
+footer { font-family: 'Inter', system-ui, sans-serif; text-align: center; font-size: 0.88rem; color: var(--muted); padding: 1.5rem 1rem 2.5rem; border-top: 1px solid var(--rule); }
+
+@media (max-width: 62rem) {
+.layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding-top: 1.5rem; }
+.toc { position: static; max-height: none; }
+}
+@media (max-width: 30rem) {
+body { font-size: 1rem; }
+.header-inner { padding: 1.6rem 1rem 1.4rem; }
+.layout { padding-left: 1rem; padding-right: 1rem; }
+ol.steps > li { padding-left: 3.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+@media print {
+body { font-size: 11pt; }
+.skip-link, .toc { display: none; }
+.layout { display: block; padding: 0; }
+.site-header { background: #fff; color: #000; border-bottom: 3px solid #000; }
+.site-header h1, .header-sub, .eyebrow { color: #000; }
+.table-scroll { overflow: visible; }
+a { color: #000; }
+details > summary { list-style: none; }
+}
+</style>
+<style id="a11y-fixes">
+/* Accessibility fixes: visible keyboard focus, scrollable wide tables, and text colors adjusted to meet WCAG AA contrast. */
+:focus-visible { outline: 3px solid #341f5c !important; outline-offset: 2px !important; box-shadow: 0 0 0 5px #ffffff !important; }
+.a11y-scroll { overflow-x: auto; max-width: 100%; }
+.table-scroll, .a11y-scroll { position: relative; }
+.a11y-sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+</style>
+<style id="print-pdf">
+.print-btn { font-family: 'Inter', system-ui, sans-serif; font-size: 0.98rem; font-weight: 700; color: #232023; background: #C8A24A; border: 2px solid #C8A24A; border-radius: 6px; padding: 0.55rem 1.1rem; min-height: 2.75rem; margin-top: 1.1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; }
+.print-btn:hover { background: #E8CF86; border-color: #E8CF86; }
+.print-btn:focus-visible { outline: 3px solid #fff !important; outline-offset: 2px !important; box-shadow: 0 0 0 6px #341f5c !important; }
+.print-only { display: none; }
+@page { size: letter; margin: 0.5in 0.55in 0.55in; }
+@media print {
+*, *::before, *::after { background: transparent !important; box-shadow: none !important; color: #000 !important; }
+html, body { background: #fff !important; }
+body, p, li, dd, dt, td, th, caption, .callout, .facts, details, table, .eyebrow, .header-sub, .note-small, .lede, ol.steps > li, dl.glossary { font-family: Georgia, 'Times New Roman', serif !important; }
+body { font-size: 10pt; line-height: 1.32; }
+.callout, .callout p, .callout li, .facts, .facts p, details, .answer, .answer p, .answer li, ol.steps > li, dl.glossary, dl.glossary dd, .note-small, .lede { font-size: 10pt !important; line-height: 1.32 !important; }
+.print-btn, .skip-link, .toc, .next-box, figure { display: none !important; }
+.site-header { border-bottom: 1.5pt solid #000; margin-bottom: 0.15in; }
+.header-inner { padding: 0 0 0.08in; max-width: none; }
+.eyebrow { font-size: 8.5pt; margin: 0 0 0.03in; font-weight: 400; }
+.site-header h1 { font-size: 16pt; margin: 0 0 0.03in; }
+.header-sub { font-size: 9.5pt; font-style: italic; }
+.layout { display: block; max-width: none; padding: 0; gap: 0; }
+main { max-width: none; }
+p { margin: 0.07in 0; }
+ul, ol { margin: 0.05in 0; padding-left: 0.25in; }
+li { margin: 0.02in 0; }
+h2 { font-size: 12.5pt; margin: 0.18in 0 0.05in; padding-bottom: 0.02in; border-bottom: 0.75pt solid #000; }
+main > section:first-child > h2:first-child { margin-top: 0; }
+h3 { font-size: 11pt; margin: 0.12in 0 0.04in; }
+h4 { font-size: 10pt; margin: 0.08in 0 0.03in; }
+h2, h3, h4, .callout-title, .je-date, caption, dt { break-after: avoid; page-break-after: avoid; }
+p, li, dd { orphans: 2; widows: 2; }
+strong { color: #000 !important; }
+.lede { font-size: 10pt; }
+.callout, .example-box, .facts, .practice, details { border: 0 !important; border-radius: 0; padding: 0 !important; margin: 0.07in 0 !important; }
+.callout { border-left: 2pt solid #000 !important; padding-left: 0.1in !important; }
+.callout-title { font-size: 10pt; margin: 0 !important; }
+.example-box > h3:first-child { margin-top: 0.1in; }
+.facts p { margin: 0.03in 0; font-style: italic; }
+ol.steps { gap: 0; margin: 0.05in 0; list-style: decimal; padding-left: 0.25in; }
+ol.steps > li { border: 0 !important; padding: 0 !important; margin: 0.03in 0; font-size: 10pt; }
+ol.steps > li::before { content: none !important; display: none !important; }
+ol.steps strong { display: inline; font-size: 10pt; }
+.asc { border: 0; padding: 0; font-size: 9pt; font-weight: 400; }
+.table-scroll { overflow: visible !important; margin: 0.05in 0 0.08in; }
+table { min-width: 0 !important; width: 100%; font-size: 8.5pt; line-height: 1.2; border-top: 0.5pt solid #000; border-left: 0; }
+caption { font-size: 9pt; padding: 0 0 0.03in; }
+th, td { padding: 0.025in 0.05in !important; border-right: 0 !important; border-bottom: 0.5pt solid #999 !important; }
+thead th { border-bottom: 0.75pt solid #000 !important; font-weight: 700; }
+tbody th[scope="row"] { font-weight: 400; min-width: 0; }
+thead th:first-child { min-width: 0; }
+tr.sub th, tr.sub td, tr.plug th, tr.plug td { font-weight: 700; border-top: 0.75pt solid #000 !important; }
+tr.step th, tr.plug th { border-left: 0 !important; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+tbody th[scope="row"], thead th:first-child { position: static !important; }
+.je-wrap { margin: 0.04in 0 0.06in; break-inside: avoid; page-break-inside: avoid; }
+.je-date { font-size: 9pt; margin: 0 0 0.02in; }
+table.je { width: 70%; }
+table.je td.cr-acct { padding-left: 0.3in !important; }
+footer { font-family: Georgia, 'Times New Roman', serif !important; }
+a { text-decoration: none; }
+a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; }
+details > summary { list-style: none; padding: 0 !important; min-height: 0; font-size: 0; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "Answer: "; font-size: 10pt; font-weight: 700; }
+details > .answer { padding: 0 !important; }
+.practice > h3 { font-size: 10pt; }
+dl.glossary dt { margin-top: 0.05in; }
+footer { border-top: 0.5pt solid #000; padding: 0.06in 0 0; margin-top: 0.1in; font-size: 8pt; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header">
+<div class="header-inner">
+<p class="eyebrow">ACCT 351 · Intermediate Accounting I · Detailed Notes D</p>
+<h1>Impairment of Long-Lived Assets, Intangibles, and Goodwill</h1>
+<p class="header-sub">How to test assets for impairment, measure and record the loss, and how IFRS differs from U.S. GAAP.</p>
+<button type="button" class="print-btn" onclick="window.print()">Print or save as PDF</button>
+</div>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="On this page">
+<p class="toc-title">On this page</p>
+<ol><li><a href="#s-puzzle">A puzzle to start</a></li><li><a href="#s-codif">Where these rules live: the FASB Codification</a></li><li><a href="#s-held">Assets held and used: the two-step test</a></li><li><a href="#s-sale">Assets held for sale</a></li><li><a href="#s-indef">Indefinite-life intangibles and the one-step test</a></li><li><a href="#s-gw">Goodwill</a></li><li><a href="#s-ifrs">What changes under IFRS</a></li><li><a href="#s-practice">Practice with answers</a></li><li><a href="#s-mistakes">Common mistakes</a></li><li><a href="#s-map">Codification map</a></li><li><a href="#s-terms">Key terms</a></li></ol>
+</nav>
+<main id="main" tabindex="-1">
+
+<section>
+<h2 id="s-puzzle">A puzzle to start</h2>
+
+<p class="lede">Cashiers Mountain Manufacturing carries a production line at $560,000. A competitor opens a plant next door, and the line now earns far less than expected. Management estimates the line will generate $520,000 in total future cash, and an appraiser says the line could be sold for $430,000. Is the asset impaired? If so, by how much should it be written down?</p>
+<p>Depreciation and amortization assume that an asset is still worth what the books say it is, less planned allocation. <strong>Impairment</strong> is the check that the books are not overstating an asset&rsquo;s remaining benefit. This set of notes follows the standard sequence: tests for assets held and used, assets held for sale, indefinite-life intangibles, and goodwill, then the main differences under IFRS.</p><div class="callout example"><p class="callout-title">About the examples</p><p>Every company in these notes is fictional. Amounts are kept round so you can focus on the reasoning.</p></div>
+</section>
+
+<section>
+<h2 id="s-codif">Where these rules live: the FASB Codification</h2>
+
+<p>Impairment of long-lived assets is in <strong>Topic 360-10</strong>, subtopic <strong>35</strong>. Impairment of intangible assets and goodwill is in <strong>Topic 350</strong>. IFRS addresses impairment in <strong>IAS 36</strong>.</p><div class="callout codif"><p class="callout-title">In the FASB Codification</p><ul><li><span class="asc">ASC 360-10-35-17 to 35-20</span>: a long-lived asset held and used is tested for recoverability when events or changes in circumstances indicate that its carrying amount may not be recoverable.</li><li><span class="asc">ASC 360-10-35-21</span>: an impairment loss is recognized only if the carrying amount is not recoverable and exceeds fair value.</li><li><span class="asc">ASC 350-30-35</span>: indefinite-life intangibles are tested annually; goodwill is tested at the reporting-unit level (ASC 350-20-35).</li></ul></div>
+</section>
+
+<section>
+<h2 id="s-held">Assets held and used: the two-step test</h2>
+
+<p>An impairment review is triggered by an event or change in circumstances, not on a fixed schedule. Typical <strong>indicators</strong> include a significant drop in market price, an adverse change in how the asset is used or in the business climate, a physical change in the asset, cost overruns, or a history of operating losses.</p><ol class="steps" role="list"><li><strong>Test recoverability</strong> Compare the asset&rsquo;s carrying amount to the <strong>sum of the undiscounted future cash flows</strong> it is expected to generate (including its eventual disposal). If the carrying amount is less than or equal to the cash flows, stop: the asset is not impaired.</li><li><strong>Measure the loss</strong> If the carrying amount exceeds the undiscounted cash flows, the asset is impaired. The loss is <strong>carrying amount &minus; fair value</strong>.</li><li><strong>Record it</strong> Report the loss in operating income and reduce the asset to fair value, which becomes the new cost basis.</li><li><strong>Reset depreciation</strong> Depreciate the new basis over the remaining useful life.</li></ol><div class="example-box"><h3>Cashiers Mountain Manufacturing: the production line</h3><div class="facts"><p>The line cost $900,000 and has accumulated depreciation of $340,000. Expected undiscounted future cash flows are $520,000. Fair value is $430,000. Residual value is $30,000, and 5 years of life remain.</p></div><div class="table-scroll"><table class="compact"><caption>Impairment test</caption><thead><tr><th scope="col">Step</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">Carrying amount ($900,000 &minus; $340,000)</th><td class="num">$560,000</td></tr><tr><th scope="row">Undiscounted future cash flows</th><td class="num">$520,000</td></tr><tr><th scope="row">Recoverable? ($520,000 &lt; $560,000)</th><td class="num">No: impaired</td></tr><tr><th scope="row">Fair value</th><td class="num">$430,000</td></tr><tr class="plug"><th scope="row">Impairment loss ($560,000 &minus; $430,000)</th><td class="num">$130,000</td></tr></tbody></table></div><div class="je-wrap"><p class="je-date">Record the impairment loss</p><div class="table-scroll"><table class="je compact"><caption class="sr-only">Journal entry: Record the impairment loss</caption><thead><tr><th scope="col" class="acct-col">Account</th><th scope="col" class="num">Debit</th><th scope="col" class="num">Credit</th></tr></thead><tbody><tr><td>Loss on impairment</td><td class="num">130,000</td><td class="num"></td></tr><tr><td>Accumulated depreciation</td><td class="num">340,000</td><td class="num"></td></tr><tr><td class="cr-acct">Equipment</td><td class="num"></td><td class="num">470,000</td></tr></tbody></table></div></div><p>The asset now has a cost basis of $430,000 and no accumulated depreciation. New annual depreciation = ($430,000 &minus; $30,000) &divide; 5 = <strong>$80,000</strong>. (Some companies credit accumulated depreciation for the loss instead, which gives the same carrying amount.)</p></div><div class="callout key"><p class="callout-title">No write-ups under GAAP</p><p>Once an asset held and used has been written down, the loss is <strong>never reversed</strong>, even if its value recovers. The new, lower basis is treated as the asset&rsquo;s cost.</p></div><div class="callout watch"><p class="callout-title">Why two tests?</p><p>The undiscounted recoverability test is a screen: it keeps companies from recording losses on assets that will still pay for themselves. The fair-value measurement is used only to size a loss once the screen is failed.</p></div>
+</section>
+
+<section>
+<h2 id="s-sale">Assets held for sale</h2>
+
+<p>When an asset meets the criteria to be classified as <strong>held for sale</strong>, no recoverability test is applied. The asset is reported at the <strong>lower of its carrying amount or fair value less cost to sell</strong>, depreciation stops, and the asset is shown separately from assets still being used. A later increase in fair value less cost to sell can be recognized as a gain, but only up to the loss previously recorded.</p><div class="example-box"><h3>Balsam Valley Logistics: a warehouse held for sale</h3><div class="facts"><p>A warehouse has a carrying amount of $740,000. Management commits to a plan to sell it. Fair value is $700,000 and expected selling costs are $25,000.</p></div><p>Fair value less cost to sell = $700,000 &minus; $25,000 = $675,000. This is below the $740,000 carrying amount, so the company records a <strong>$65,000 loss</strong>.</p><div class="je-wrap"><p class="je-date">Write the warehouse down to fair value less cost to sell</p><div class="table-scroll"><table class="je compact"><caption class="sr-only">Journal entry: Write the warehouse down to fair value less cost to sell</caption><thead><tr><th scope="col" class="acct-col">Account</th><th scope="col" class="num">Debit</th><th scope="col" class="num">Credit</th></tr></thead><tbody><tr><td>Loss on assets held for sale</td><td class="num">65,000</td><td class="num"></td></tr><tr><td class="cr-acct">Warehouse (held for sale)</td><td class="num"></td><td class="num">65,000</td></tr></tbody></table></div></div></div>
+</section>
+
+<section>
+<h2 id="s-indef">Indefinite-life intangibles and the one-step test</h2>
+
+<p>Intangible assets with indefinite lives are not amortized, so they need a different safeguard. They are tested for impairment <strong>at least annually</strong> (and when indicators arise). The test is a single step: if the <strong>carrying amount exceeds fair value</strong>, the excess is the loss. A company may first perform a qualitative assessment and skip the quantitative test if it concludes impairment is not more likely than not.</p><div class="example-box"><h3>Tuckasegee Brewing: a trademark</h3><div class="facts"><p>A trademark acquired in a business purchase is carried at $300,000 and judged to have an indefinite life. Fair value at the annual test date is $240,000.</p></div><div class="je-wrap"><p class="je-date">Impairment of the trademark</p><div class="table-scroll"><table class="je compact"><caption class="sr-only">Journal entry: Impairment of the trademark</caption><thead><tr><th scope="col" class="acct-col">Account</th><th scope="col" class="num">Debit</th><th scope="col" class="num">Credit</th></tr></thead><tbody><tr><td>Loss on impairment of trademark</td><td class="num">60,000</td><td class="num"></td></tr><tr><td class="cr-acct">Trademark</td><td class="num"></td><td class="num">60,000</td></tr></tbody></table></div></div><p>The new carrying amount of $240,000 becomes the basis for future tests. As with other long-lived assets, the loss cannot be reversed later under GAAP.</p></div><p>For <strong>finite-life</strong> intangibles that are being amortized, the same two-step recoverability test applied to PP&amp;E is used, after an indicator appears.</p>
+</section>
+
+<section>
+<h2 id="s-gw">Goodwill</h2>
+
+<p>Goodwill arises only in a business combination, and it cannot be separated from the business that produced it. It is not amortized by most companies. Instead, it is assigned to <strong>reporting units</strong> and tested at least annually. A qualitative assessment can be used first. If a quantitative test is needed, the company compares the <strong>fair value of the reporting unit</strong> to its <strong>carrying amount</strong> (including goodwill). If the carrying amount is higher, the impairment loss equals the excess, <strong>limited to the goodwill assigned to that unit</strong>.</p><div class="example-box"><h3>Lake Junaluska Hospitality: a reporting unit</h3><div class="facts"><p>A reporting unit has a carrying amount of $1,500,000, including $400,000 of goodwill. Its fair value is $1,250,000.</p></div><div class="table-scroll"><table class="compact"><caption>Goodwill test</caption><thead><tr><th scope="col">Item</th><th scope="col" class="num">Amount</th></tr></thead><tbody><tr><th scope="row">Carrying amount of the reporting unit</th><td class="num">$1,500,000</td></tr><tr><th scope="row">Fair value of the reporting unit</th><td class="num">$1,250,000</td></tr><tr><th scope="row">Excess of carrying amount over fair value</th><td class="num">$250,000</td></tr><tr><th scope="row">Goodwill assigned to the unit</th><td class="num">$400,000</td></tr><tr class="plug"><th scope="row">Impairment loss (lesser of the two)</th><td class="num">$250,000</td></tr></tbody></table></div><div class="je-wrap"><p class="je-date">Goodwill impairment</p><div class="table-scroll"><table class="je compact"><caption class="sr-only">Journal entry: Goodwill impairment</caption><thead><tr><th scope="col" class="acct-col">Account</th><th scope="col" class="num">Debit</th><th scope="col" class="num">Credit</th></tr></thead><tbody><tr><td>Goodwill impairment loss</td><td class="num">250,000</td><td class="num"></td></tr><tr><td class="cr-acct">Goodwill</td><td class="num"></td><td class="num">250,000</td></tr></tbody></table></div></div><p>If the shortfall had been $450,000, the loss would be capped at the $400,000 of goodwill. Like other impairment losses, a goodwill impairment is never reversed.</p></div>
+</section>
+
+<section>
+<h2 id="s-ifrs">What changes under IFRS</h2>
+
+<p>IFRS follows the same big ideas (depreciate over useful life, test for impairment, write down when value falls) but with some real differences. The ones most often tested:</p><div class="table-scroll"><table class="compact"><caption>U.S. GAAP versus IFRS: utilization and impairment</caption><thead><tr><th scope="col">Topic</th><th scope="col">U.S. GAAP</th><th scope="col">IFRS</th></tr></thead><tbody><tr><th scope="row">Impairment test for PP&amp;E</th><td>Two steps: undiscounted cash flows screen, then fair value</td><td>One step: compare carrying amount to recoverable amount</td></tr><tr><th scope="row">Measuring the loss</th><td>Carrying amount &minus; fair value</td><td>Carrying amount &minus; recoverable amount (the higher of fair value less costs of disposal and value in use)</td></tr><tr><th scope="row">Reversals of losses</th><td>Not permitted (held and used)</td><td>Permitted up to what carrying amount would have been, except for goodwill</td></tr><tr><th scope="row">Measurement after acquisition</th><td>Historical cost only</td><td>Cost model or revaluation model for a class of PP&amp;E</td></tr><tr><th scope="row">Depreciation of components</th><td>Allowed but uncommon</td><td>Required for significant parts with different lives</td></tr><tr><th scope="row">Intangibles</th><td>Cost model only</td><td>Cost or revaluation (only if an active market exists)</td></tr></tbody></table></div><div class="example-box"><h3>Pisgah Valley Mills: GAAP versus IFRS on the same asset</h3><div class="facts"><p>A machine has a carrying amount of $560,000. Fair value less costs of disposal is $430,000. Value in use (the present value of expected cash flows) is $470,000. Undiscounted cash flows are $520,000.</p></div><p><strong>U.S. GAAP:</strong> $520,000 &lt; $560,000, so the asset is impaired. The loss is $560,000 &minus; $430,000 = <strong>$130,000</strong>.</p><p><strong>IFRS:</strong> Recoverable amount = higher of $430,000 and $470,000 = $470,000. The loss is $560,000 &minus; $470,000 = <strong>$90,000</strong>. If conditions improve, part of the loss could later be reversed.</p></div><div class="callout key"><p class="callout-title">Why the numbers differ</p><p>IFRS uses a higher measure (value in use can exceed fair value) and uses it from the start, so losses are usually smaller and may be reversed. U.S. GAAP recognizes impairment later but measures it at fair value and never reverses it.</p></div>
+</section>
+
+<section>
+<h2 id="s-practice">Practice with answers</h2>
+
+<p>Try each problem on paper, then open the answer to check your work.</p><div class="practice"><h3>Problem 1: Held-and-used asset</h3>A delivery fleet has a carrying amount of $310,000, expected undiscounted cash flows of $345,000, and fair value of $260,000. Is it impaired? If so, what is the loss?<details><summary>Show the answer</summary><div class="answer"><p>Cash flows of $345,000 exceed the carrying amount of $310,000, so the asset <strong>passes the recoverability test and is not impaired</strong>. No loss is recorded, even though fair value is lower.</p></div></details></div><div class="practice"><h3>Problem 2: Measure and record</h3>A kiln costing $480,000 has accumulated depreciation of $180,000. Undiscounted cash flows are $270,000 and fair value is $215,000. Find the loss, the entry, and the new carrying amount.<details><summary>Show the answer</summary><div class="answer"><p>Carrying amount = $300,000 &gt; $270,000, so the kiln is impaired. Loss = $300,000 &minus; $215,000 = <strong>$85,000</strong>. Entry: debit Loss on impairment $85,000; debit Accumulated depreciation $180,000; credit Kiln $265,000 ($480,000 &minus; $215,000). New carrying amount = <strong>$215,000</strong>.</p></div></details></div><div class="practice"><h3>Problem 3: Goodwill</h3>A reporting unit has a carrying amount of $2,000,000 (including $350,000 of goodwill) and fair value of $1,550,000. Find the goodwill impairment loss.<details><summary>Show the answer</summary><div class="answer"><p>Excess = $450,000, but the loss is limited to the goodwill of <strong>$350,000</strong>.</p></div></details></div><div class="practice"><h3>Problem 4: IFRS</h3>Using the kiln in Problem 2, assume value in use is $240,000 and fair value less costs of disposal is $215,000. Find the IFRS loss.<details><summary>Show the answer</summary><div class="answer"><p>Recoverable amount = higher of $215,000 and $240,000 = $240,000. IFRS loss = $300,000 &minus; $240,000 = <strong>$60,000</strong>, compared with $85,000 under U.S. GAAP.</p></div></details></div>
+</section>
+
+<section>
+<h2 id="s-mistakes">Common mistakes</h2>
+
+<ul><li><strong>Measuring the loss as carrying amount minus cash flows.</strong> The cash flows are only the screen; the loss uses fair value.</li><li><strong>Discounting the cash flows in the GAAP recoverability test.</strong> The GAAP screen uses undiscounted flows.</li><li><strong>Reversing a loss under GAAP.</strong> Held-and-used assets and goodwill are never written back up.</li><li><strong>Using fair value instead of fair value less cost to sell</strong> for assets held for sale.</li><li><strong>Letting a goodwill loss exceed the goodwill balance.</strong></li></ul>
+</section>
+
+<section>
+<h2 id="s-map">Codification map</h2>
+
+<div class="table-scroll"><table class="compact"><caption>Where to find the rules for impairment</caption><thead><tr><th scope="col">Topic</th><th scope="col">Where to read it</th><th scope="col">In plain words</th></tr></thead><tbody><tr><th scope="row">Long-lived assets held and used</th><td><span class="asc">ASC 360-10-35-17 to 35-26</span></td><td>Test recoverability with undiscounted cash flows; measure the loss at fair value.</td></tr><tr><th scope="row">Held for sale</th><td><span class="asc">ASC 360-10-35-43</span></td><td>Lower of carrying amount or fair value less cost to sell.</td></tr><tr><th scope="row">Indefinite-life intangibles</th><td><span class="asc">ASC 350-30-35</span></td><td>Annual test; loss is carrying amount minus fair value.</td></tr><tr><th scope="row">Goodwill</th><td><span class="asc">ASC 350-20-35</span></td><td>Reporting-unit test; loss limited to goodwill.</td></tr><tr><th scope="row">IFRS impairment</th><td><span class="asc">IAS 36</span></td><td>One-step test using recoverable amount; reversals allowed except goodwill.</td></tr></tbody></table></div>
+</section>
+
+<section>
+<h2 id="s-terms">Key terms</h2>
+
+<dl class="glossary"><dt>Impairment</dt><dd>A decline in the value of an asset below its carrying amount that is not temporary or is not recoverable.</dd><dt>Recoverability test</dt><dd>Comparing carrying amount to the sum of undiscounted future cash flows.</dd><dt>Fair value</dt><dd>The price that would be received to sell an asset in an orderly transaction between market participants.</dd><dt>Held for sale</dt><dd>Classification for assets management has committed to sell; reported at lower of carrying amount or fair value less cost to sell.</dd><dt>Reporting unit</dt><dd>The level at which goodwill is assigned and tested.</dd><dt>Recoverable amount (IFRS)</dt><dd>The higher of fair value less costs of disposal and value in use.</dd><dt>Value in use (IFRS)</dt><dd>The present value of the cash flows expected from an asset.</dd></dl>
+</section>
+
+<div class="next-box"><p><strong>Where to go next.</strong> Return to Detailed Notes A to review depreciation methods, then work through the tutor and the homework packets.</p></div>
+
+</main>
+</div>
+<footer>Detailed Notes D: Impairment &middot; ACCT 351 &middot; Western Carolina University<br>All companies in these notes are fictional.</footer>
+<script>
+/* Progressive enhancements (the page works without them):
+1. Expand the answer boxes when printing, then restore them.
+2. Make a table wrapper keyboard-focusable only when the table is wider than the screen. */
+(function () {
+var opened = [];
+window.addEventListener('beforeprint', function () {
+opened = [];
+document.querySelectorAll('details:not([open])').forEach(function (d) { d.setAttribute('open', ''); opened.push(d); });
+});
+window.addEventListener('afterprint', function () {
+opened.forEach(function (d) { d.removeAttribute('open'); });
+opened = [];
+});
+var n = 0;
+function sizeScrollers() {
+document.querySelectorAll('.table-scroll').forEach(function (w) {
+var cap = w.querySelector('caption');
+if (w.scrollWidth > w.clientWidth + 1) {
+if (cap && !cap.id) { cap.id = 'tcap-' + (++n); }
+w.setAttribute('tabindex', '0');
+w.setAttribute('role', 'group');
+if (cap) { w.setAttribute('aria-labelledby', cap.id); }
+} else {
+w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-labelledby');
+}
+});
+}
+var t;
+window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(sizeScrollers, 150); });
+window.addEventListener('load', sizeScrollers);
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(sizeScrollers); }
+})();
+</script>
+<script id="a11y-fixes-js">
+/* Accessibility support: names for unlabeled form fields, scrollable wide tables, and screen-reader announcements of results. */
+(function () {
+var LIVE = !document.querySelector('[aria-live],[role="status"],[role="alert"]');
+function txt(el) { return el ? (el.textContent || '').replace(/\s+/g, ' ').trim() : ''; }
+function hasName(el) {
+if (el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || el.getAttribute('title')) return true;
+if (el.id) { try { if (document.querySelector('label[for="' + CSS.escape(el.id) + '"]')) return true; } catch (e) {} }
+return !!el.closest('label');
+}
+function heading(el) {
+var box = el.closest('fieldset,[class*="block"],[class*="part"],[class*="card"],section,article,.example,.problem');
+while (box) {
+var h = box.querySelector('legend,caption,h2,h3,h4,h5,[class*="title"],[class*="label"],[class*="recap"]');
+if (h && txt(h)) return txt(h).slice(0, 80);
+box = box.parentElement ? box.parentElement.closest('fieldset,section,article,[class*="block"],[class*="part"]') : null;
+}
+return '';
+}
+function nameFor(el) {
+var bits = [], tr = el.closest('tr'), table = el.closest('table');
+var cap = table && table.querySelector('caption');
+var h = heading(el); if (h) bits.push(h); else if (cap && txt(cap)) bits.push(txt(cap).slice(0, 80));
+if (tr && table) {
+var cell = el.closest('td,th'), rows = Array.prototype.slice.call(table.rows), ri = rows.indexOf(tr);
+var rowHead = tr.querySelector('th[scope="row"]') || (tr.cells[0] && tr.cells[0] !== cell && !tr.cells[0].querySelector('input,select,textarea') ? tr.cells[0] : null);
+var head = table.tHead && table.tHead.rows.length ? table.tHead.rows[table.tHead.rows.length - 1] : (rows[0] && rows[0] !== tr && !rows[0].querySelector('input,select') ? rows[0] : null);
+var colHead = head && cell ? head.cells[cell.cellIndex] : null;
+var bodyIdx = table.tHead ? ri - table.tHead.rows.length + 1 : ri + (head ? 0 : 1);
+if (rowHead && txt(rowHead)) bits.push(txt(rowHead).slice(0, 80)); else bits.push('line ' + bodyIdx);
+if (colHead && txt(colHead)) bits.push(txt(colHead).slice(0, 40));
+else if (el.tagName === 'SELECT') bits.push('account');
+} else {
+var prev = el.previousElementSibling; if (prev && txt(prev)) bits.push(txt(prev).slice(0, 80));
+if (el.placeholder) bits.push(el.placeholder);
+}
+if (!bits.length) bits.push(el.tagName === 'SELECT' ? 'Choose an option' : 'Answer');
+return bits.join(', ');
+}
+function labelAll(root) {
+(root || document).querySelectorAll('input:not([type="hidden"]):not([type="button"]):not([type="submit"]),select,textarea').forEach(function (el) {
+if (!hasName(el)) el.setAttribute('aria-label', nameFor(el));
+});
+}
+function wrapTables() {
+document.querySelectorAll('table').forEach(function (t) {
+if (t.closest('.a11y-scroll')) return;
+var p = t.parentElement, s = p ? getComputedStyle(p) : null;
+if (s && /auto|scroll/.test(s.overflowX)) return;
+var avail = p ? p.clientWidth : 0;
+if (!avail || t.scrollWidth <= avail + 1) return;
+var w = document.createElement('div'); w.className = 'a11y-scroll';
+if (!t.querySelector('input,select,textarea,button,a[href]')) {
+w.setAttribute('role', 'region'); w.tabIndex = 0;
+var c = t.querySelector('caption'); w.setAttribute('aria-label', (c && txt(c)) || 'Table (scrolls sideways)');
+}
+p.insertBefore(w, t); w.appendChild(t);
+});
+}
+var live = null;
+if (LIVE) {
+live = document.createElement('div'); live.className = 'a11y-sr'; live.setAttribute('aria-live', 'polite'); live.setAttribute('role', 'status');
+document.body.appendChild(live);
+}
+var RESULT = /(score|result|feedback|status|summary|message|msg|grade|total|verdict|outcome)/i;
+var collecting = false, found = [];
+function say(msg) { if (!live || !msg) return; live.textContent = ''; setTimeout(function () { live.textContent = msg; }, 60); }
+var pending;
+var mo = new MutationObserver(function (muts) {
+clearTimeout(pending);
+pending = setTimeout(function () { labelAll(); wrapTables(); }, 50);
+if (!collecting) return;
+muts.forEach(function (m) {
+var n = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+while (n && n !== document.body) {
+if (n === live) return;
+if (RESULT.test((n.id || '') + ' ' + (typeof n.className === 'string' ? n.className : ''))) { if (found.indexOf(n) < 0) found.push(n); return; }
+n = n.parentElement;
+}
+});
+});
+function start() {
+labelAll(); wrapTables();
+mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+document.addEventListener('click', function (e) {
+if (!live || !e.target.closest('button')) return;
+collecting = true; found = [];
+setTimeout(function () {
+collecting = false;
+var msg = found.map(txt).filter(Boolean).join(' ').slice(0, 300);
+say(msg);
+}, 400);
+}, true);
+var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(wrapTables, 150); });
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>
