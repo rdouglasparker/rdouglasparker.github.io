@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PP&amp;E and Intangibles: Utilization and Disposition Tutor</title>
+<meta name="description" content="ACCT 351 practice on acquiring property, plant, and equipment and intangible assets: work each schedule, then record the journal entry, with new numbers every time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#592C88; --purple-dk:#3E1E61; --purple-lt:#F3EEF8;
+  --gold:#C1A875; --gold-lt:#FAF5E9; --gold-dk:#6B5A2E;
+  --ink:#1F1B24; --muted:#4A4453; --line:#D9D2E3; --paper:#FFFFFF; --bg:#EEEAF2;
+  --red:#9B1C1C; --red-lt:#FDECEC; --green:#1D5E3A; --green-lt:#E9F5EE;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;line-height:1.55;font-size:1.02rem}
+.skip{position:absolute;left:-9999px;top:0;background:var(--purple-dk);color:#fff;padding:.5rem 1rem;z-index:10}
+.skip:focus{left:1rem}
+a{color:var(--purple)}
+:focus-visible{outline:3px solid var(--gold-dk);outline-offset:2px}
+.shell{max-width:76rem;margin:1.5rem auto;background:var(--paper);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.banner{background:var(--purple);color:#fff;padding:1.4rem 2rem 1.2rem;border-bottom:6px solid var(--gold)}
+.banner .kicker{font-family:Inter,Arial,sans-serif;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 .35rem}
+.banner h1{font-size:1.9rem;line-height:1.2;margin:0 0 .3rem}
+.banner .sub{margin:0;font-family:Inter,Arial,sans-serif;font-size:.95rem}
+.content{padding:1rem 2rem 2rem}
+h2{font-family:Inter,Arial,sans-serif;color:var(--purple-dk);font-size:1.3rem;margin:1.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid var(--gold)}
+h3{font-family:Inter,Arial,sans-serif;color:var(--purple);font-size:1.08rem;margin:1.2rem 0 .45rem}
+p{margin:.45rem 0 .7rem}
+.card{border:1px solid var(--line);border-left:6px solid var(--purple);background:var(--purple-lt);padding:.8rem 1.1rem;margin:1rem 0;border-radius:4px}
+.card h2,.card h3{margin-top:.2rem;border:none;padding:0}
+.important{border:2px solid var(--gold-dk);background:var(--gold-lt);padding:.8rem 1.1rem;margin:1rem 0;border-radius:4px}
+.important h3{color:var(--gold-dk);margin-top:.1rem}
+.card ul,.important ul{margin:.3rem 0 .2rem;padding-left:1.3rem}
+.small{font-size:.9rem;color:var(--muted)}
+.math{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.9rem}
+
+/* picker */
+.picker{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:.6rem 0 0}
+.pgroup h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:.2rem 0 .5rem}
+.pgroup ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.type-btn{width:100%;text-align:left;font:inherit;font-family:Inter,Arial,sans-serif;font-size:.93rem;background:#fff;color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--purple);border-radius:4px;padding:.5rem .7rem;cursor:pointer}
+.type-btn strong{display:block;color:var(--purple-dk)}
+.type-btn span{color:var(--muted);font-size:.85rem}
+.type-btn:hover{background:var(--purple-lt)}
+.type-btn[aria-pressed="true"]{border-left-color:var(--gold-dk);background:var(--gold-lt);box-shadow:inset 0 0 0 2px var(--gold)}
+
+/* workspace */
+.work{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr);margin-top:1.4rem}
+@media (min-width:64rem){.work{grid-template-columns:minmax(0,1fr) 18.5rem;align-items:start}}
+.prob-head{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:flex-end;justify-content:space-between;border-bottom:3px solid var(--gold);padding-bottom:.6rem}
+.prob-head h2{border:none;margin:0;padding:0;font-size:1.45rem}
+.eyebrow{font-family:Inter,Arial,sans-serif;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .15rem;font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.btn{font-family:Inter,Arial,sans-serif;font-weight:700;font-size:.92rem;padding:.5rem .95rem;border-radius:4px;cursor:pointer;border:2px solid var(--purple);background:var(--purple);color:#fff}
+.btn:hover{background:var(--purple-dk);border-color:var(--purple-dk)}
+.btn.ghost{background:#fff;color:var(--purple)}
+.btn.ghost:hover{background:var(--purple-lt)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+table{border-collapse:collapse;width:100%;margin:.5rem 0 .8rem;font-size:.95rem}
+caption{caption-side:top;text-align:left;font-family:Inter,Arial,sans-serif;font-weight:700;color:var(--purple-dk);padding:.2rem 0 .4rem}
+th,td{border:1px solid var(--line);padding:.4rem .55rem;vertical-align:middle}
+thead th{background:var(--purple);color:#fff;font-family:Inter,Arial,sans-serif;font-size:.84rem;text-align:left}
+tbody th{background:#F7F5FA;text-align:left;font-weight:600}
+.n{text-align:right;font-family:"IBM Plex Mono",Consolas,monospace;font-size:.9rem;white-space:nowrap}
+.scroll{overflow-x:auto;position:relative}
+
+.part{border:1px solid var(--line);border-radius:6px;padding:.4rem 1rem 1rem;margin:1.2rem 0;background:#fff}
+.part > h3{display:flex;gap:.6rem;align-items:center}
+.part > h3 .pnum{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;background:var(--purple);color:#fff;border-radius:999px;padding:.12rem .6rem;white-space:nowrap}
+.part.complete{border-color:var(--green);box-shadow:inset 4px 0 0 var(--green)}
+.status{font-family:Inter,Arial,sans-serif;font-size:.85rem;font-weight:700;color:var(--green);margin-left:auto}
+
+/* schedule */
+.sched td.ln{width:2.6rem;text-align:center;font-family:Inter,Arial,sans-serif;font-weight:700;color:var(--purple-dk);background:#F7F5FA}
+.sched td.bo{width:7.5rem;font-family:Inter,Arial,sans-serif;font-size:.8rem;color:var(--muted)}
+.sched td.amt{width:12.5rem}
+.sched tr.given td{background:#FBFAFD}
+.sched label{font-weight:600}
+.inwrap{display:flex;align-items:center;gap:.25rem}
+.inwrap .u{font-family:"IBM Plex Mono",Consolas,monospace;color:var(--muted)}
+input.ans,select.ans{font:inherit;font-family:"IBM Plex Mono",Consolas,monospace;font-size:.95rem;padding:.4rem .5rem;border:2px solid #6E6680;border-radius:4px;width:100%;min-width:0;background:#fff;color:var(--ink)}
+select.ans{font-family:Inter,Arial,sans-serif;font-size:.88rem}
+input.ans.n{text-align:right}
+.ok-f{border-color:var(--green)!important;background:var(--green-lt)!important}
+.bad-f{border-color:var(--red)!important;background:var(--red-lt)!important}
+.fb{font-family:Inter,Arial,sans-serif;font-size:.84rem;margin-top:.3rem}
+.fb:empty{display:none}
+.fb.ok{color:var(--green)}
+.fb.bad{color:var(--red)}
+.fb.sol{color:var(--purple-dk)}
+.fb .math{font-size:.82rem}
+.tag{font-weight:700}
+
+/* journal entry */
+.je td{padding:.3rem .4rem}
+.je td.src{width:7rem;font-family:Inter,Arial,sans-serif;font-size:.8rem;color:var(--muted);text-align:center}
+.je td.d,.je td.c{width:10rem}
+.je td.ac{min-width:14rem}
+.chip{display:inline-block;background:var(--gold-lt);border:1px solid var(--gold-dk);color:var(--gold-dk);border-radius:999px;padding:0 .5rem;font-weight:700}
+.partfb{font-family:Inter,Arial,sans-serif;font-size:.9rem;border-radius:4px;padding:.5rem .8rem;margin:.5rem 0}
+.partfb:empty{display:none}
+.partfb.ok{background:var(--green-lt);border-left:4px solid var(--green)}
+.partfb.bad{background:var(--red-lt);border-left:4px solid var(--red)}
+.partfb.hint{background:var(--gold-lt);border-left:4px solid var(--gold-dk)}
+
+.say{display:flex;gap:.75rem;align-items:flex-start;margin:.8rem 0}
+.avatar{flex:0 0 2.9rem;height:2.9rem;border-radius:50%;background:var(--purple);color:#fff;border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:Inter,Arial,sans-serif;font-weight:700;font-size:1.2rem}
+.say.sm .avatar{flex-basis:2.2rem;height:2.2rem;font-size:.95rem;border-width:2px}
+.bubble{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.55rem .95rem;flex:1;min-width:0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.bubble::before{content:"";position:absolute;left:-8px;top:1rem;border:8px solid transparent;border-left:0;border-right-color:var(--line)}
+.bubble::after{content:"";position:absolute;left:-6px;top:1rem;border:8px solid transparent;border-left:0;border-right-color:#fff}
+.bubble .who{font-family:Inter,Arial,sans-serif;font-weight:700;font-size:.82rem;color:var(--purple-dk);margin:0 0 .15rem;letter-spacing:.02em}
+.bubble p{margin:.3rem 0}
+.bubble ul{margin:.3rem 0 .4rem;padding-left:1.2rem}
+.say.key .bubble{background:var(--gold-lt);border-color:var(--gold-dk)}
+.say.key .bubble::after{border-right-color:var(--gold-lt)}
+.say.key .bubble::before{border-right-color:var(--gold-dk)}
+.partfb .who{font-weight:700}
+.know{margin:.4rem 0 .6rem;font-size:.92rem;min-width:34rem}
+.know td.ln{width:2.6rem;text-align:center;font-family:Inter,Arial,sans-serif;font-weight:700;color:var(--purple-dk);background:#F7F5FA}
+.know tbody th{font-weight:600;background:#fff}
+.know td.why{font-size:.86rem;color:var(--muted);font-family:Inter,Arial,sans-serif}
+.summary{border-top:3px solid var(--gold);margin-top:1.5rem;padding-top:.6rem}
+.score{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:.4rem 0 1rem;padding:0}
+.score li{background:var(--purple-lt);border:1px solid var(--line);border-radius:999px;padding:.2rem .8rem;font-family:Inter,Arial,sans-serif;font-weight:600;font-size:.9rem}
+
+/* sidebar */
+aside.ref{border:1px solid var(--line);border-radius:6px;padding:.4rem 1rem 1rem;background:#FBFAFD}
+@media (min-width:64rem){aside.ref{position:sticky;top:1rem}}
+aside.ref h2{font-size:1.1rem;margin-top:.6rem}
+aside.ref ol{padding-left:1.2rem;margin:.3rem 0}
+aside.ref li{margin:.35rem 0;font-size:.95rem}
+.flow{list-style:none;padding:0;margin:.4rem 0;font-family:Inter,Arial,sans-serif;font-size:.84rem}
+.flow li{border:1px solid var(--line);background:#fff;border-radius:4px;padding:.4rem .55rem;margin:0}
+.flow li.arrow{border:none;background:none;text-align:center;color:var(--purple);padding:.05rem;font-weight:700}
+aside.ref dl{margin:.3rem 0 0;font-size:.92rem}
+aside.ref dt{font-weight:700;font-family:Inter,Arial,sans-serif;font-size:.88rem;margin-top:.5rem}
+aside.ref dd{margin:0;color:var(--muted)}
+footer{padding:1rem 2rem 1.5rem;font-family:Inter,Arial,sans-serif;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:640px){
+  .shell{margin:0}
+  .banner,.content{padding-left:1rem;padding-right:1rem}
+  .sched td.bo{display:none}
+  .sched th.bo{display:none}
+  .sched td.amt{width:8.5rem}
+  table.je{min-width:34rem}
+  .sched td.ln{width:2rem}
+  .prob-head .btns{width:100%}
+  .picker{grid-template-columns:1fr}
+  table{font-size:.88rem}
+}
+@media print{
+  body{background:#fff}
+  .shell{box-shadow:none;margin:0}
+  #picker-sec,.btns,.skip,aside.ref{display:none!important}
+  .banner,thead th,.part > h3 .pnum{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .part{break-inside:avoid}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work-title">Skip to the problem</a>
+<div class="shell">
+<header class="banner">
+  <p class="kicker">ACCT 351 · Intermediate Accounting I · Practice Tutor</p>
+  <h1>PP&amp;E and Intangibles: Utilization and Disposition Tutor</h1>
+  <p class="sub" id="sub">Work each schedule, then record the journal entry. New company and new numbers every time.</p>
+</header>
+
+<main class="content" id="main">
+  <section aria-labelledby="how-title">
+    <h2 id="how-title" class="sr-only">Meet your tutor</h2>
+    <div id="intro"></div>
+  </section>
+
+  <section id="picker-sec" aria-labelledby="pick-title">
+    <h2 id="pick-title">Choose a problem type</h2>
+    <div class="picker" id="picker"></div>
+  </section>
+
+  <div class="work">
+    <section aria-labelledby="work-title" id="worksheet">
+      <div class="prob-head">
+        <div>
+          <p class="eyebrow" id="ptype"></p>
+          <h2 id="work-title" tabindex="-1"></h2>
+        </div>
+        <div class="btns">
+          <button type="button" class="btn" id="new-btn">New numbers</button>
+          <button type="button" class="btn ghost" id="print-btn">Print this problem</button>
+        </div>
+      </div>
+      <div id="scenario-say"></div>
+      <div class="scroll" id="given"></div>
+      <div id="key-say"></div>
+      <div id="parts"></div>
+      <div class="summary" id="summary" hidden tabindex="-1"></div>
+    </section>
+
+    <aside class="ref" aria-labelledby="ref-title">
+      <h2 id="ref-title">The one question to ask</h2>
+<ul class="flow" aria-label="How to find the cost of an asset">
+<li><strong>What did we give up?</strong><br>Cash, a note, shares, or another asset, at fair value</li>
+<li class="arrow" aria-hidden="true">↓</li>
+<li><strong>Add every cost</strong> necessary to get the asset ready for its intended use</li>
+<li class="arrow" aria-hidden="true">↓</li>
+<li><strong>Costs of using it</strong> afterwards (training, insurance, taxes) are expensed</li>
+</ul>
+<h2>Rules that never bend</h2>
+<ol>
+<li><strong>Capitalize</strong> all costs to acquire and prepare the asset.</li>
+<li><strong>Land is never depreciated</strong>; improvements are.</li>
+<li><strong>Lump sum:</strong> allocate by relative fair values.</li>
+<li><strong>Noninterest note:</strong> record the present value, not the face.</li>
+<li><strong>Exchange:</strong> fair value, unless no commercial substance (no gain).</li>
+<li><strong>R&amp;D</strong> is expensed; patent legal costs are capitalized.</li>
+</ol>
+<dl>
+<dt>Commercial substance</dt><dd>Future cash flows change because of the exchange.</dd>
+<dt>Avoidable interest</dt><dd>Interest that could have been avoided without the construction. Capitalize the lower of this and actual interest.</dd>
+<dt>Asset retirement obligation</dt><dd>A legal duty to retire an asset; recorded at present value and added to the asset’s cost.</dd>
+<dt>Goodwill</dt><dd>Price paid minus fair value of net identifiable assets.</dd>
+</dl>
+</aside>
+  </div>
+</main>
+<footer>
+  <p>All company names and numbers are fictional and randomly generated. The current year updates automatically. Practice covers depreciation, depletion, amortization, disposals, changes and errors, repairs, and impairment of PP&amp;E and intangible assets under U.S. GAAP, with IFRS differences noted.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var Y=new Date().getFullYear();
+
+/* ---------- helpers ---------- */
+function rnd(min,max,step){step=step||1;var n=Math.floor((max-min)/step);return min+step*Math.floor(Math.random()*(n+1));}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function R(n){return Math.round(n);}
+function fmt(n){return Math.abs(R(n)).toLocaleString("en-US");}
+function $(n){return (R(n)<0?"−$":"$")+fmt(n);}
+function pc(r){return (Math.round(r*1000)/10)+"%";}
+function K(n){return n*1000;}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function dispU(v,u){return u==="n"?String(v):u==="yr"?v.toFixed(1)+" years":u==="f"?v.toFixed(5).replace(/0+$/,"").replace(/\.$/,""):u==="x"?v.toFixed(1)+" times":u==="%"?pc(v):u==="sh"?fmt(v):u==="$c"?c2(v):$(v);}
+function m(s){return '<span class="math">'+s+'</span>';}
+
+/* ---------- the tutor ---------- */
+var TUTORS=[
+ {name:"Jordan",bio:"a senior accounting major who works in the Forsyth tutoring lab",style:"Let's take it one line at a time."},
+ {name:"Riley",bio:"a MAcc student who interned on a financial reporting team in Asheville",style:"Depreciation comes down to one question: how should this asset’s cost reach the income statement?"},
+ {name:"Avery",bio:"a graduate assistant who never met a journal entry that didn't balance",style:"If it doesn't balance, something's hiding. We'll find it."},
+ {name:"Quinn",bio:"a senior studying for the CPA exam",style:"Depreciation and impairment show up on the CPA exam, so it's worth getting comfortable."},
+ {name:"Casey",bio:"a Catamount tutor who loves turning messy numbers into clean financial statements",style:"Changes, errors, and impairment look tricky at first, but they follow a pattern. Once you see it, you'll see it everywhere."}
+];
+var T=(function(){var last=-1;try{last=parseInt(localStorage.getItem("ch11tutor")||"-1",10);}catch(e){}
+  var i;do{i=Math.floor(Math.random()*TUTORS.length);}while(i===last&&TUTORS.length>1);
+  try{localStorage.setItem("ch11tutor",String(i));}catch(e){}return TUTORS[i];})();
+function say(html,opt){opt=opt||{};return '<div class="say'+(opt.sm?' sm':'')+(opt.key?' key':'')+'"><span class="avatar" aria-hidden="true">'+T.name.charAt(0)+'</span><div class="bubble"><p class="who">'+(opt.label||T.name)+'</p>'+html+'</div></div>';}
+function any(a){return a[Math.floor(Math.random()*a.length)];}
+var PRAISE=["Nice, that's it.","Exactly right.","You've got it.","Yes! Right on.","Perfect.","That's the one."];
+var NUDGE=["Close. Here's a nudge:","Not quite yet. Try this:","Almost. Think about it this way:","Hmm, let's rethink that one:"];
+var NAMES=["Blue Ridge Brewing Co.","Tuckasegee Timber Works","Cullowhee Creek Canoe Co.","Balsam Gap Bakery","Whiteside Mountain Outfitters","Pisgah Pine Furniture","Fontana Lake Marine","Cashiers Valley Cabinetry","Dillsboro Depot Mercantile","Mount Mitchell Mills","Looking Glass Falls Lodge","Hiwassee River Rafting","Black Balsam Bicycles","Waterrock Knob Woodworks","Sylva Summit Coffee Roasters","Nantahala Gorge Gear Co.","Cherohala Skyway Cycles","Highlands Plateau Provisions","Franklin Gem Mine Supply","Brevard Waterfall Works","Bryson City Rail & Trail","Maggie Valley Mountain Crafts","Linville Gorge Logistics","Lake Glenville Marina","Shining Rock Solar","Panthertown Valley Paper Co.","Jackson County Apple Orchards","Catamount Peak Construction","Smoky Mountain Sawmill","Little Tennessee Trout Farms","Wayah Bald Wind Energy","Scaly Mountain Ski Supply","Cowee Valley Ceramics","Chimney Rock Climbing Co."];
+var lastName="";
+function company(){var n;do{n=pick(NAMES);}while(n===lastName);lastName=n;return n;}
+
+/* ---------- worksheet builders ---------- */
+/* given line */
+function G(id,label,val,unit,why){return {kind:"given",id:id,label:label,val:val,unit:unit||"$",why:why||""};}
+/* numeric input line */
+function N(id,label,ans,builds,hint,sol,opt){opt=opt||{};return {kind:"num",id:id,label:label,ans:ans,builds:builds||"",hint:hint,sol:sol,unit:opt.unit||"$",tol:opt.tol==null?1:opt.tol};}
+/* choice input line */
+function C(id,label,options,ans,hint,sol,builds){return {kind:"choice",id:id,label:label,options:options,ans:ans,builds:builds||"",hint:hint,sol:sol};}
+function sched(title,rows,intro){return {type:"sched",title:title,rows:rows,intro:intro||""};}
+/* journal entry: lines [account, debit, credit, sourceLine] ; zero lines dropped */
+function JE(title,lines,intro){
+  var L=[];lines.forEach(function(l){var d=R(l[1]||0),c=R(l[2]||0);if(!d&&!c)return;L.push({acct:l[0],dr:d,cr:c,src:l[3]||""});});
+  return {type:"je",title:title,lines:L,intro:intro||""};
+}
+/* turn a signed change in a deferred account into a JE line */
+function defLine(acct,change,isAsset,src){if(!R(change))return [acct,0,0];var debit=(isAsset&&change>0)||(!isAsset&&change<0);return debit?[acct,Math.abs(change),0,src]:[acct,0,Math.abs(change),src];}
+function expLine(exp,src){return exp>=0?["Income tax expense",exp,0,src]:["Income tax expense",0,-exp,src];}
+
+function givenTable(cap,rows){var h='<table><caption>'+esc(cap)+'</caption><thead><tr><th scope="col">Item</th><th scope="col" class="n">Amount</th></tr></thead><tbody>';rows.forEach(function(r){h+='<tr><th scope="row">'+r[0]+'</th><td class="n">'+r[1]+'</td></tr>';});return h+'</tbody></table>';}
+
+var ACCTS=["Cash", "Equipment", "Building", "Truck", "Quarry", "Mineral deposit", "Patent", "Trademark", "Goodwill", "Warehouse (held for sale)", "Inventories", "Accumulated depreciation", "Retained earnings", "Depreciation expense", "Amortization expense", "Cost of goods sold", "Loss on sale of equipment", "Gain on sale of equipment", "Loss on replacement", "Loss on impairment", "Loss on assets held for sale", "Goodwill impairment loss", "Loss on impairment of trademark", "Repairs expense", "Accumulated depletion"];
+
+function c2(n){return (n<0?"−$":"$")+Math.abs(n).toFixed(2);}
+function sh(n){return fmt(n)+" shares";}
+function r2(x){return Math.round(x*100)/100;}
+
+/* ---------- problem generators ---------- */
+var GEN={};
+/* ===== Chapter 11 generators ===== */
+function pcv(x){return Math.round(x*1000)/10;}
+function yrs(v){return v.toFixed(1)+" years";}
+var CHO=["Capitalize","Expense now"];
+function dep3(cost,rv,n,per){return (cost-rv)/n;}
+
+/* ----- Depreciation methods ----- */
+GEN.sl={group:"Depreciation methods",name:"Straight-line depreciation",blurb:"Depreciable base, annual expense, and carrying amount.",make:function(){
+var co=company(),an=K(rnd(10,40)),n=pick([5,6,8,10]),rv=K(rnd(10,40)),cost=an*n+rv,k=pick([2,3,4]);
+var base=cost-rv,acc=an*k,bv=cost-acc;
+return {title:co,
+scenario:'<p>'+esc(co)+' buys production equipment on January 1, '+Y+' for '+$(cost)+'. It expects to use the equipment for '+n+' years and then sell it for '+$(rv)+'. The company uses the straight-line method.</p>',
+key:'<p>Depreciation is <strong>allocation, not valuation</strong>. Straight-line spreads the <strong>depreciable base</strong> (cost minus residual value) evenly over the useful life. Carrying amount = cost − accumulated depreciation.</p>',
+parts:[sched("Straight-line schedule",[
+G("A","Cost of the equipment",cost,null,"From the purchase."),G("B","Residual value",rv,null,"Management’s estimate of what it will sell for."),G("C","Useful life (years)",n,"n","Management’s estimate."),
+N("D","Depreciable base",base,"A − B","Cost minus residual value.",m($(cost)+" − "+$(rv)+" = "+$(base))),
+N("E","Annual depreciation",an,"D ÷ C","Divide the base by the life.",m($(base)+" ÷ "+n+" = "+$(an))),
+G("F","Years in service so far",k,"n","Full years since January 1."),
+N("G","Accumulated depreciation",acc,"E × F","Annual depreciation times years used.",m($(an)+" × "+k+" = "+$(acc))),
+N("H","Carrying amount",bv,"A − G","Cost less accumulated depreciation.",m($(cost)+" − "+$(acc)+" = "+$(bv)))]),
+JE("Journal entry, December 31, "+Y,[["Depreciation expense",an,0,"E"],["Accumulated depreciation",0,an,"E"]])],
+take:"<p>Each year "+$(an)+" moves from the balance sheet to the income statement. The carrying amount falls toward the "+$(rv)+" residual value and never below it.</p>"};
+}};
+
+GEN.accel={group:"Depreciation methods",name:"Accelerated methods: SYD and DDB",blurb:"Compare sum-of-the-years’-digits and double-declining-balance.",make:function(){
+var co=company(),b=15000*rnd(10,24),rv=K(rnd(10,30,5)),cost=b+rv;
+var s1=b*5/15,s2=b*4/15,s3=b*3/15,d1=cost*.4,d2=(cost-d1)*.4,d3=(cost-d1-d2)*.4,bv3=cost-d1-d2-d3;
+return {title:co,
+scenario:'<p>'+esc(co)+' places a machine in service on January 1, '+Y+'. It costs '+$(cost)+', has a five-year life, and a '+$(rv)+' residual value. Management wants to compare the sum-of-the-years’-digits (SYD) and double-declining-balance (DDB) methods.</p>',
+key:'<p><strong>SYD</strong> multiplies the depreciable base (cost − residual) by a declining fraction. <strong>DDB</strong> multiplies the beginning <em>carrying amount</em> by twice the straight-line rate and <strong>ignores residual value</strong> in the calculation, though depreciation can never take the asset below residual value.</p>',
+parts:[sched("SYD and DDB for three years",[
+G("A","Cost",cost,null,"From the purchase."),G("B","Residual value",rv,null,"Management’s estimate."),G("C","Useful life (years)",5,"n","Management’s estimate."),
+N("D","Depreciable base",b,"A − B","Cost minus residual value.",m($(cost)+" − "+$(rv)+" = "+$(b))),
+N("E","Sum of the years’ digits",15,"1+2+3+4+5","Add 1 through the life (or n(n+1)/2).","1 + 2 + 3 + 4 + 5 = 15",{unit:"n",tol:0}),
+N("F","SYD depreciation, year 1",s1,"D × 5/E","Year 1 uses 5 of the 15.",m($(b)+" × 5/15 = "+$(s1))),
+N("G","SYD depreciation, year 2",s2,"D × 4/E","Year 2 uses 4 of the 15.",m($(b)+" × 4/15 = "+$(s2))),
+N("H","SYD depreciation, year 3",s3,"D × 3/E","Year 3 uses 3 of the 15.",m($(b)+" × 3/15 = "+$(s3))),
+N("I","DDB rate (percent)",40,"2 × (1 ÷ C)","Twice the straight-line rate of 20%.","2 × 20% = 40%",{unit:"%",tol:.1}),
+N("J","DDB depreciation, year 1",d1,"A × I","Rate times beginning carrying amount (cost).",m($(cost)+" × 40% = "+$(d1))),
+N("K","DDB depreciation, year 2",d2,"(A − J) × I","Rate times the carrying amount after year 1.",m($(cost-d1)+" × 40% = "+$(d2))),
+N("L","DDB depreciation, year 3",d3,"(A − J − K) × I","Rate times the carrying amount after year 2.",m($(cost-d1-d2)+" × 40% = "+$(d3))),
+N("M","Carrying amount after year 3 (DDB)",bv3,"A − J − K − L","Cost less three years of DDB.",m($(cost)+" − "+$(d1+d2+d3)+" = "+$(bv3))),
+C("N","Which method gives the larger year-1 expense?",["SYD","DDB","They are equal"],1,"Compare lines F and J.","DDB: it starts from the full cost, with no residual value taken out.")]),
+JE("Journal entry, December 31, "+Y+" (DDB)",[["Depreciation expense",d1,0,"J"],["Accumulated depreciation",0,d1,"J"]])],
+take:"<p>Both methods depreciate the same "+$(b)+" in total. DDB records more in year 1 ("+$(d1)+" versus "+$(s1)+"), and the extra early expense is offset by less expense later.</p>"};
+}};
+
+GEN.uop={group:"Depreciation methods",name:"Units-of-production",blurb:"Rate per unit, then expense that follows actual output.",make:function(){
+var co=company(),U=K(rnd(100,400,20)),rate=pick([.5,.75,1.25,1.5,2,2.5]),b=U*rate,rv=K(rnd(10,40)),cost=b+rv,u1=K(rnd(10,45,5)),u2=K(rnd(10,45,5)),e1=u1*rate,e2=u2*rate,bv=cost-e1-e2;
+return {title:co,
+scenario:'<p>'+esc(co)+' buys a stamping press on January 1, '+Y+' for '+$(cost)+'. The press should make '+fmt(U)+' parts over its life and be worth '+$(rv)+' afterward. It makes '+fmt(u1)+' parts in '+Y+' and '+fmt(u2)+' parts the next year.</p>',
+key:'<p>Units-of-production ties depreciation to <strong>use</strong>. Find the rate per unit by dividing the depreciable base by total expected units, then multiply by each year’s actual units.</p>',
+parts:[sched("Units-of-production schedule",[
+G("A","Cost",cost,null,"From the purchase."),G("B","Residual value",rv,null,"Management’s estimate."),G("C","Total expected parts",U,"sh","Management’s estimate of lifetime output."),
+G("D","Parts made, first year",u1,"sh","Production records."),G("E","Parts made, second year",u2,"sh","Production records."),
+N("F","Depreciable base",b,"A − B","Cost minus residual value.",m($(cost)+" − "+$(rv)+" = "+$(b))),
+N("G","Depreciation per part",rate,"F ÷ C","Divide the base by total expected parts.",m($(b)+" ÷ "+fmt(U)+" = "+c2(rate)),{unit:"$c",tol:.005}),
+N("H","Depreciation, first year",e1,"D × G","Parts made times the rate.",m(fmt(u1)+" × "+c2(rate)+" = "+$(e1))),
+N("I","Depreciation, second year",e2,"E × G","Parts made times the rate.",m(fmt(u2)+" × "+c2(rate)+" = "+$(e2))),
+N("J","Carrying amount after two years",bv,"A − H − I","Cost less depreciation to date.",m($(cost)+" − "+$(e1)+" − "+$(e2)+" = "+$(bv)))]),
+JE("Journal entry, December 31, "+Y,[["Depreciation expense",e1,0,"H"],["Accumulated depreciation",0,e1,"H"]])],
+take:"<p>Expense follows output: "+$(e1)+" in the first year and "+$(e2)+" in the second. If the press had stood idle, depreciation would have been zero.</p>"};
+}};
+
+/* ----- Partial years and disposals ----- */
+GEN.partial={group:"Partial years and disposals",name:"Partial-year depreciation",blurb:"Buying mid-year: fractions of a year and conventions.",make:function(){
+var co=company(),an=K(rnd(6,24)),n=pick([5,8,10]),rv=K(rnd(5,20)),cost=an*n+rv,mo=pick([3,6,9]),mon={3:"October 1",6:"July 1",9:"April 1"}[mo];
+var y1=an*mo/12,y2=an,acc=y1+y2,half=an/2;
+return {title:co,
+scenario:'<p>'+esc(co)+' buys equipment for '+$(cost)+' on '+mon+', '+Y+'. The equipment has a '+n+'-year life and a '+$(rv)+' residual value, and the company uses straight-line depreciation. The fiscal year ends December 31.</p>',
+key:'<p>Compute a <strong>full year</strong> of depreciation first, then multiply by the fraction of the year the asset was in service. Companies may instead use a simplifying convention, such as the <strong>half-year convention</strong>, as long as they apply it consistently.</p>',
+parts:[sched("Partial-year schedule",[
+G("A","Cost",cost,null,"From the purchase."),G("B","Residual value",rv,null,"Management’s estimate."),G("C","Useful life (years)",n,"n","Management’s estimate."),G("D","Months in service in the first year",mo,"n","From the purchase date to December 31."),
+N("E","Full-year depreciation",an,"(A − B) ÷ C","Depreciable base divided by life.",m($(cost-rv)+" ÷ "+n+" = "+$(an))),
+N("F","Depreciation, first year",y1,"E × D ÷ 12","Fraction of the year in service.",m($(an)+" × "+mo+"/12 = "+$(y1))),
+N("G","Depreciation, second year",y2,"E","A full year.","A full year of "+$(an)+"."),
+N("H","Accumulated depreciation after two years",acc,"F + G","Add the two years.",m($(y1)+" + "+$(y2)+" = "+$(acc))),
+N("I","First-year depreciation under the half-year convention",half,"E ÷ 2","Half a year no matter the date.",m($(an)+" × 1/2 = "+$(half)))]),
+JE("Journal entry, December 31, "+Y,[["Depreciation expense",y1,0,"F"],["Accumulated depreciation",0,y1,"F"]])],
+take:"<p>Only "+mo+" months of use belong in the first year, so expense is "+$(y1)+" instead of "+$(an)+". The half-year convention would give "+$(half)+", a simpler approach that is acceptable if used consistently.</p>"};
+}};
+
+GEN.sale={group:"Partial years and disposals",name:"Selling a depreciable asset",blurb:"Update depreciation, remove the asset, find the gain or loss.",make:function(){
+var co=company(),an=K(rnd(6,20)),n=pick([6,8,10]),rv=K(rnd(5,15)),cost=an*n+rv,k=pick([3,4]),part=an/2,acc=an*k+part,bv=cost-acc,gain=pick([true,false]),dlt=K(rnd(2,9)),pr=gain?bv+dlt:bv-dlt;
+var res=pr-bv;
+return {title:co,
+scenario:'<p>'+esc(co)+' bought a machine on January 1, '+(Y-k)+' for '+$(cost)+'. It has a '+n+'-year life and a '+$(rv)+' residual value and is depreciated straight-line. On July 1, '+Y+', the company sells the machine for '+$(pr)+' cash. Depreciation was last recorded on December 31, '+(Y-1)+'.</p>',
+key:'<p>Before recording a sale, <strong>bring depreciation up to date</strong>. Then remove the cost and accumulated depreciation and compare the cash received to the <strong>carrying amount</strong>. Cash above carrying amount is a gain; cash below it is a loss.</p>',
+parts:[sched("Sale schedule",[
+G("A","Cost",cost,null,"From the purchase."),G("B","Cash received",pr,null,"From the sale."),G("C","Full years depreciated before this year",k,"n","January "+(Y-k)+" through December "+(Y-1)+"."),
+N("D","Annual depreciation",an,"(cost − residual) ÷ life","Depreciable base divided by life.",m($(cost-rv)+" ÷ "+n+" = "+$(an))),
+N("E","Depreciation from January 1 to July 1",part,"D × 6/12","Six months this year.",m($(an)+" × 6/12 = "+$(part))),
+N("F","Accumulated depreciation at the sale",acc,"D × C + E","Prior years plus the six months.",m($(an)+" × "+k+" + "+$(part)+" = "+$(acc))),
+N("G","Carrying amount at the sale",bv,"A − F","Cost less accumulated depreciation.",m($(cost)+" − "+$(acc)+" = "+$(bv))),
+C("H","Result of the sale",["Gain","Loss"],gain?0:1,"Compare B with G.",gain?"Cash exceeds the carrying amount, so it is a gain.":"Cash is below the carrying amount, so it is a loss."),
+N("I","Amount of the "+(gain?"gain":"loss"),Math.abs(res),"B − G","The difference between cash and carrying amount.",m($(pr)+" − "+$(bv)+" = "+$(res)))]),
+JE("Journal entry, July 1, "+Y+": update depreciation",[["Depreciation expense",part,0,"E"],["Accumulated depreciation",0,part,"E"]]),
+JE("Journal entry, July 1, "+Y+": record the sale",[["Cash",pr,0,"B"],["Accumulated depreciation",acc,0,"F"],["Loss on sale of equipment",gain?0:-res,0,"I"],["Equipment",0,cost,"A"],["Gain on sale of equipment",0,gain?res:0,"I"]])],
+take:"<p>The carrying amount at the sale was "+$(bv)+". Cash of "+$(pr)+" produced a "+(gain?"gain":"loss")+" of "+$(Math.abs(res))+".</p>"};
+}};
+
+GEN.comp={group:"Partial years and disposals",name:"Composite depreciation",blurb:"One rate for a pool of assets, and no gain or loss on a sale.",make:function(){
+var co=company(),as=[],i,L=["Truck A","Truck B","Truck C"];
+for(i=0;i<3;i++){var a=K(rnd(3,9)),n=pick([3,4,5,6]),r=K(rnd(1,4));as.push({nm:L[i],a:a,n:n,r:r,c:a*n+r});}
+var TC=0,TR=0,TD=0;as.forEach(function(x){TC+=x.c;TR+=x.r;TD+=x.a;});
+var rate=pcv(TD/TC),life=Math.round((TC-TR)/TD*10)/10;
+var pr=K(rnd(3,as[1].c/1000-1)),cc=as[1].c;
+return {title:co,
+scenario:'<p>'+esc(co)+' depreciates its three delivery trucks as a composite pool using straight-line depreciation. '+as.map(function(x){return x.nm+' cost '+$(x.c)+' with a '+x.n+'-year life and a '+$(x.r)+' residual value';}).join('; ')+'. Late in the year the company sells Truck B for '+$(pr)+' cash.</p>',
+key:'<p>A <strong>composite</strong> pool uses one rate and one life: <strong>rate = annual depreciation ÷ total cost</strong>; <strong>life = total depreciable cost ÷ annual depreciation</strong>. When one asset leaves the pool, <strong>no gain or loss</strong> is recorded: the difference goes to accumulated depreciation.</p>',
+parts:[sched("Composite schedule",[
+G("A","Truck A cost",as[0].c,null,"Fleet records."),G("B","Truck B cost",as[1].c,null,"Fleet records."),G("C","Truck C cost",as[2].c,null,"Fleet records."),
+N("D","Annual depreciation, Truck A",as[0].a,"(cost − residual) ÷ life","Depreciable base divided by life.",m($(as[0].c-as[0].r)+" ÷ "+as[0].n+" = "+$(as[0].a))),
+N("E","Annual depreciation, Truck B",as[1].a,"(cost − residual) ÷ life","Depreciable base divided by life.",m($(as[1].c-as[1].r)+" ÷ "+as[1].n+" = "+$(as[1].a))),
+N("F","Annual depreciation, Truck C",as[2].a,"(cost − residual) ÷ life","Depreciable base divided by life.",m($(as[2].c-as[2].r)+" ÷ "+as[2].n+" = "+$(as[2].a))),
+N("G","Total annual depreciation",TD,"D + E + F","Add the three.",m($(TD))),
+N("H","Composite rate (percent, one decimal)",rate,"G ÷ (A + B + C)","Annual depreciation over total cost.",m($(TD)+" ÷ "+$(TC)+" = "+rate+"%"),{unit:"%",tol:.1}),
+N("I","Composite life (years, one decimal)",life,"(total cost − total residual) ÷ G","Depreciable cost over annual depreciation.",m($(TC-TR)+" ÷ "+$(TD)+" = "+life.toFixed(1)),{unit:"yr",tol:.06}),
+C("J","Gain or loss recognized on the sale of Truck B",["Gain","Loss","None"],2,"What does the composite method do at disposal?","None: the difference is recorded in accumulated depreciation."),
+N("K","Debit to accumulated depreciation on the sale",cc-pr,"B − cash received","The balancing amount.",m($(cc)+" − "+$(pr)+" = "+$(cc-pr)))]),
+JE("Journal entry: sale of Truck B",[["Cash",pr,0,"B"],["Accumulated depreciation",cc-pr,0,"K"],["Equipment",0,cc,"B"]])],
+take:"<p>The pool is depreciated at "+rate+"% of cost a year. Truck B’s sale of "+$(pr)+" produces no gain or loss; accumulated depreciation absorbs the "+$(cc-pr)+" difference.</p>"};
+}};
+
+/* ----- Depletion and amortization ----- */
+GEN.depl={group:"Depletion and amortization",name:"Depletion of a natural resource",blurb:"Depletion rate, inventory versus cost of goods sold.",make:function(){
+var co=company(),U=K(rnd(2000,8000,500)),rate=pick([.25,.4,.5,.6,.75,1]),b=U*rate,rv=K(rnd(50,200,10)),cost=b+rv,E=K(rnd(100,500,50)),S=E-K(rnd(25,75,25)),dep=E*rate,cg=S*rate,inv=dep-cg;
+return {title:co,
+scenario:'<p>'+esc(co)+' pays '+$(cost)+' for a limestone quarry that holds an estimated '+fmt(U)+' tons. It expects the land to be worth '+$(rv)+' after the quarry is exhausted. During '+Y+' the company extracts '+fmt(E)+' tons and sells '+fmt(S)+' tons.</p>',
+key:'<p>Depletion uses the <strong>units-of-production</strong> idea: rate = (cost − residual) ÷ estimated units. Depletion on everything <em>extracted</em> goes into inventory, and only the units <em>sold</em> reach cost of goods sold.</p>',
+parts:[sched("Depletion schedule",[
+G("A","Cost of the quarry",cost,null,"From the purchase."),G("B","Residual value",rv,null,"Estimated value of the land afterward."),G("C","Estimated tons in the quarry",U,"sh","Geologist’s estimate."),G("D","Tons extracted",E,"sh","Production records."),G("E","Tons sold",S,"sh","Sales records."),
+N("F","Depletion per ton",rate,"(A − B) ÷ C","Depletable cost divided by tons.",m($(cost-rv)+" ÷ "+fmt(U)+" = "+c2(rate)),{unit:"$c",tol:.005}),
+N("G","Depletion for the year",dep,"D × F","Tons extracted times the rate.",m(fmt(E)+" × "+c2(rate)+" = "+$(dep))),
+N("H","Depletion in cost of goods sold",cg,"E × F","Only the tons sold.",m(fmt(S)+" × "+c2(rate)+" = "+$(cg))),
+N("I","Depletion left in inventory",inv,"G − H","The tons still on hand.",m($(dep)+" − "+$(cg)+" = "+$(inv)))]),
+JE("Journal entry: record depletion",[["Inventories",dep,0,"G"],["Mineral deposit",0,dep,"G"]]),
+JE("Journal entry: cost of the stone sold",[["Cost of goods sold",cg,0,"H"],["Inventories",0,cg,"H"]])],
+take:"<p>Depletion works like manufacturing cost: "+$(dep)+" first enters inventory and only "+$(cg)+" reaches the income statement now. The other "+$(inv)+" waits until those tons are sold.</p>"};
+}};
+
+GEN.amort={group:"Depletion and amortization",name:"Amortizing intangible assets",blurb:"Shorter of legal and useful life, and indefinite lives.",make:function(){
+var co=company(),an=K(rnd(20,60)),u=pick([4,5,6,8]),cost=an*u,lg=u+rnd(3,9),k=2;
+return {title:co,
+scenario:'<p>On January 1, '+Y+', '+esc(co)+' pays '+$(cost)+' for a patent. It has '+lg+' years of legal life left, but the company expects it to be useful for only '+u+' years and to have no residual value. The company also owns a trademark that it expects to renew indefinitely.</p>',
+key:'<p>Amortize a finite-life intangible over the <strong>shorter of its legal life and its useful life</strong>. Intangibles with <strong>indefinite</strong> lives are <em>not</em> amortized; they are tested for impairment.</p>',
+parts:[sched("Amortization schedule",[
+G("A","Cost of the patent",cost,null,"From the purchase."),G("B","Remaining legal life (years)",lg,"n","From the patent filing."),G("C","Expected useful life (years)",u,"n","Management’s estimate."),
+N("D","Life used for amortization (years)",u,"smaller of B and C","The shorter period.","The shorter of "+lg+" and "+u+" is "+u+".",{unit:"n",tol:0}),
+N("E","Annual amortization",an,"A ÷ D","Cost over the amortization period.",m($(cost)+" ÷ "+u+" = "+$(an))),
+N("F","Carrying amount after two years",cost-an*k,"A − 2 × E","Cost less two years of amortization.",m($(cost)+" − 2 × "+$(an)+" = "+$(cost-an*k))),
+C("G","The trademark is",["Amortized over 40 years","Amortized over its useful life","Not amortized; tested for impairment"],2,"What does an indefinite life mean?","Not amortized; it is tested for impairment at least annually.")]),
+JE("Journal entry, December 31, "+Y,[["Amortization expense",an,0,"E"],["Patent",0,an,"E"]])],
+take:"<p>The patent’s cost is spread over "+u+" years, not the longer legal life of "+lg+". The trademark has no annual amortization, but it must be tested for impairment.</p>"};
+}};
+
+/* ----- Changes, errors, repairs ----- */
+GEN.chgest={group:"Changes, errors, and repairs",name:"Change in estimate",blurb:"Revised life and residual value: look forward only.",make:function(){
+var co=company(),an=K(rnd(10,30)),n=pick([8,10]),rv=K(rnd(10,30)),cost=an*n+rv,k=pick([3,4]),bv=cost-an*k,r=pick([3,4,5]),rv2,t=0;
+do{rv2=K(rnd(5,30));t++;}while((bv-rv2)%(r*1000)!==0&&t<400);
+if((bv-rv2)%(r*1000)!==0){rv2=bv-r*K(rnd(8,25));}
+var nd=(bv-rv2)/r;
+return {title:co,
+scenario:'<p>'+esc(co)+' bought equipment on January 1, '+(Y-k)+' for '+$(cost)+'. It has used straight-line depreciation with a '+n+'-year life and a '+$(rv)+' residual value. At the start of '+Y+', engineers conclude the equipment will last '+r+' more years and be worth only '+$(rv2)+' at the end.</p>',
+key:'<p>A change in <strong>estimate</strong> is applied <strong>prospectively</strong>. Prior years are not restated. Take the carrying amount at the start of the year, subtract the <em>new</em> residual value, and divide by the <em>remaining</em> life.</p>',
+parts:[sched("Revised depreciation",[
+G("A","Cost",cost,null,"From the purchase."),G("B","Original annual depreciation",an,null,"Under the old estimates."),G("C","Years depreciated before the change",k,"n","January "+(Y-k)+" through December "+(Y-1)+"."),G("D","New residual value",rv2,null,"Engineers’ revised estimate."),G("E","Remaining life (years)",r,"n","Engineers’ revised estimate."),
+N("F","Carrying amount at the start of "+Y,bv,"A − B × C","Cost less accumulated depreciation.",m($(cost)+" − "+$(an)+" × "+k+" = "+$(bv))),
+N("G","Remaining depreciable base",bv-rv2,"F − D","Subtract the new residual value.",m($(bv)+" − "+$(rv2)+" = "+$(bv-rv2))),
+N("H","New annual depreciation",nd,"G ÷ E","Spread over the remaining life.",m($(bv-rv2)+" ÷ "+r+" = "+$(nd))),
+C("I","How is the change reported?",["Retrospectively; restate prior years","Prospectively; current and future years only","As an error correction"],1,"What do GAAP rules say about changes in estimate?","Prospectively: prior years stay as reported.")]),
+JE("Journal entry, December 31, "+Y,[["Depreciation expense",nd,0,"H"],["Accumulated depreciation",0,nd,"H"]])],
+take:"<p>Depreciation moves from "+$(an)+" to "+$(nd)+" a year starting in "+Y+". No entry corrects earlier years.</p>"};
+}};
+
+GEN.chgmeth={group:"Changes, errors, and repairs",name:"Change in depreciation method",blurb:"Switch from DDB to straight-line for the remaining life.",make:function(){
+var co=company(),cost=25000*rnd(6,16),rv=3000*rnd(2,10),d1=cost*.4,d2=(cost-d1)*.4,bv=cost-d1-d2,nd=(bv-rv)/3;
+return {title:co,
+scenario:'<p>'+esc(co)+' bought a machine on January 1, '+(Y-2)+' for '+$(cost)+'. It has a five-year life and a '+$(rv)+' residual value. The company has used double-declining-balance depreciation for '+(Y-2)+' and '+(Y-1)+'. At the start of '+Y+', it switches to straight-line, which it believes better reflects how the machine is used.</p>',
+key:'<p>A change in depreciation method is treated as a <strong>change in estimate effected by a change in accounting principle</strong>: it is applied <strong>prospectively</strong>. Use the carrying amount at the start of the year, the residual value, and the <em>remaining</em> life.</p>',
+parts:[sched("Switching methods",[
+G("A","Cost",cost,null,"From the purchase."),G("B","Residual value",rv,null,"Unchanged."),G("C","Remaining life at the start of "+Y+" (years)",3,"n","Five-year life less two years used."),
+N("D","DDB depreciation, "+(Y-2),d1,"A × 40%","Twice the straight-line rate on cost.",m($(cost)+" × 40% = "+$(d1))),
+N("E","DDB depreciation, "+(Y-1),d2,"(A − D) × 40%","Twice the straight-line rate on carrying amount.",m($(cost-d1)+" × 40% = "+$(d2))),
+N("F","Carrying amount at the start of "+Y,bv,"A − D − E","Cost less two years of DDB.",m($(cost)+" − "+$(d1)+" − "+$(d2)+" = "+$(bv))),
+N("G","Straight-line depreciation for "+Y,nd,"(F − B) ÷ C","Remaining depreciable base over remaining life.",m("("+$(bv)+" − "+$(rv)+") ÷ 3 = "+$(nd))),
+C("H","Are the "+(Y-2)+" and "+(Y-1)+" financial statements restated?",["Yes","No"],1,"Is a change in method treated retrospectively?","No: the change is prospective.")]),
+JE("Journal entry, December 31, "+Y,[["Depreciation expense",nd,0,"G"],["Accumulated depreciation",0,nd,"G"]])],
+take:"<p>Beginning in "+Y+" the company records "+$(nd)+" a year for three years. Disclosure of the change, and why the new method is preferable, is required.</p>"};
+}};
+
+GEN.error={group:"Changes, errors, and repairs",name:"Correcting an error",blurb:"An asset expensed by mistake: restate, don’t run it through income.",make:function(){
+var co=company(),an=K(rnd(6,20)),n=pick([5,8,10]),cost=an*n,k=pick([2,3]),acc=an*k,re=cost-acc;
+return {title:co,
+scenario:'<p>On January 1, '+(Y-k)+', '+esc(co)+' paid '+$(cost)+' for a machine and recorded it as repairs expense by mistake. The machine has a '+n+'-year life and no residual value (straight-line). The error is discovered during '+Y+', before adjusting entries. Ignore income taxes.</p>',
+key:'<p>An <strong>error</strong> is corrected <strong>retrospectively</strong>: prior statements are restated and the effect on earlier years goes to <strong>retained earnings</strong>, not to current income. Bring the books to what they would show if the asset had been capitalized from the start.</p>',
+parts:[sched("Correction schedule",[
+G("A","Amount expensed in error",cost,null,"Recorded in "+(Y-k)+"."),G("B","Useful life (years)",n,"n","Management’s estimate."),G("C","Years elapsed before this year",k,"n","January "+(Y-k)+" through December "+(Y-1)+"."),
+C("D","Is this a change in estimate or an error?",["Change in estimate","Error"],1,"Was GAAP misapplied?","Error: an asset was expensed instead of capitalized."),
+N("E","Annual depreciation that should have been recorded",an,"A ÷ B","Cost over life.",m($(cost)+" ÷ "+n+" = "+$(an))),
+N("F","Accumulated depreciation that should exist",acc,"E × C","Depreciation for the prior years.",m($(an)+" × "+k+" = "+$(acc))),
+N("G","Understatement of retained earnings",re,"A − F","Expense overstated less depreciation omitted.",m($(cost)+" − "+$(acc)+" = "+$(re)))]),
+JE("Journal entry: correct the error in "+Y,[["Equipment",cost,0,"A"],["Accumulated depreciation",0,acc,"F"],["Retained earnings",0,re,"G"]])],
+take:"<p>The correction restores the "+$(cost)+" asset, records "+$(acc)+" of accumulated depreciation, and credits retained earnings "+$(re)+". Current-year depreciation of "+$(an)+" is then recorded in the usual way.</p>"};
+}};
+
+GEN.repl={group:"Changes, errors, and repairs",name:"Repairs, replacements, and improvements",blurb:"Expense or capitalize, then record a replacement.",make:function(){
+var co=company(),O=K(rnd(30,80,5)),p=pick([.5,.6,.7,.75,.8]),acc=O*p,loss=O-acc,Nw=K(rnd(60,150,5)),rep=rnd(8,25)*100,wing=K(rnd(40,120,10)),lub=rnd(2,9)*100;
+return {title:co,
+scenario:'<p>'+esc(co)+' repaints its warehouse for '+$(rep)+', adds a new loading wing for '+$(wing)+', and pays '+$(lub)+' for routine lubrication of its equipment. It also replaces the warehouse roof for '+$(Nw)+' cash. The old roof cost '+$(O)+' and is '+Math.round(p*100)+'% depreciated.</p>',
+key:'<p><strong>Expense</strong> costs that only maintain an asset. <strong>Capitalize</strong> additions and betterments. For a replacement under the <strong>substitution</strong> approach, remove the old part (cost and accumulated depreciation), record a loss for what is left, and add the new part.</p>',
+parts:[sched("Sort and measure",[
+C("A","Repainting the warehouse ("+$(rep)+")",CHO,1,"Does it add new benefits or just maintain the building?","Expense: ordinary maintenance."),
+C("B","New loading wing ("+$(wing)+")",CHO,0,"Does it add a new physical component?","Capitalize: an addition."),
+C("C","Routine lubrication ("+$(lub)+")",CHO,1,"Does it extend the equipment’s life?","Expense: routine maintenance."),
+G("D","Cost of the old roof",O,null,"Original records."),G("E","Percent depreciated",p,"%","Estimate for the old roof."),G("F","Cost of the new roof",Nw,null,"Paid in cash."),
+N("G","Accumulated depreciation on the old roof",acc,"D × E","Cost times percent depreciated.",m($(O)+" × "+pc(p)+" = "+$(acc))),
+N("H","Loss on replacing the old roof",loss,"D − G","The carrying amount written off.",m($(O)+" − "+$(acc)+" = "+$(loss)))]),
+JE("Journal entry: replace the roof",[["Building",Nw,0,"F"],["Accumulated depreciation",acc,0,"G"],["Loss on replacement",loss,0,"H"],["Building",0,O,"D"],["Cash",0,Nw,"F"]])],
+take:"<p>The repaint and lubrication are expenses; the wing and the new roof are capitalized. Replacing the roof writes off the old roof’s "+$(loss)+" carrying amount as a loss.</p>"};
+}};
+
+/* ----- Impairment ----- */
+GEN.imp={group:"Impairment",name:"Impairment of equipment held and used",blurb:"Recoverability test, measure the loss, record it.",make:function(){
+var co=company(),cost=K(rnd(300,900,10)),acc=K(rnd(80,Math.floor(cost*.45/1000),10)),cv=cost-acc,cf=cv-K(rnd(20,60,5)),fv=cf-K(rnd(20,70,5)),n=pick([4,5,8]),rv0=K(rnd(10,40,5)),nd=Math.floor((fv-rv0)/n/1000)*1000,rv=fv-nd*n,loss=cv-fv;
+return {title:co,
+scenario:'<p>A new competitor causes '+esc(co)+' to review a production line. The line cost '+$(cost)+' and has accumulated depreciation of '+$(acc)+'. Management expects the line to generate undiscounted future cash flows of '+$(cf)+'. An appraiser estimates its fair value at '+$(fv)+'. The residual value is '+$(rv)+' and '+n+' years of life remain.</p>',
+key:'<p>Under U.S. GAAP, test <strong>recoverability</strong> by comparing carrying amount to <strong>undiscounted</strong> future cash flows. If carrying amount is higher, the asset is impaired and the loss is <strong>carrying amount − fair value</strong>. The loss is never reversed.</p>',
+parts:[sched("Impairment test",[
+G("A","Cost",cost,null,"Asset records."),G("B","Accumulated depreciation",acc,null,"Asset records."),G("C","Undiscounted future cash flows",cf,null,"Management’s projection."),G("D","Fair value",fv,null,"Appraisal."),G("E","Residual value",rv,null,"Management’s estimate."),G("F","Remaining life (years)",n,"n","Management’s estimate."),
+N("G","Carrying amount",cv,"A − B","Cost less accumulated depreciation.",m($(cost)+" − "+$(acc)+" = "+$(cv))),
+C("H","Is the asset recoverable?",["Yes, no impairment","No, it is impaired"],1,"Compare G with C.","No: carrying amount of "+$(cv)+" exceeds the "+$(cf)+" of undiscounted cash flows."),
+N("I","Impairment loss",loss,"G − D","Carrying amount minus fair value.",m($(cv)+" − "+$(fv)+" = "+$(loss))),
+N("J","Depreciation per year after the write-down",nd,"(D − E) ÷ F","The new basis is fair value.",m("("+$(fv)+" − "+$(rv)+") ÷ "+n+" = "+$(nd)))]),
+JE("Journal entry: record the impairment",[["Loss on impairment",loss,0,"I"],["Accumulated depreciation",acc,0,"B"],["Equipment",0,cost-fv,"A − D"]])],
+take:"<p>The line passes from "+$(cv)+" to a new basis of "+$(fv)+", with a loss of "+$(loss)+". If the line’s value rebounds later, U.S. GAAP does not allow the loss to be reversed.</p>"};
+}};
+
+GEN.held={group:"Impairment",name:"Assets held for sale",blurb:"Lower of carrying amount or fair value less cost to sell.",make:function(){
+var co=company(),cv=K(rnd(300,900,10)),fv=cv-K(rnd(20,80,5)),sc=K(rnd(8,25)),net=fv-sc,loss=cv-net;
+return {title:co,
+scenario:'<p>'+esc(co)+' commits to a plan to sell a warehouse that has a carrying amount of '+$(cv)+'. A broker estimates fair value at '+$(fv)+' and selling costs at '+$(sc)+'.</p>',
+key:'<p>An asset <strong>held for sale</strong> is reported at the <strong>lower of its carrying amount or fair value less cost to sell</strong>, and <strong>depreciation stops</strong>.</p>',
+parts:[sched("Held-for-sale measurement",[
+G("A","Carrying amount",cv,null,"Asset records."),G("B","Fair value",fv,null,"Broker’s estimate."),G("C","Cost to sell",sc,null,"Broker’s estimate."),
+N("D","Fair value less cost to sell",net,"B − C","Subtract selling costs from fair value.",m($(fv)+" − "+$(sc)+" = "+$(net))),
+C("E","The warehouse is reported at",["Carrying amount","Fair value less cost to sell"],1,"Which is lower, A or D?","D is lower, so the asset is written down."),
+N("F","Loss on the write-down",loss,"A − D","The excess of carrying amount over D.",m($(cv)+" − "+$(net)+" = "+$(loss))),
+C("G","Does the company keep depreciating the warehouse?",["Yes","No"],1,"What happens to depreciation once an asset is held for sale?","No: depreciation stops.")]),
+JE("Journal entry: write down the warehouse",[["Loss on assets held for sale",loss,0,"F"],["Warehouse (held for sale)",0,loss,"F"]])],
+take:"<p>Reporting the warehouse at "+$(net)+" produces a "+$(loss)+" loss. Selling costs are included in the measurement even though they have not been paid yet.</p>"};
+}};
+
+GEN.gw={group:"Impairment",name:"Goodwill and indefinite-life intangibles",blurb:"The reporting-unit test and the one-step trademark test.",make:function(){
+var co=company(),g=K(rnd(150,400,10)),cap=pick([true,false]),ex=cap?g+K(rnd(20,80,10)):K(rnd(40,Math.max(50,g/1000-20),10)),fv=K(rnd(900,1500,50)),cv=fv+ex,gl=Math.min(ex,g),tc=K(rnd(150,400,10)),tf=tc-K(rnd(20,60,5)),tl=tc-tf;
+return {title:co,
+scenario:'<p>At its annual test date, '+esc(co)+' has a reporting unit with a carrying amount of '+$(cv)+', including '+$(g)+' of goodwill, and a fair value of '+$(fv)+'. The company also carries an indefinite-life trademark at '+$(tc)+' with a fair value of '+$(tf)+'.</p>',
+key:'<p>For <strong>goodwill</strong>, compare the reporting unit’s carrying amount to its fair value; the loss is the excess, <strong>limited to the goodwill</strong> in the unit. For an <strong>indefinite-life intangible</strong>, the loss is carrying amount minus fair value. Neither is reversed.</p>',
+parts:[sched("Annual impairment tests",[
+G("A","Carrying amount of the reporting unit",cv,null,"Includes goodwill."),G("B","Fair value of the reporting unit",fv,null,"Valuation."),G("C","Goodwill in the unit",g,null,"Business-combination records."),
+N("D","Excess of carrying amount over fair value",ex,"A − B","How far the carrying amount is above fair value.",m($(cv)+" − "+$(fv)+" = "+$(ex))),
+N("E","Goodwill impairment loss",gl,"smaller of D and C","The loss cannot exceed the goodwill.",m("The smaller of "+$(ex)+" and "+$(g)+" is "+$(gl))),
+G("F","Carrying amount of the trademark",tc,null,"Asset records."),G("G","Fair value of the trademark",tf,null,"Valuation."),
+N("H","Trademark impairment loss",tl,"F − G","Carrying amount minus fair value.",m($(tc)+" − "+$(tf)+" = "+$(tl))),
+N("I","Total impairment losses",gl+tl,"E + H","Add the two losses.",m($(gl)+" + "+$(tl)+" = "+$(gl+tl)))]),
+JE("Journal entry: record the impairments",[["Goodwill impairment loss",gl,0,"E"],["Loss on impairment of trademark",tl,0,"H"],["Goodwill",0,gl,"E"],["Trademark",0,tl,"H"]])],
+take:"<p>"+(cap?"The unit’s shortfall exceeded its goodwill, so the goodwill loss is capped at "+$(g)+".":"The unit’s shortfall is smaller than its goodwill, so the full shortfall is the loss.")+" The trademark loss is the simple gap between its carrying amount and fair value.</p>"};
+}};
+
+GEN.ifrs={group:"Impairment",name:"U.S. GAAP versus IFRS impairment",blurb:"Same asset, two answers: undiscounted test versus recoverable amount.",make:function(){
+var co=company(),cost=K(rnd(300,900,10)),acc=K(rnd(80,Math.floor(cost*.45/1000),10)),cv=cost-acc,cf=cv-K(rnd(20,60,5)),fv=cf-K(rnd(40,90,5)),viu=Math.round((fv+K(rnd(10,40,5)))/1000)*1000;
+if(viu<=fv)viu=fv+10000;
+var lg=cv-fv,li=cv-viu;
+return {title:co,
+scenario:'<p>'+esc(co)+' owns a machine that cost '+$(cost)+' and has accumulated depreciation of '+$(acc)+'. Undiscounted future cash flows are '+$(cf)+'. Fair value less costs of disposal is '+$(fv)+', and value in use (the present value of expected cash flows) is '+$(viu)+'. Compare the U.S. GAAP and IFRS results.</p>',
+key:'<p><strong>U.S. GAAP:</strong> impaired if carrying amount exceeds undiscounted cash flows; loss = carrying amount − fair value. <strong>IFRS:</strong> one step; loss = carrying amount − <strong>recoverable amount</strong>, the higher of fair value less costs of disposal and value in use. IFRS allows later reversals (not for goodwill).</p>',
+parts:[sched("GAAP and IFRS side by side",[
+G("A","Cost",cost,null,"Asset records."),G("B","Accumulated depreciation",acc,null,"Asset records."),G("C","Undiscounted future cash flows",cf,null,"Management’s projection."),G("D","Fair value less costs of disposal",fv,null,"Appraisal."),G("E","Value in use",viu,null,"Present value of expected cash flows."),
+N("F","Carrying amount",cv,"A − B","Cost less accumulated depreciation.",m($(cost)+" − "+$(acc)+" = "+$(cv))),
+N("G","U.S. GAAP impairment loss",lg,"F − D","The asset fails the C test; loss uses fair value.",m($(cv)+" − "+$(fv)+" = "+$(lg))),
+N("H","IFRS recoverable amount",viu,"larger of D and E","The higher of the two measures.","The larger of "+$(fv)+" and "+$(viu)+" is "+$(viu)+"."),
+N("I","IFRS impairment loss",li,"F − H","Carrying amount minus recoverable amount.",m($(cv)+" − "+$(viu)+" = "+$(li))),
+C("J","If conditions improve, can the loss later be reversed?",["Under GAAP only","Under IFRS only","Under both","Under neither"],1,"Which framework prohibits reversal for assets held and used?","Under IFRS only (except goodwill); U.S. GAAP prohibits reversal.")]),
+JE("Journal entry under IFRS",[["Loss on impairment",li,0,"I"],["Accumulated depreciation",acc,0,"B"],["Equipment",0,cost-viu,"A − H"]])],
+take:"<p>The GAAP loss is "+$(lg)+" and the IFRS loss is "+$(li)+": a "+$(lg-li)+" difference because IFRS measures against the higher recoverable amount.</p>"};
+}};
+
+var ORDER=["sl","accel","uop","partial","sale","comp","depl","amort","chgest","chgmeth","error","repl","imp","held","gw","ifrs"];
+
+
+/* ---------- UI ---------- */
+var el=function(id){return document.getElementById(id);};
+var picker=el("picker"),partsEl=el("parts"),sumEl=el("summary");
+var state=null,typeBtns={};
+
+(function buildPicker(){
+  var groups={},gi=0;
+  ORDER.forEach(function(k){var g=GEN[k].group;(groups[g]=groups[g]||[]).push(k);});
+  Object.keys(groups).forEach(function(g){
+    var div=document.createElement("div");div.className="pgroup";
+    var hid="pg-"+(gi++);
+    div.innerHTML='<h3 id="'+hid+'">'+esc(g)+'</h3>';
+    var ul=document.createElement("ul");ul.setAttribute("aria-labelledby",hid);
+    groups[g].forEach(function(k){
+      var li=document.createElement("li"),b=document.createElement("button");
+      b.type="button";b.className="type-btn";b.setAttribute("aria-pressed","false");
+      b.innerHTML='<strong>'+esc(GEN[k].name)+'</strong><span>'+esc(GEN[k].blurb)+'</span>';
+      b.addEventListener("click",function(){start(k,true);});
+      typeBtns[k]=b;li.appendChild(b);ul.appendChild(li);
+    });
+    div.appendChild(ul);picker.appendChild(div);
+  });
+})();
+
+function parseNum(s){
+  s=String(s).trim().replace(/−/g,"-");
+  if(!s)return null;
+  var neg=false;
+  if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1).trim();}
+  s=s.replace(/[$,%\s]/g,"");
+  if(s.charAt(0)==="-"){neg=!neg;s=s.slice(1);}
+  if(!/^(\d+\.?\d*|\.\d+)$/.test(s))return NaN;
+  var v=parseFloat(s);return neg?-v:v;
+}
+function numOK(v,ans,tol,unit){if(v===null||isNaN(v))return false;if(Math.abs(v-ans)<=tol+1e-9)return true;if(unit==="%"&&Math.abs(v*100-ans)<=tol+1e-9)return true;return false;}
+function showVal(v,unit){return unit==="yr"?v.toFixed(1):unit==="n"?String(v):unit==="f"?v.toFixed(4):unit==="x"?v.toFixed(1):unit==="%"?v+"%":unit==="$c"?v.toFixed(2):(v<0?"-":"")+fmt(v);}
+
+function start(k,focus){
+  ORDER.forEach(function(x){typeBtns[x].setAttribute("aria-pressed",x===k?"true":"false");});
+  var p=GEN[k].make();
+  state={k:k,p:p,parts:[]};
+  el("ptype").textContent=GEN[k].name;
+  el("work-title").textContent=p.title;
+  var know=[];
+  p.parts.forEach(function(pt){if(pt.type==="sched")pt.rows.forEach(function(r){if(r.kind==="given")know.push([r.id,r.label,dispU(r.val,r.unit),r.why]);});});
+  (p.facts||[]).forEach(function(f){know.push(["",f[0],f[1],f[2]||""]);});
+  var kh="";
+  if(know.length){
+    kh='<p><strong>Here\'s what we know.</strong> '+any(["Before you calculate anything, read down this list and ask yourself whether each one makes sense.","Some of these come from the story above and some from the company\'s records. I noted where each one comes from.","Make sure you can explain where every one of these comes from before you start."])+' The lettered ones are already filled in as the gray lines in your schedule.</p>'+
+      '<div class="scroll"><table class="know"><caption class="sr-only">What we know</caption><thead><tr><th scope="col">Line</th><th scope="col">What we know</th><th scope="col" class="n">Amount</th><th scope="col">Where it comes from</th></tr></thead><tbody>'+
+      know.map(function(k){return '<tr><td class="ln">'+(k[0]||'<span class="sr-only">not in schedule</span>')+'</td><th scope="row">'+k[1]+'</th><td class="n">'+k[2]+'</td><td class="why">'+(k[3]||'')+'</td></tr>';}).join("")+'</tbody></table></div>';
+  }
+  if(p.given)kh+='<p>'+any(["I also have this table for you:","Here\'s one more piece of information:"])+'</p><div class="scroll">'+p.given+'</div>';
+  el("scenario-say").innerHTML=say(any(["<p>Here's the situation we're working with today.</p>","<p>Let's meet today's company.</p>","<p>Okay, here's our company for this one.</p>"])+p.scenario+kh);
+  el("given").innerHTML="";el("given").hidden=true;
+  el("key-say").innerHTML=say(p.key,{key:true,label:"Before you start, the key idea"});
+  sumEl.hidden=true;sumEl.innerHTML="";
+  partsEl.innerHTML="";
+  var n=0;
+  p.parts.forEach(function(pt,pi){
+    if(pt.type==="note"){var d=document.createElement("div");d.className="part";d.innerHTML=pt.html;partsEl.appendChild(d);state.parts.push({done:true,note:true});return;}
+    n++;
+    var ps={pt:pt,checks:0,done:false,firstRight:0,items:0,idx:pi};
+    state.parts.push(ps);
+    partsEl.appendChild(pt.type==="sched"?buildSched(ps,n,pi):buildJE(ps,n,pi,p.accts||ACCTS));
+  });
+  if(focus){el("work-title").focus({preventScroll:true});el("worksheet").scrollIntoView({block:"start"});}
+}
+
+/* ----- schedule part ----- */
+function buildSched(ps,n,pi){
+  var pt=ps.pt,sec=document.createElement("section");sec.className="part";sec.id="part-"+pi;
+  var hid="ph-"+pi;
+  var hasBuilds=pt.rows.some(function(r){return r.builds;});
+  var h='<h3 id="'+hid+'"><span class="pnum">Part '+n+'</span> '+esc(pt.title)+'<span class="status" id="st-'+pi+'"></span></h3>'+say('<p>'+(n===1?any(["Start here. Fill in the white boxes; the given amounts are already in place.","Let's build the schedule. Use the Builds on column if you get stuck.","First, the numbers. Work top to bottom and each line sets up the next."]):any(["Next up. Keep going, using what you found above.","On to this part. The lines from earlier will help here."]))+(pt.intro?' '+pt.intro:'')+'</p>',{sm:true});
+  h+='<div class="scroll"><table class="sched"><caption class="sr-only">'+esc(pt.title)+'</caption><thead><tr><th scope="col">Line</th><th scope="col">Item</th>'+(hasBuilds?'<th scope="col" class="bo">Builds on</th>':'')+'<th scope="col" class="n">Amount</th></tr></thead><tbody>';
+  pt.rows.forEach(function(r,ri){
+    var rid="r"+pi+"-"+ri;
+    if(r.kind==="given"){
+      h+='<tr class="given"><td class="ln">'+r.id+'</td><td>'+r.label+' <span class="small">(given)</span></td>'+(hasBuilds?'<td class="bo"></td>':'')+'<td class="n">'+dispU(r.val,r.unit)+'</td></tr>';
+      return;
+    }
+    ps.items++;
+    var field;
+    if(r.kind==="choice"){
+      field='<select class="ans" id="'+rid+'" aria-describedby="fb-'+rid+'"><option value="">Select…</option>'+r.options.map(function(o,j){return '<option value="'+j+'">'+esc(o)+'</option>';}).join("")+'</select>';
+    }else{
+      field='<span class="inwrap">'+(r.unit==="$"||r.unit==="$c"?'<span class="u" aria-hidden="true">$</span>':'')+'<input class="ans n" id="'+rid+'" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="fb-'+rid+'">'+(r.unit==="%"?'<span class="u" aria-hidden="true">%</span>':'')+'</span>';
+    }
+    var wide=r.kind==="choice"&&r.options[0].length>20;
+    h+='<tr><td class="ln">'+r.id+'</td><td><label for="'+rid+'">'+r.label+(r.kind==="num"?(r.unit==="%"?' <span class="sr-only">(percent)</span>':r.unit==="sh"?' <span class="sr-only">(shares)</span>':' <span class="sr-only">(dollars)</span>'):'')+'</label><div class="fb" id="fb-'+rid+'" role="status"></div>'+(wide?'<div style="margin-top:.35rem">'+field+'</div>':'')+'</td>'+(hasBuilds?'<td class="bo">'+esc(r.builds)+'</td>':'')+'<td class="amt">'+(wide?'<span class="sr-only">Answer is below the item text</span>':field)+'</td></tr>';
+  });
+  h+='</tbody></table></div><div class="partfb" id="pf-'+pi+'" role="status" aria-live="polite"></div><div class="btns"><button type="button" class="btn" id="chk-'+pi+'">Check this part</button><button type="button" class="btn ghost" id="sol-'+pi+'" hidden>Show solution</button></div>';
+  sec.setAttribute("aria-labelledby",hid);
+  sec.innerHTML=h;
+  sec.querySelector("#chk-"+pi).addEventListener("click",function(){checkSched(ps,pi,false);});
+  sec.querySelector("#sol-"+pi).addEventListener("click",function(){checkSched(ps,pi,true);});
+  sec.querySelectorAll("input.ans").forEach(function(inp){inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();checkSched(ps,pi,false);}});});
+  return sec;
+}
+
+function checkSched(ps,pi,reveal){
+  if(ps.done)return;
+  var pt=ps.pt,right=0,total=0,blank=0,firstBad=null;
+  pt.rows.forEach(function(r,ri){
+    if(r.kind==="given")return;
+    total++;
+    var rid="r"+pi+"-"+ri,inp=el(rid),fb=el("fb-"+rid);
+    if(inp.disabled){right++;return;}
+    var ok;
+    if(r.kind==="choice")ok=inp.value!==""&&Number(inp.value)===r.ans;
+    else{var v=parseNum(inp.value);if(v===null&&!reveal){blank++;}ok=numOK(v,r.ans,r.tol,r.unit);}
+    if(ok){
+      right++;if(ps.checks===0)ps.firstRight++;
+      inp.classList.remove("bad-f");inp.classList.add("ok-f");inp.removeAttribute("aria-invalid");inp.disabled=true;
+      fb.className="fb ok";fb.innerHTML='<span class="tag">'+any(PRAISE)+'</span> '+r.sol;
+    }else if(reveal){
+      inp.value=r.kind==="choice"?String(r.ans):showVal(r.ans,r.unit);
+      inp.classList.remove("bad-f");inp.disabled=true;inp.removeAttribute("aria-invalid");
+      fb.className="fb sol";fb.innerHTML='<span class="tag">Here\'s how I\'d work it:</span> '+r.sol;
+    }else{
+      inp.classList.remove("ok-f");inp.classList.add("bad-f");inp.setAttribute("aria-invalid","true");
+      fb.className="fb bad";fb.innerHTML='<span class="tag">'+(inp.value===""?"Give this one a try.":any(NUDGE))+'</span> '+r.hint;
+      if(!firstBad)firstBad=inp;
+    }
+  });
+  ps.checks++;
+  var pf=el("pf-"+pi);
+  if(right===total||reveal){completePart(ps,pi,reveal);pf.className="partfb "+(reveal?"hint":"ok");pf.innerHTML='<span class="who">'+T.name+':</span> '+(reveal?"No problem. I filled in the solution with my work under each line. Compare it with yours, then let's keep going.":any(["All "+total+" lines are right. Nicely done!","Every line checks out. On to the next part!","That's all "+total+". You're getting the hang of this."]));}
+  else{pf.className="partfb bad";pf.innerHTML='<span class="who">'+T.name+':</span> '+(right?"You have "+right+" of "+total+" right. ":"Let's look at this together. ")+"I marked the lines to revisit in red and left a hint under each one"+(blank?" ("+blank+" still blank)":"")+". Fix those and check again"+(ps.checks>=1?", or ask me to show the solution.":".");el("sol-"+pi).hidden=false;if(firstBad)firstBad.focus();}
+}
+
+/* ----- journal entry part ----- */
+function buildJE(ps,n,pi,accts){
+  var pt=ps.pt,sec=document.createElement("section");sec.className="part";sec.id="part-"+pi;
+  var hid="ph-"+pi,nl=pt.lines.length;
+  ps.items=nl;
+  var h='<h3 id="'+hid+'"><span class="pnum">Part '+n+'</span> '+esc(pt.title)+'<span class="status" id="st-'+pi+'"></span></h3>';
+  h+=say('<p>'+any(["Now let's turn your schedule into a journal entry.","Time to record it. Every number you need is already in your schedule.","Here's where it comes together: the entry."])+' This one has <strong>'+nl+' lines</strong>; leave the unused amount box empty on each line.'+(pt.intro?' '+pt.intro:'')+'</p>',{sm:true});
+  h+='<div class="scroll"><table class="je"><caption class="sr-only">'+esc(pt.title)+'</caption><thead><tr><th scope="col">Account</th><th scope="col" class="n">Debit</th><th scope="col" class="n">Credit</th><th scope="col">Comes from</th></tr></thead><tbody>';
+  for(var i=0;i<nl;i++){
+    var b="j"+pi+"-"+i;
+    h+='<tr id="row-'+b+'"><td class="ac"><label class="sr-only" for="'+b+'a">Line '+(i+1)+' account</label><select class="ans" id="'+b+'a"><option value="">Select account…</option>'+accts.map(function(a){return '<option>'+esc(a)+'</option>';}).join("")+'</select></td>'+
+       '<td class="d"><label class="sr-only" for="'+b+'d">Line '+(i+1)+' debit (dollars)</label><input class="ans n" id="'+b+'d" type="text" inputmode="decimal" autocomplete="off"></td>'+
+       '<td class="c"><label class="sr-only" for="'+b+'c">Line '+(i+1)+' credit (dollars)</label><input class="ans n" id="'+b+'c" type="text" inputmode="decimal" autocomplete="off"></td>'+
+       '<td class="src" id="'+b+'s"><span class="sr-only">Shown after the entry is correct</span><span aria-hidden="true">—</span></td></tr>';
+  }
+  h+='</tbody></table></div><div class="partfb" id="pf-'+pi+'" role="status" aria-live="polite"></div><div class="btns"><button type="button" class="btn" id="chk-'+pi+'">Check this entry</button><button type="button" class="btn ghost" id="sol-'+pi+'" hidden>Show solution</button></div>';
+  sec.setAttribute("aria-labelledby",hid);
+  sec.innerHTML=h;
+  sec.querySelector("#chk-"+pi).addEventListener("click",function(){checkJE(ps,pi,false);});
+  sec.querySelector("#sol-"+pi).addEventListener("click",function(){checkJE(ps,pi,true);});
+  return sec;
+}
+
+function checkJE(ps,pi,reveal){
+  if(ps.done)return;
+  var pt=ps.pt,nl=pt.lines.length,rows=[],used={},right=0,tD=0,tC=0,blank=0;
+  for(var i=0;i<nl;i++){
+    var b="j"+pi+"-"+i,a=el(b+"a").value,d=parseNum(el(b+"d").value),c=parseNum(el(b+"c").value);
+    if(!a&&d===null&&c===null)blank++;
+    tD+=(d>0?d:0);tC+=(c>0?c:0);
+    rows.push({b:b,a:a,d:d===null?0:d,c:c===null?0:c,bad:isNaN(d)||isNaN(c)});
+  }
+  if(reveal){
+    pt.lines.forEach(function(l,i){var b="j"+pi+"-"+i;el(b+"a").value=l.acct;el(b+"d").value=l.dr?fmt(l.dr):"";el(b+"c").value=l.cr?fmt(l.cr):"";});
+    pt.lines.forEach(function(l,i){markRow("j"+pi+"-"+i,null,l);});
+    completePart(ps,pi,true);
+    var pf=el("pf-"+pi);pf.className="partfb hint";pf.innerHTML='<span class="who">'+T.name+':</span> Here\'s the entry. Look at the <strong>Comes from</strong> column: every amount is a line you already worked in the schedule.';
+    return;
+  }
+  /* match each student row to an unused expected line */
+  var hit=[];
+  rows.forEach(function(r){
+    var m=-1;
+    pt.lines.forEach(function(l,li){if(m<0&&!used[li]&&l.acct===r.a&&!r.bad&&Math.abs(r.d-l.dr)<=1&&Math.abs(r.c-l.cr)<=1)m=li;});
+    if(m>=0){used[m]=1;right++;if(ps.checks===0)ps.firstRight++;}
+    hit.push(m);
+  });
+  ps.checks++;
+  rows.forEach(function(r,i){markRow(r.b,hit[i]>=0,hit[i]>=0?pt.lines[hit[i]]:null);});
+  var pf=el("pf-"+pi);
+  if(right===nl){completePart(ps,pi,false);pf.className="partfb ok";pf.innerHTML='<span class="who">'+T.name+':</span> '+any(["That entry is right and it balances!","Debits equal credits and every account is right. Great work!"])+' Check the <strong>Comes from</strong> column to see how each amount flows straight from your schedule.';return;}
+  var msgs=[right?"You have "+right+" of "+nl+" lines right.":"Not there yet, but that's what practice is for."];
+  if(Math.abs(tD-tC)>1)msgs.push("Your debits ("+$(tD)+") don't equal your credits ("+$(tC)+"), so something's off.");
+  var missing=pt.lines.filter(function(l,li){return !used[li];}).map(function(l){return l.acct;});
+  if(ps.checks===1)msgs.push("Here's a hint: this entry uses "+uniq(pt.lines.map(function(l){return l.acct;})).join(", ")+". Each amount is one of the lettered lines in your schedule.");
+  else msgs.push("Still missing: "+uniq(missing).join(", ")+". Ask yourself whether each one is increasing or decreasing, and which side that means. Or I can show you the solution.");
+  pf.className="partfb bad";pf.innerHTML='<span class="who">'+T.name+':</span> '+esc(msgs.join(" "));
+  el("sol-"+pi).hidden=false;
+  var firstBadRow=rows.filter(function(r,i){return hit[i]<0;})[0];if(firstBadRow)el(firstBadRow.b+"a").focus();
+}
+function uniq(a){return a.filter(function(x,i){return a.indexOf(x)===i;});}
+function markRow(b,ok,line){
+  ["a","d","c"].forEach(function(s){var f=el(b+s);f.classList.remove("ok-f","bad-f");f.removeAttribute("aria-invalid");
+    if(ok===true){f.classList.add("ok-f");f.disabled=true;}
+    else if(ok===false){f.classList.add("bad-f");f.setAttribute("aria-invalid","true");}
+    else{f.disabled=true;}});
+  var s=el(b+"s");
+  if(line&&ok!==false)s.innerHTML='<span class="chip">Line '+esc(line.src)+'</span>';
+}
+
+function completePart(ps,pi,revealed){
+  ps.done=true;ps.revealed=revealed;
+  var sec=el("part-"+pi);sec.classList.add("complete");
+  el("st-"+pi).textContent=revealed?"Solution shown":"Complete";
+  el("chk-"+pi).disabled=true;el("sol-"+pi).hidden=true;
+  sec.querySelectorAll("input,select").forEach(function(f){f.disabled=true;});
+  if(state.parts.every(function(p){return p.done;}))summary();
+}
+
+function summary(){
+  var p=state.p,tot=0,first=0,rev=0;
+  state.parts.forEach(function(ps){if(ps.note)return;tot+=ps.items;first+=ps.firstRight;if(ps.revealed)rev++;});
+  var cheer=first===tot?"Every answer right on the first try. Impressive!":(first>=tot*.7?"Strong work. You're close to mastering this.":"Good effort. Try another set of numbers and watch how much easier it gets.");
+  sumEl.innerHTML='<h3>Problem complete</h3><ul class="score" aria-label="Your results"><li>Right on the first check: '+first+' of '+tot+'</li><li>Parts with solution shown: '+rev+'</li></ul>'+say('<p>'+cheer+' One last thing I want you to remember:</p>'+p.take)+'<div class="btns"><button type="button" class="btn" id="again-btn">Try another with new numbers</button><button type="button" class="btn ghost" id="pick-btn">Choose a different problem type</button></div>';
+  sumEl.hidden=false;
+  el("again-btn").addEventListener("click",function(){start(state.k,true);});
+  el("pick-btn").addEventListener("click",function(){el("pick-title").scrollIntoView({block:"start"});typeBtns[state.k].focus();});
+  sumEl.focus();
+}
+
+el("intro").innerHTML=say('<p>Hi, I\'m <strong>'+T.name+'</strong>, '+T.bio+'. I\'ll be your tutor for depreciation, disposals, and impairment today. '+T.style+'</p>'+
+  '<ul><li>Pick a topic below. Each one is a <strong>worksheet</strong> with lettered lines (A, B, C …). The <strong>Builds on</strong> column tells you which earlier lines feed each answer.</li>'+
+  '<li>Fill in a part, then press <strong>Check this part</strong>. I\'ll mark answers green or red and give you a hint on the red ones. After your first check, you can ask me to <strong>Show solution</strong>.</li>'+
+  '<li>Most problems end with a <strong>journal entry</strong>. Once it\'s right, the <strong>Comes from</strong> column shows where each amount came from.</li></ul>'+
+  '<p class="small">Quick tips: whole dollars, commas optional. Per-share amounts go to the cent, like <span class="math">0.25</span>. Enter a loss or decrease as <span class="math">-12,000</span> or <span class="math">(12,000)</span>, and rates as percents like <span class="math">12.5</span>.</p>',{label:T.name+", your tutor"});
+el("sub").textContent="Your tutor today is "+T.name+". Work each schedule, then record the journal entry.";
+el("new-btn").addEventListener("click",function(){if(state)start(state.k,true);});
+el("print-btn").addEventListener("click",function(){window.print();});
+start("sl",false);
+
+/* expose for self-checks */
+window.__tutor={GEN:GEN,ORDER:ORDER,start:start,state:function(){return state;}};
+})();
+</script>
+</body>
+</html>
