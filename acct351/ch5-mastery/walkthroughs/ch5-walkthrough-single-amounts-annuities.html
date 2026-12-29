@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guided Walkthrough: Single Amounts and Annuities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#592C88; --purple-dk:#3B1D5C; --purple-lt:#F3EEF9; --gold:#C1A875; --gold-lt:#F3EEE3;
+  --ink:#1F1A24; --muted:#4F4A55; --line:#D9D2E3; --paper:#FFFFFF; --bg:#FAF8FC;
+  --ok:#1E6B3A; --ok-bg:#E6F4EA; --bad:#A4161A; --bad-bg:#FBE9EA; --key:#14532D; --key-bg:#E7F5EC;
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;line-height:1.6}
+a{color:var(--purple)} a:hover{color:var(--purple-dk)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 5px var(--purple-dk)}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--ink);padding:.5rem 1rem;z-index:10;font-family:Inter,Arial,sans-serif}
+.skip:focus{left:1rem}
+header.banner{background:var(--purple);color:#fff;border-bottom:6px solid var(--gold)}
+header.banner .inner{max-width:960px;margin:0 auto;padding:1.6rem 1.25rem 1.3rem}
+header.banner .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 .35rem}
+header.banner h1{font-family:Inter,Arial,sans-serif;font-weight:800;font-size:1.9rem;line-height:1.2;margin:0}
+header.banner p.sub{margin:.5rem 0 0;color:#EDE6F5;font-size:1rem}
+.instructor-banner{background:#A4161A;color:#fff;font-family:Inter,Arial,sans-serif;font-weight:700;text-align:center;padding:.6rem 1rem;letter-spacing:.03em}
+main{max-width:960px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+h2{font-family:Inter,Arial,sans-serif;color:var(--purple-dk);font-size:1.45rem;margin:2.2rem 0 .6rem;padding-bottom:.3rem;border-bottom:3px solid var(--gold)}
+h3{font-family:Inter,Arial,sans-serif;color:var(--purple);font-size:1.15rem;margin:1.6rem 0 .4rem}
+h4{font-family:Inter,Arial,sans-serif;font-size:1rem;margin:1.2rem 0 .3rem;color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.toc{background:var(--purple-lt);border-left:6px solid var(--purple)}
+.toc ol{margin:.3rem 0 0 1.2rem;padding:0}
+.callout{border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0;border-left:6px solid}
+.callout .label{display:block;font-family:Inter,Arial,sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem}
+.callout.key{background:var(--gold-lt);border-color:var(--gold)}
+.callout.important{background:#FFF1F1;border-color:var(--bad)}
+.callout.tip{background:var(--purple-lt);border-color:var(--purple)}
+.callout.ifrs{background:#EEF5FB;border-color:#1D4E89}
+.callout.update{background:#F1F7EE;border-color:var(--ok)}
+.def{font-weight:700;color:var(--purple-dk)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.95rem;background:#fff}
+caption{text-align:left;font-family:Inter,Arial,sans-serif;font-weight:700;color:var(--purple-dk);padding:.3rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .65rem;vertical-align:top;text-align:left}
+thead th{background:var(--purple);color:#fff;font-family:Inter,Arial,sans-serif;font-size:.9rem}
+tbody th{background:var(--purple-lt);font-family:Inter,Arial,sans-serif}
+td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+tr.total td{font-weight:700;border-top:2px solid var(--ink)}
+.table-wrap{overflow-x:auto}
+.mono{font-family:"IBM Plex Mono",monospace}
+.formula{font-family:"IBM Plex Mono",monospace;background:var(--purple-lt);padding:.6rem .9rem;border-radius:6px;display:block;margin:.6rem 0}
+/* Interactive */
+.step{background:#fff;border:1px solid var(--line);border-left:6px solid var(--purple);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}
+.step h3{margin-top:0}
+.q{margin:.9rem 0;padding:.75rem .9rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+.q > label,.q .prompt{display:block;font-weight:600;margin-bottom:.4rem}
+input[type=text],input[type=number],select,textarea{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:.95rem;padding:.45rem .55rem;border:2px solid #77707F;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input.money{width:11rem;text-align:right}
+select{font-family:Inter,Arial,sans-serif;min-width:16rem}
+textarea{width:100%;min-height:7rem;font-family:"Source Serif 4",Georgia,serif}
+input.correct,select.correct{border-color:var(--ok);background:var(--ok-bg)}
+input.wrong,select.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.btn{font-family:Inter,Arial,sans-serif;font-weight:700;font-size:.95rem;border:2px solid var(--purple);background:var(--purple);color:#fff;border-radius:8px;padding:.55rem 1.1rem;cursor:pointer;margin:.4rem .4rem .4rem 0}
+.btn:hover{background:var(--purple-dk)}
+.btn.secondary{background:#fff;color:var(--purple)}
+.btn.gold{background:var(--gold);border-color:#592C88;color:var(--ink)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.fb{margin-top:.5rem;font-family:Inter,Arial,sans-serif;font-size:.93rem;font-weight:600}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.explain{display:none;margin-top:.6rem;background:var(--key-bg);border-left:5px solid var(--key);padding:.7rem .9rem;border-radius:6px}
+.explain.show{display:block}
+.key{background:var(--key-bg);border:2px solid var(--key);color:var(--key);font-family:"IBM Plex Mono",monospace;font-size:.88rem;padding:.25rem .5rem;border-radius:5px;display:inline-block;margin-top:.35rem}
+.summary{font-family:Inter,Arial,sans-serif;font-weight:700;padding:.6rem .9rem;border-radius:8px;background:var(--purple-lt);margin:.6rem 0}
+.idbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;background:var(--gold-lt);border:2px solid var(--gold);border-radius:10px;padding:1rem 1.2rem}
+.idbar label{font-family:Inter,Arial,sans-serif;font-weight:700;display:block}
+.problem{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin:1.4rem 0}
+.problem > h2{margin-top:.2rem}
+.part{break-inside:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.75rem;background:var(--purple);color:#fff;border-radius:999px;padding:.1rem .55rem;vertical-align:middle}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:720px){.grid2{grid-template-columns:1fr} header.banner h1{font-size:1.5rem} select{min-width:0;width:100%}}
+footer{max-width:960px;margin:0 auto;padding:1rem 1.25rem 2rem;color:var(--muted);font-size:.85rem;font-family:Inter,Arial,sans-serif}
+@media print{
+  .btn,.skip,.idbar .btn{display:none!important}
+  body{background:#fff}
+  .problem{page-break-before:always;border:none}
+  h2,h3{break-after:avoid}
+  .explain{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+table.je{width:auto;min-width:min(100%,560px)}
+table.je td.cr{padding-left:2.4rem}
+table.je td.num{min-width:7rem}
+.tacct{display:inline-block;vertical-align:top;margin:.4rem 1rem .8rem 0;min-width:220px}
+.tacct table{margin:0}
+
+
+/* Official WCU Purple #592C88 and Catamount Gold #C1A875; gold carries only dark text */
+:root{--gold:#C1A875;--gold-lt:#F3EEE3}
+header.banner{border-bottom:10px solid #C1A875}
+header.banner .eyebrow{display:inline-block;background:#C1A875;color:#2C1B39;padding:.2rem .6rem;border-radius:4px;font-weight:600}
+.btn.gold{border-color:#592C88;color:#2C1B39}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="banner"><div class="inner">
+<p class="eyebrow">ACCT 351 · Guided Walkthrough</p>
+<h1>Single Amounts and Annuities</h1>
+<p class="sub">Choose the tool, then compute the present value.</p>
+</div></header>
+<main id="main" tabindex="-1">
+<div class="card"><h2 style="margin-top:0">How this walkthrough works</h2><p>Answer each question, then select <em>Check answer</em>. After checking, you can open the explanation. Check every question to unlock your completion code.</p><div class="summary" id="progress" aria-live="polite"></div></div><p>Round to whole dollars. Answers within $10 are accepted.</p><details><summary><strong>Present value tables</strong></summary><div style="overflow-x:auto"><div class="table-wrap" tabindex="0" role="region" aria-label="Present value of $1"><table><caption>Present value of $1</caption><thead><tr><th scope="col">n</th><th scope="col" class=num>2%</th><th scope="col" class=num>3%</th><th scope="col" class=num>4%</th><th scope="col" class=num>5%</th><th scope="col" class=num>6%</th><th scope="col" class=num>7%</th><th scope="col" class=num>8%</th><th scope="col" class=num>9%</th><th scope="col" class=num>10%</th><th scope="col" class=num>12%</th></tr></thead><tbody><tr><th scope="row">1</th><td class=num>0.98039</td><td class=num>0.97087</td><td class=num>0.96154</td><td class=num>0.95238</td><td class=num>0.94340</td><td class=num>0.93458</td><td class=num>0.92593</td><td class=num>0.91743</td><td class=num>0.90909</td><td class=num>0.89286</td></tr><tr><th scope="row">2</th><td class=num>0.96117</td><td class=num>0.94260</td><td class=num>0.92456</td><td class=num>0.90703</td><td class=num>0.89000</td><td class=num>0.87344</td><td class=num>0.85734</td><td class=num>0.84168</td><td class=num>0.82645</td><td class=num>0.79719</td></tr><tr><th scope="row">3</th><td class=num>0.94232</td><td class=num>0.91514</td><td class=num>0.88900</td><td class=num>0.86384</td><td class=num>0.83962</td><td class=num>0.81630</td><td class=num>0.79383</td><td class=num>0.77218</td><td class=num>0.75131</td><td class=num>0.71178</td></tr><tr><th scope="row">4</th><td class=num>0.92385</td><td class=num>0.88849</td><td class=num>0.85480</td><td class=num>0.82270</td><td class=num>0.79209</td><td class=num>0.76290</td><td class=num>0.73503</td><td class=num>0.70843</td><td class=num>0.68301</td><td class=num>0.63552</td></tr><tr><th scope="row">5</th><td class=num>0.90573</td><td class=num>0.86261</td><td class=num>0.82193</td><td class=num>0.78353</td><td class=num>0.74726</td><td class=num>0.71299</td><td class=num>0.68058</td><td class=num>0.64993</td><td class=num>0.62092</td><td class=num>0.56743</td></tr><tr><th scope="row">6</th><td class=num>0.88797</td><td class=num>0.83748</td><td class=num>0.79031</td><td class=num>0.74622</td><td class=num>0.70496</td><td class=num>0.66634</td><td class=num>0.63017</td><td class=num>0.59627</td><td class=num>0.56447</td><td class=num>0.50663</td></tr><tr><th scope="row">8</th><td class=num>0.85349</td><td class=num>0.78941</td><td class=num>0.73069</td><td class=num>0.67684</td><td class=num>0.62741</td><td class=num>0.58201</td><td class=num>0.54027</td><td class=num>0.50187</td><td class=num>0.46651</td><td class=num>0.40388</td></tr><tr><th scope="row">10</th><td class=num>0.82035</td><td class=num>0.74409</td><td class=num>0.67556</td><td class=num>0.61391</td><td class=num>0.55839</td><td class=num>0.50835</td><td class=num>0.46319</td><td class=num>0.42241</td><td class=num>0.38554</td><td class=num>0.32197</td></tr><tr><th scope="row">12</th><td class=num>0.78849</td><td class=num>0.70138</td><td class=num>0.62460</td><td class=num>0.55684</td><td class=num>0.49697</td><td class=num>0.44401</td><td class=num>0.39711</td><td class=num>0.35553</td><td class=num>0.31863</td><td class=num>0.25668</td></tr><tr><th scope="row">16</th><td class=num>0.72845</td><td class=num>0.62317</td><td class=num>0.53391</td><td class=num>0.45811</td><td class=num>0.39365</td><td class=num>0.33873</td><td class=num>0.29189</td><td class=num>0.25187</td><td class=num>0.21763</td><td class=num>0.16312</td></tr><tr><th scope="row">20</th><td class=num>0.67297</td><td class=num>0.55368</td><td class=num>0.45639</td><td class=num>0.37689</td><td class=num>0.31180</td><td class=num>0.25842</td><td class=num>0.21455</td><td class=num>0.17843</td><td class=num>0.14864</td><td class=num>0.10367</td></tr></tbody></table></div><div class="table-wrap" tabindex="0" role="region" aria-label="Present value of an ordinary annuity of $1"><table><caption>Present value of an ordinary annuity of $1</caption><thead><tr><th scope="col">n</th><th scope="col" class=num>2%</th><th scope="col" class=num>3%</th><th scope="col" class=num>4%</th><th scope="col" class=num>5%</th><th scope="col" class=num>6%</th><th scope="col" class=num>7%</th><th scope="col" class=num>8%</th><th scope="col" class=num>9%</th><th scope="col" class=num>10%</th><th scope="col" class=num>12%</th></tr></thead><tbody><tr><th scope="row">1</th><td class=num>0.98039</td><td class=num>0.97087</td><td class=num>0.96154</td><td class=num>0.95238</td><td class=num>0.94340</td><td class=num>0.93458</td><td class=num>0.92593</td><td class=num>0.91743</td><td class=num>0.90909</td><td class=num>0.89286</td></tr><tr><th scope="row">2</th><td class=num>1.94156</td><td class=num>1.91347</td><td class=num>1.88609</td><td class=num>1.85941</td><td class=num>1.83339</td><td class=num>1.80802</td><td class=num>1.78326</td><td class=num>1.75911</td><td class=num>1.73554</td><td class=num>1.69005</td></tr><tr><th scope="row">3</th><td class=num>2.88388</td><td class=num>2.82861</td><td class=num>2.77509</td><td class=num>2.72325</td><td class=num>2.67301</td><td class=num>2.62432</td><td class=num>2.57710</td><td class=num>2.53129</td><td class=num>2.48685</td><td class=num>2.40183</td></tr><tr><th scope="row">4</th><td class=num>3.80773</td><td class=num>3.71710</td><td class=num>3.62990</td><td class=num>3.54595</td><td class=num>3.46511</td><td class=num>3.38721</td><td class=num>3.31213</td><td class=num>3.23972</td><td class=num>3.16987</td><td class=num>3.03735</td></tr><tr><th scope="row">5</th><td class=num>4.71346</td><td class=num>4.57971</td><td class=num>4.45182</td><td class=num>4.32948</td><td class=num>4.21236</td><td class=num>4.10020</td><td class=num>3.99271</td><td class=num>3.88965</td><td class=num>3.79079</td><td class=num>3.60478</td></tr><tr><th scope="row">6</th><td class=num>5.60143</td><td class=num>5.41719</td><td class=num>5.24214</td><td class=num>5.07569</td><td class=num>4.91732</td><td class=num>4.76654</td><td class=num>4.62288</td><td class=num>4.48592</td><td class=num>4.35526</td><td class=num>4.11141</td></tr><tr><th scope="row">8</th><td class=num>7.32548</td><td class=num>7.01969</td><td class=num>6.73274</td><td class=num>6.46321</td><td class=num>6.20979</td><td class=num>5.97130</td><td class=num>5.74664</td><td class=num>5.53482</td><td class=num>5.33493</td><td class=num>4.96764</td></tr><tr><th scope="row">10</th><td class=num>8.98259</td><td class=num>8.53020</td><td class=num>8.11090</td><td class=num>7.72173</td><td class=num>7.36009</td><td class=num>7.02358</td><td class=num>6.71008</td><td class=num>6.41766</td><td class=num>6.14457</td><td class=num>5.65022</td></tr><tr><th scope="row">12</th><td class=num>10.57534</td><td class=num>9.95400</td><td class=num>9.38507</td><td class=num>8.86325</td><td class=num>8.38384</td><td class=num>7.94269</td><td class=num>7.53608</td><td class=num>7.16073</td><td class=num>6.81369</td><td class=num>6.19437</td></tr><tr><th scope="row">16</th><td class=num>13.57771</td><td class=num>12.56110</td><td class=num>11.65230</td><td class=num>10.83777</td><td class=num>10.10590</td><td class=num>9.44665</td><td class=num>8.85137</td><td class=num>8.31256</td><td class=num>7.82371</td><td class=num>6.97399</td></tr><tr><th scope="row">20</th><td class=num>16.35143</td><td class=num>14.87747</td><td class=num>13.59033</td><td class=num>12.46221</td><td class=num>11.46992</td><td class=num>10.59401</td><td class=num>9.81815</td><td class=num>9.12855</td><td class=num>8.51356</td><td class=num>7.46944</td></tr></tbody></table></div></div></details><div class="step"><h3>Step 1: Choose the tool</h3><div class="q" data-kind="sel" data-answer="Single amount"><label for="q1">One payment due in 6 years</label><select id="q1" aria-describedby="q1-fb"><option value="">— Select —</option><option value="Single amount">Single amount</option><option value="Ordinary annuity">Ordinary annuity</option><option value="Annuity due">Annuity due</option><option value="Deferred annuity">Deferred annuity</option></select><div><button type="button" class="btn check" disabled>Check answer</button><button type="button" class="btn secondary reveal" disabled aria-expanded="false" aria-controls="q1-ex">Show explanation</button></div><div class="fb" id="q1-fb" aria-live="polite"></div><div class="explain" id="q1-ex"><p>There is only one cash flow.</p></div></div><div class="q" data-kind="sel" data-answer="Annuity due"><label for="q2">Lease payments at the start of each year</label><select id="q2" aria-describedby="q2-fb"><option value="">— Select —</option><option value="Single amount">Single amount</option><option value="Ordinary annuity">Ordinary annuity</option><option value="Annuity due">Annuity due</option><option value="Deferred annuity">Deferred annuity</option></select><div><button type="button" class="btn check" disabled>Check answer</button><button type="button" class="btn secondary reveal" disabled aria-expanded="false" aria-controls="q2-ex">Show explanation</button></div><div class="fb" id="q2-fb" aria-live="polite"></div><div class="explain" id="q2-ex"><p>Payments are made in advance.</p></div></div><div class="q" data-kind="sel" data-answer="Ordinary annuity"><label for="q3">Bond interest paid at the end of each half year</label><select id="q3" aria-describedby="q3-fb"><option value="">— Select —</option><option value="Single amount">Single amount</option><option value="Ordinary annuity">Ordinary annuity</option><option value="Annuity due">Annuity due</option><option value="Deferred annuity">Deferred annuity</option></select><div><button type="button" class="btn check" disabled>Check answer</button><button type="button" class="btn secondary reveal" disabled aria-expanded="false" aria-controls="q3-ex">Show explanation</button></div><div class="fb" id="q3-fb" aria-live="polite"></div><div class="explain" id="q3-ex"><p>Payments come at the end of each period.</p></div></div><div class="q" data-kind="sel" data-answer="Deferred annuity"><label for="q4">Retirement benefits that begin in 10 years</label><select id="q4" aria-describedby="q4-fb"><option value="">— Select —</option><option value="Single amount">Single amount</option><option value="Ordinary annuity">Ordinary annuity</option><option value="Annuity due">Annuity due</option><option value="Deferred annuity">Deferred annuity</option></select><div><button type="button" class="btn check" disabled>Check answer</button><button type="button" class="btn secondary reveal" disabled aria-expanded="false" aria-controls="q4-ex">Show explanation</button></div><div class="fb" id="q4-fb" aria-live="polite"></div><div class="explain" id="q4-ex"><p>The first payment is more than one period away.</p></div></div></div><div class="step"><h3>Step 2: Single amounts</h3><div class="q" data-kind="num" data-answer="34029"><label for="q5">Present value of $50,000 due in 5 years at 8%</label><input id="q5" type="text" inputmode="decimal" class="money" autocomplete="off" aria-describedby="q5-fb"><div><button type="button" class="btn check" disabled>Check answer</button><button type="button" class="btn secondary reveal" disabled aria-expanded="false" aria-controls="q5-ex">Show explanation</button></div><div class="fb" id="q5-fb" aria-live="polite"></div><div class="explain" id="q5-ex"><p>50,000 × 0.68058 = 34,029.</p></div></div><div class="q" data-kind="num" data-answer="29849"><label for="q6">Present value of $40,000 due in 3 years at 10%, compounded semiannually</label><input id="q6" type="text" inputmode="decimal" class="money" autocomplete="off" aria-describedby="q6-fb"><div><button type="button" class="btn check" disabled>Check answer</button><button type="button" class="btn secondary reveal" disabled aria-expanded="false" aria-controls="q6-ex">Show explanation</button></div><div class="fb" id="q6-fb" aria-live="polite"></div><div class="explain" id="q6-ex"><p>40,000 × 0.74622 = 29,849.</p></div></div><div class="q" data-kind="dec" data-answer="5"><label for="q7">$20,000 today equals $29,387 in the future at 8%. How many years?</label><input id="q7" type="text" inputmode="decimal" class="money" autocomplete="off" aria-describedby="q7-fb"><div><button type="button" class="btn check" disabled>Check answer</button><button type="button" class="btn secondary reveal" disabled aria-expanded="false" aria-controls="q7-ex">Show explanation</button></div><div class="fb" id="q7-fb" aria-live="polite"></div><div class="explain" id="q7-ex"><p>20,000 ÷ 29,387 = 0.68058, which is n = 5.</p></div></div></div><div class="step"><h3>Step 3: Annuities of $10,000 a year for 5 years at 8%</h3><div class="q" data-kind="num" data-answer="39927"><label for="q8">Ordinary annuity</label><input id="q8" type="text" inputmode="decimal" class="money" autocomplete="off" aria-describedby="q8-fb"><div><button type="button" class="btn check" disabled>Check answer</button><button type="button" class="btn secondary reveal" disabled aria-expanded="false" aria-controls="q8-ex">Show explanation</button></div><div class="fb" id="q8-fb" aria-live="polite"></div><div class="explain" id="q8-ex"><p>10,000 × 3.99271 = 39,927.</p></div></div><div class="q" data-kind="num" data-answer="43121"><label for="q9">Annuity due</label><input id="q9" type="text" inputmode="decimal" class="money" autocomplete="off" aria-describedby="q9-fb"><div><button type="button" class="btn check" disabled>Check answer</button><button type="button" class="btn secondary reveal" disabled aria-expanded="false" aria-controls="q9-ex">Show explanation</button></div><div class="fb" id="q9-fb" aria-live="polite"></div><div class="explain" id="q9-ex"><p>39,927 × 1.08 = 43,121.</p></div></div><div class="q" data-kind="num" data-answer="34231"><label for="q10">Deferred, first payment 3 years from today</label><input id="q10" type="text" inputmode="decimal" class="money" autocomplete="off" aria-describedby="q10-fb"><div><button type="button" class="btn check" disabled>Check answer</button><button type="button" class="btn secondary reveal" disabled aria-expanded="false" aria-controls="q10-ex">Show explanation</button></div><div class="fb" id="q10-fb" aria-live="polite"></div><div class="explain" id="q10-ex"><p>39,927 × 0.85734 = 34,231.</p></div></div></div><div class="step"><h3>Step 4: Solve for the payment</h3><div class="q" data-kind="num" data-answer="30867"><label for="q11">Borrow $100,000 at 9% and repay in 4 equal year-end payments. Each payment is</label><input id="q11" type="text" inputmode="decimal" class="money" autocomplete="off" aria-describedby="q11-fb"><div><button type="button" class="btn check" disabled>Check answer</button><button type="button" class="btn secondary reveal" disabled aria-expanded="false" aria-controls="q11-ex">Show explanation</button></div><div class="fb" id="q11-fb" aria-live="polite"></div><div class="explain" id="q11-ex"><p>100,000 ÷ 3.23972 = 30,867.</p></div></div></div><div class="card" id="codecard" role="status" aria-live="polite"><h2 style="margin-top:0">Completion code</h2><p id="codemsg">Check every question in this walkthrough to unlock your code.</p></div>
+</main>
+<footer>ACCT 351 · Intermediate Accounting I · Western Carolina University · <span class="yr"></span></footer>
+<script>
+(function(){const btns=[...document.querySelectorAll('.btn.check')],done=new Set(),msg=document.getElementById('codemsg');
+function left(){const n=btns.length-done.size;msg.textContent=n?'Check every question to unlock your code. '+n+' left.':'Your code is PVALUE-CH5-4H8Q. Enter it in the Canvas path step.';}
+btns.forEach(b=>b.addEventListener('click',()=>{done.add(b);left();}));left();})();
+</script>
+<script>
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+
+(function(){
+  const Y=new Date().getFullYear();
+  document.querySelectorAll('.y1').forEach(e=>e.textContent=Y-1);
+  document.querySelectorAll('.y2').forEach(e=>e.textContent=Y);
+  const qs=[...document.querySelectorAll('.q:not(.written)')];
+  const prog=document.getElementById('progress');
+  function parse(s){s=String(s).trim().replace(/[$,\s]/g,'');let neg=false;if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1);}const v=parseFloat(s);if(isNaN(v))return NaN;return neg?-v:v;}
+  function update(){const c=qs.filter(q=>q.dataset.ok==='1').length;if(prog)prog.textContent='Progress: '+c+' of '+qs.length+' answered correctly';}
+  qs.forEach(q=>{
+    const inp=q.querySelector('input,select'),chk=q.querySelector('.check'),rev=q.querySelector('.reveal'),fb=q.querySelector('.fb'),ex=q.querySelector('.explain');
+    inp.addEventListener('input',()=>{chk.disabled=inp.value.trim()==='';});
+    inp.addEventListener('change',()=>{chk.disabled=inp.value.trim()==='';});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!chk.disabled){e.preventDefault();chk.click();}});
+    chk.addEventListener('click',()=>{
+      let ok;
+      if(q.dataset.kind==='num'){ok=Math.abs(parse(inp.value)-parseFloat(q.dataset.answer))<=10;}else if(q.dataset.kind==='dec'){ok=Math.abs(parse(inp.value)-parseFloat(q.dataset.answer))<0.05;}
+      else ok=inp.value===q.dataset.answer;
+      inp.classList.toggle('correct',ok);inp.classList.toggle('wrong',!ok);
+      inp.setAttribute('aria-invalid',ok?'false':'true');
+      fb.className='fb '+(ok?'ok':'no');
+      fb.textContent=ok?'✓ Correct.':'✗ Not quite. Try again, or open the explanation.';
+      q.dataset.ok=ok?'1':'0';
+      rev.disabled=false;update();
+    });
+    rev.addEventListener('click',()=>{const s=ex.classList.toggle('show');rev.setAttribute('aria-expanded',s);rev.textContent=s?'Hide explanation':'Show explanation';});
+  });
+  update();
+})();
+
+</script>
+
+</body>
+</html>

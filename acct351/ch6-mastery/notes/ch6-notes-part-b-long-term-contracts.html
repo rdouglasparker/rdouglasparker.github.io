@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long-Term Contracts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --purple:#592C88; --purple-dk:#3B1D5C; --purple-lt:#F3EEF9; --gold:#C1A875; --gold-lt:#F3EEE3;
+  --ink:#1F1A24; --muted:#4F4A55; --line:#D9D2E3; --paper:#FFFFFF; --bg:#FAF8FC;
+  --ok:#1E6B3A; --ok-bg:#E6F4EA; --bad:#A4161A; --bad-bg:#FBE9EA; --key:#14532D; --key-bg:#E7F5EC;
+}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;line-height:1.6}
+a{color:var(--purple)} a:hover{color:var(--purple-dk)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 5px var(--purple-dk)}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--ink);padding:.5rem 1rem;z-index:10;font-family:Inter,Arial,sans-serif}
+.skip:focus{left:1rem}
+header.banner{background:var(--purple);color:#fff;border-bottom:6px solid var(--gold)}
+header.banner .inner{max-width:960px;margin:0 auto;padding:1.6rem 1.25rem 1.3rem}
+header.banner .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 .35rem}
+header.banner h1{font-family:Inter,Arial,sans-serif;font-weight:800;font-size:1.9rem;line-height:1.2;margin:0}
+header.banner p.sub{margin:.5rem 0 0;color:#EDE6F5;font-size:1rem}
+.instructor-banner{background:#A4161A;color:#fff;font-family:Inter,Arial,sans-serif;font-weight:700;text-align:center;padding:.6rem 1rem;letter-spacing:.03em}
+main{max-width:960px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+h2{font-family:Inter,Arial,sans-serif;color:var(--purple-dk);font-size:1.45rem;margin:2.2rem 0 .6rem;padding-bottom:.3rem;border-bottom:3px solid var(--gold)}
+h3{font-family:Inter,Arial,sans-serif;color:var(--purple);font-size:1.15rem;margin:1.6rem 0 .4rem}
+h4{font-family:Inter,Arial,sans-serif;font-size:1rem;margin:1.2rem 0 .3rem;color:var(--ink)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.toc{background:var(--purple-lt);border-left:6px solid var(--purple)}
+.toc ol{margin:.3rem 0 0 1.2rem;padding:0}
+.callout{border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0;border-left:6px solid}
+.callout .label{display:block;font-family:Inter,Arial,sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem}
+.callout.key{background:var(--gold-lt);border-color:var(--gold)}
+.callout.important{background:#FFF1F1;border-color:var(--bad)}
+.callout.tip{background:var(--purple-lt);border-color:var(--purple)}
+.callout.ifrs{background:#EEF5FB;border-color:#1D4E89}
+.callout.update{background:#F1F7EE;border-color:var(--ok)}
+.def{font-weight:700;color:var(--purple-dk)}
+table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.95rem;background:#fff}
+caption{text-align:left;font-family:Inter,Arial,sans-serif;font-weight:700;color:var(--purple-dk);padding:.3rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .65rem;vertical-align:top;text-align:left}
+thead th{background:var(--purple);color:#fff;font-family:Inter,Arial,sans-serif;font-size:.9rem}
+tbody th{background:var(--purple-lt);font-family:Inter,Arial,sans-serif}
+td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+tr.total td{font-weight:700;border-top:2px solid var(--ink)}
+.table-wrap{overflow-x:auto}
+.mono{font-family:"IBM Plex Mono",monospace}
+.formula{font-family:"IBM Plex Mono",monospace;background:var(--purple-lt);padding:.6rem .9rem;border-radius:6px;display:block;margin:.6rem 0}
+/* Interactive */
+.step{background:#fff;border:1px solid var(--line);border-left:6px solid var(--purple);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}
+.step h3{margin-top:0}
+.q{margin:.9rem 0;padding:.75rem .9rem;border:1px solid var(--line);border-radius:8px;background:#fff}
+.q > label,.q .prompt{display:block;font-weight:600;margin-bottom:.4rem}
+input[type=text],input[type=number],select,textarea{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:.95rem;padding:.45rem .55rem;border:2px solid #77707F;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
+input.money{width:11rem;text-align:right}
+select{font-family:Inter,Arial,sans-serif;min-width:16rem}
+textarea{width:100%;min-height:7rem;font-family:"Source Serif 4",Georgia,serif}
+input.correct,select.correct{border-color:var(--ok);background:var(--ok-bg)}
+input.wrong,select.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.btn{font-family:Inter,Arial,sans-serif;font-weight:700;font-size:.95rem;border:2px solid var(--purple);background:var(--purple);color:#fff;border-radius:8px;padding:.55rem 1.1rem;cursor:pointer;margin:.4rem .4rem .4rem 0}
+.btn:hover{background:var(--purple-dk)}
+.btn.secondary{background:#fff;color:var(--purple)}
+.btn.gold{background:var(--gold);border-color:#592C88;color:var(--ink)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.fb{margin-top:.5rem;font-family:Inter,Arial,sans-serif;font-size:.93rem;font-weight:600}
+.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
+.explain{display:none;margin-top:.6rem;background:var(--key-bg);border-left:5px solid var(--key);padding:.7rem .9rem;border-radius:6px}
+.explain.show{display:block}
+.key{background:var(--key-bg);border:2px solid var(--key);color:var(--key);font-family:"IBM Plex Mono",monospace;font-size:.88rem;padding:.25rem .5rem;border-radius:5px;display:inline-block;margin-top:.35rem}
+.summary{font-family:Inter,Arial,sans-serif;font-weight:700;padding:.6rem .9rem;border-radius:8px;background:var(--purple-lt);margin:.6rem 0}
+.idbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;background:var(--gold-lt);border:2px solid var(--gold);border-radius:10px;padding:1rem 1.2rem}
+.idbar label{font-family:Inter,Arial,sans-serif;font-weight:700;display:block}
+.problem{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin:1.4rem 0}
+.problem > h2{margin-top:.2rem}
+.part{break-inside:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.75rem;background:var(--purple);color:#fff;border-radius:999px;padding:.1rem .55rem;vertical-align:middle}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media (max-width:720px){.grid2{grid-template-columns:1fr} header.banner h1{font-size:1.5rem} select{min-width:0;width:100%}}
+footer{max-width:960px;margin:0 auto;padding:1rem 1.25rem 2rem;color:var(--muted);font-size:.85rem;font-family:Inter,Arial,sans-serif}
+@media print{
+  .btn,.skip,.idbar .btn{display:none!important}
+  body{background:#fff}
+  .problem{page-break-before:always;border:none}
+  h2,h3{break-after:avoid}
+  .explain{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+table.je{width:auto;min-width:min(100%,560px)}
+table.je td.cr{padding-left:2.4rem}
+table.je td.num{min-width:7rem}
+.tacct{display:inline-block;vertical-align:top;margin:.4rem 1rem .8rem 0;min-width:220px}
+.tacct table{margin:0}
+
+
+/* Official WCU Purple #592C88 and Catamount Gold #C1A875; gold carries only dark text */
+:root{--gold:#C1A875;--gold-lt:#F3EEE3}
+header.banner{border-bottom:10px solid #C1A875}
+header.banner .eyebrow{display:inline-block;background:#C1A875;color:#2C1B39;padding:.2rem .6rem;border-radius:4px;font-weight:600}
+.btn.gold{border-color:#592C88;color:#2C1B39}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="banner"><div class="inner">
+<p class="eyebrow">ACCT 351 · Reading Notes · Part B</p>
+<h1>Long-Term Contracts</h1>
+<p class="sub">Recognizing revenue, gross profit and losses over the life of a project.</p>
+</div></header>
+<main id="main" tabindex="-1">
+<nav class="card toc" aria-labelledby="toc-h"><h2 id="toc-h" style="margin-top:0;border:none">In these notes</h2><ol><li><a href="#s0">Two timing methods</a></li><li><a href="#s1">The cost-to-cost method</a></li><li><a href="#s2">Entries in Year 1</a></li><li><a href="#s3">Completion of the contract</a></li><li><a href="#s4">Balance sheet presentation</a></li><li><a href="#s5">A loss in one year on a profitable contract</a></li><li><a href="#s6">A loss on the total contract</a></li></ol></nav><section aria-labelledby="s0"><h2 id="s0">1. Two timing methods</h2><p>Most long-term contracts meet a condition for recognition over time. If none is met, revenue waits until the contract is complete. Total revenue and total gross profit are the same either way. Only the timing differs.</p><p><span class="def">Construction in progress (CIP)</span> is the contractor’s inventory account. <span class="def">Billings on construction contract</span> is a contra account to CIP.</p></section><section aria-labelledby="s1"><h2 id="s1">2. The cost-to-cost method</h2><span class="formula">Percentage complete = cost to date ÷ (cost to date + estimated cost to complete)</span><span class="formula">Revenue this year = contract price × percentage complete − revenue recognized before</span><div class="table-wrap" tabindex="0" role="region" aria-label="Laurel Ridge Builders: $6,000,000 contract"><table><caption>Laurel Ridge Builders: $6,000,000 contract</caption><thead><tr><th scope="col">Item</th><th scope="col" class=num>Year 1</th><th scope="col" class=num>Year 2</th><th scope="col" class=num>Year 3</th></tr></thead><tbody><tr><th scope="row">Cost incurred in the year</th><td class=num>$1,200,000</td><td class=num>$2,160,000</td><td class=num>$1,540,000</td></tr><tr><th scope="row">Cost to date</th><td class=num>1,200,000</td><td class=num>3,360,000</td><td class=num>4,900,000</td></tr><tr><th scope="row">Estimated cost to complete</th><td class=num>3,600,000</td><td class=num>1,440,000</td><td class=num>0</td></tr><tr><th scope="row">Billings in the year</th><td class=num>1,400,000</td><td class=num>2,600,000</td><td class=num>2,000,000</td></tr><tr><th scope="row">Cash collected in the year</th><td class=num>1,100,000</td><td class=num>2,400,000</td><td class=num>2,500,000</td></tr></tbody></table></div><div class="table-wrap" tabindex="0" role="region" aria-label="Profitable contract, recognized over time"><table><caption>Profitable contract, recognized over time</caption><thead><tr><th scope="col">Item</th><th scope="col" class=num>Year 1</th><th scope="col" class=num>Year 2</th><th scope="col" class=num>Year 3</th></tr></thead><tbody><tr><th scope="row">Percentage complete</th><td class=num>25%</td><td class=num>70%</td><td class=num>100%</td></tr><tr><th scope="row">Revenue</th><td class=num>$1,500,000</td><td class=num>$2,700,000</td><td class=num>$1,800,000</td></tr><tr><th scope="row">Cost of construction</th><td class=num>1,200,000</td><td class=num>2,160,000</td><td class=num>1,540,000</td></tr><tr><th scope="row">Gross profit</th><td class=num>300,000</td><td class=num>540,000</td><td class=num>260,000</td></tr></tbody></table></div></section><section aria-labelledby="s2"><h2 id="s2">3. Entries in Year 1</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Costs, billings and collections (same under both methods)"><table><caption>Costs, billings and collections (same under both methods)</caption><thead><tr><th scope="col">Account</th><th scope="col" class=num>Debit</th><th scope="col" class=num>Credit</th></tr></thead><tbody><tr><th scope="row">Construction in progress</th><td class=num>1,200,000</td><td class=num></td></tr><tr><th scope="row">&nbsp;&nbsp;&nbsp;&nbsp;Cash, materials, etc.</th><td class=num></td><td class=num>1,200,000</td></tr><tr><th scope="row">Accounts receivable</th><td class=num>1,400,000</td><td class=num></td></tr><tr><th scope="row">&nbsp;&nbsp;&nbsp;&nbsp;Billings on construction contract</th><td class=num></td><td class=num>1,400,000</td></tr><tr><th scope="row">Cash</th><td class=num>1,100,000</td><td class=num></td></tr><tr><th scope="row">&nbsp;&nbsp;&nbsp;&nbsp;Accounts receivable</th><td class=num></td><td class=num>1,100,000</td></tr></tbody></table></div><div class="table-wrap" tabindex="0" role="region" aria-label="Gross profit, over time only"><table><caption>Gross profit, over time only</caption><thead><tr><th scope="col">Account</th><th scope="col" class=num>Debit</th><th scope="col" class=num>Credit</th></tr></thead><tbody><tr><th scope="row">Construction in progress</th><td class=num>300,000</td><td class=num></td></tr><tr><th scope="row">Cost of construction</th><td class=num>1,200,000</td><td class=num></td></tr><tr><th scope="row">&nbsp;&nbsp;&nbsp;&nbsp;Revenue from long-term contracts</th><td class=num></td><td class=num>1,500,000</td></tr></tbody></table></div></section><section aria-labelledby="s3"><h2 id="s3">4. Completion of the contract</h2><p>At completion the method that waits records all of it in Year 3:</p><div class="table-wrap" tabindex="0" role="region" aria-label="Recognized at completion"><table><caption>Recognized at completion</caption><thead><tr><th scope="col">Account</th><th scope="col" class=num>Debit</th><th scope="col" class=num>Credit</th></tr></thead><tbody><tr><th scope="row">Construction in progress</th><td class=num>1,100,000</td><td class=num></td></tr><tr><th scope="row">Cost of construction</th><td class=num>4,900,000</td><td class=num></td></tr><tr><th scope="row">&nbsp;&nbsp;&nbsp;&nbsp;Revenue from long-term contracts</th><td class=num></td><td class=num>6,000,000</td></tr></tbody></table></div><div class="table-wrap" tabindex="0" role="region" aria-label="Both methods: close the contract accounts when the asset is delivered"><table><caption>Both methods: close the contract accounts when the asset is delivered</caption><thead><tr><th scope="col">Account</th><th scope="col" class=num>Debit</th><th scope="col" class=num>Credit</th></tr></thead><tbody><tr><th scope="row">Billings on construction contract</th><td class=num>6,000,000</td><td class=num></td></tr><tr><th scope="row">&nbsp;&nbsp;&nbsp;&nbsp;Construction in progress</th><td class=num></td><td class=num>6,000,000</td></tr></tbody></table></div></section><section aria-labelledby="s4"><h2 id="s4">5. Balance sheet presentation</h2><p>Compare CIP with billings. CIP larger is a contract asset. Billings larger is a contract liability.</p><div class="table-wrap" tabindex="0" role="region" aria-label="End of Year 1"><table><caption>End of Year 1</caption><thead><tr><th scope="col">Item</th><th scope="col" class=num>Over time</th><th scope="col" class=num>At completion</th></tr></thead><tbody><tr><th scope="row">Accounts receivable</th><td class=num>$300,000</td><td class=num>$300,000</td></tr><tr><th scope="row">Construction in progress</th><td class=num>1,500,000</td><td class=num>1,200,000</td></tr><tr><th scope="row">Less billings</th><td class=num>1,400,000</td><td class=num>1,400,000</td></tr><tr><th scope="row">Net</th><td class=num>100,000 asset</td><td class=num>200,000 liability</td></tr></tbody></table></div></section><section aria-labelledby="s5"><h2 id="s5">6. A loss in one year on a profitable contract</h2><p>Suppose at the end of Year 2 cost to date is $3,420,000 and $2,280,000 more is expected, a total of $5,700,000. The project still earns $300,000, but it is now 60% complete, so gross profit to date is only $180,000. Year 1 already reported $300,000, so Year 2 reports a loss of $120,000.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Year 2, over time"><table><caption>Year 2, over time</caption><thead><tr><th scope="col">Account</th><th scope="col" class=num>Debit</th><th scope="col" class=num>Credit</th></tr></thead><tbody><tr><th scope="row">Cost of construction</th><td class=num>2,220,000</td><td class=num></td></tr><tr><th scope="row">&nbsp;&nbsp;&nbsp;&nbsp;Revenue from long-term contracts</th><td class=num></td><td class=num>2,100,000</td></tr><tr><th scope="row">&nbsp;&nbsp;&nbsp;&nbsp;Construction in progress</th><td class=num></td><td class=num>120,000</td></tr></tbody></table></div><p>At completion, no entry is needed in Year 2 because the whole project is still profitable.</p></section><section aria-labelledby="s6"><h2 id="s6">7. A loss on the total contract</h2><div class="callout key"><span class="label">Recognize the whole loss at once</span><p>When a loss is expected on the total contract, record all of it in that period, under both methods.</p></div><p>Suppose instead the Year 2 estimate of total cost is $6,300,000, with $3,780,000 spent. The expected loss is $300,000.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Gross profit (loss)"><table><caption>Gross profit (loss)</caption><thead><tr><th scope="col">Year</th><th scope="col" class=num>Over time</th><th scope="col" class=num>At completion</th></tr></thead><tbody><tr><th scope="row">Year 1</th><td class=num>$300,000</td><td class=num>$0</td></tr><tr><th scope="row">Year 2</th><td class=num>(600,000)</td><td class=num>(300,000)</td></tr><tr><th scope="row">Year 3 (final cost $6,400,000)</th><td class=num>(100,000)</td><td class=num>(100,000)</td></tr><tr><th scope="row">Total</th><td class=num>$(400,000)</td><td class=num>$(400,000)</td></tr></tbody></table></div><p>Over time, Year 2 must reverse the $300,000 profit already reported and record the $300,000 loss.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Year 2, over time"><table><caption>Year 2, over time</caption><thead><tr><th scope="col">Account</th><th scope="col" class=num>Debit</th><th scope="col" class=num>Credit</th></tr></thead><tbody><tr><th scope="row">Cost of construction</th><td class=num>2,700,000</td><td class=num></td></tr><tr><th scope="row">&nbsp;&nbsp;&nbsp;&nbsp;Revenue from long-term contracts</th><td class=num></td><td class=num>2,100,000</td></tr><tr><th scope="row">&nbsp;&nbsp;&nbsp;&nbsp;Construction in progress</th><td class=num></td><td class=num>600,000</td></tr></tbody></table></div><div class="table-wrap" tabindex="0" role="region" aria-label="Year 2, at completion"><table><caption>Year 2, at completion</caption><thead><tr><th scope="col">Account</th><th scope="col" class=num>Debit</th><th scope="col" class=num>Credit</th></tr></thead><tbody><tr><th scope="row">Loss on long-term contracts</th><td class=num>300,000</td><td class=num></td></tr><tr><th scope="row">&nbsp;&nbsp;&nbsp;&nbsp;Construction in progress</th><td class=num></td><td class=num>300,000</td></tr></tbody></table></div><p>Over time, cost of construction no longer equals the cost spent in the year. Compute it as revenue plus the loss: $2,100,000 + $600,000 = $2,700,000.</p></section>
+</main>
+<footer>ACCT 351 · Intermediate Accounting I · Western Carolina University · <span class="yr"></span></footer>
+<script>
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+
+(function(){
+  const Y=new Date().getFullYear();
+  document.querySelectorAll('.y1').forEach(e=>e.textContent=Y-1);
+  document.querySelectorAll('.y2').forEach(e=>e.textContent=Y);
+  const qs=[...document.querySelectorAll('.q:not(.written)')];
+  const prog=document.getElementById('progress');
+  function parse(s){s=String(s).trim().replace(/[$,\s]/g,'');let neg=false;if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1);}const v=parseFloat(s);if(isNaN(v))return NaN;return neg?-v:v;}
+  function update(){const c=qs.filter(q=>q.dataset.ok==='1').length;if(prog)prog.textContent='Progress: '+c+' of '+qs.length+' answered correctly';}
+  qs.forEach(q=>{
+    const inp=q.querySelector('input,select'),chk=q.querySelector('.check'),rev=q.querySelector('.reveal'),fb=q.querySelector('.fb'),ex=q.querySelector('.explain');
+    inp.addEventListener('input',()=>{chk.disabled=inp.value.trim()==='';});
+    inp.addEventListener('change',()=>{chk.disabled=inp.value.trim()==='';});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!chk.disabled){e.preventDefault();chk.click();}});
+    chk.addEventListener('click',()=>{
+      let ok;
+      if(q.dataset.kind==='num'){ok=Math.abs(parse(inp.value)-parseFloat(q.dataset.answer))<0.5;}
+      else ok=inp.value===q.dataset.answer;
+      inp.classList.toggle('correct',ok);inp.classList.toggle('wrong',!ok);
+      inp.setAttribute('aria-invalid',ok?'false':'true');
+      fb.className='fb '+(ok?'ok':'no');
+      fb.textContent=ok?'✓ Correct.':'✗ Not quite. Try again, or open the explanation.';
+      q.dataset.ok=ok?'1':'0';
+      rev.disabled=false;update();
+    });
+    rev.addEventListener('click',()=>{const s=ex.classList.toggle('show');rev.setAttribute('aria-expanded',s);rev.textContent=s?'Hide explanation':'Show explanation';});
+  });
+  update();
+})();
+
+</script>
+
+</body>
+</html>
