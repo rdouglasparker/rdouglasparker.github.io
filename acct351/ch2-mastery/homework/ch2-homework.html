@@ -387,7 +387,7 @@ const ACCOUNTS = ['Accounts Payable','Accounts Receivable','Accumulated Deprecia
 const TYPES = ['Prepaid expense','Unearned revenue','Accrued liability','Accrued receivable','Estimate'];
 const EFF = ['Overstated','Understated','No effect'];
 const COMPANIES = ['Sylva Summit Outfitters','Webster Creek Landscaping','Dillsboro Depot Repair','Glenville Lake Marina Services','Cashiers Valley Event Rentals','Scotts Creek Software Services','Whittier River Tours','Caney Fork Electric','Panthertown Trail Guides','Little Savannah Tutoring'];
-const NOTE_CALC = '<strong>How to enter answers:</strong> choose accounts from the dropdown lists and type dollar amounts in whole dollars. Commas are added for you. For each transaction\u2019s effects, type the dollar change to assets, liabilities, equity and net income: a positive number for an increase, a minus sign for a decrease, and 0 for no change. Then choose the cash flow category. In journal entries, use one line per account and leave any extra line blank.' + NOTE_TAIL;
+const NOTE_CALC = '<strong>How to enter answers:</strong> choose accounts from the dropdown lists and type dollar amounts in whole dollars. Commas are added for you. For each transaction\u2019s effects, type the dollar change to assets, liabilities, equity and net income: a positive number for an increase, a minus sign for a decrease, and 0 for no change (a blank also counts as 0 once you have answered something in that transaction). Then choose the cash flow category. In journal entries, use one line per account and leave any extra line blank.' + NOTE_TAIL;
 
 function buildScenario(studentId) {
   const last6 = last6Of(studentId); const rng = scnRng(last6);
@@ -815,11 +815,17 @@ function checkEntry(uid, b) {
   return { correct: correct + fx, total: n + 5 };
 }
 
+// A blank counts as 0, but only once something has been entered in that transaction or part,
+// so checking an untouched problem earns nothing.
+function hasEntry(blockId) {
+  return Array.prototype.some.call(document.getElementById(blockId).querySelectorAll('input, select'), function(el) { return el.value.trim() !== ''; });
+}
+
 function checkEffects(uid, b) {
   const want = effects(b.lines); let c = 0;
   FX.forEach(function(f) {
     const id = uid + '-fx-' + f[0], v = document.getElementById(id).value;
-    const ok = f[0] === 'CF' ? v === want.CF : Math.abs(parseNum(v) - want[f[0]]) <= TOL;
+    const ok = f[0] === 'CF' ? v === want.CF : (v.trim() === '' ? want[f[0]] === 0 && hasEntry('block-' + uid) : Math.abs(parseNum(v) - want[f[0]]) <= TOL);
     if (ok) { c++; setMark(id, ''); } else setMark(id, v === '' ? 'blank' : 'bad');
   });
   return c;
@@ -855,6 +861,7 @@ function gradeGrid(p) {
         if (raw === a) { correct++; setMark(id, ''); } else { setMark(id, 'bad'); }
         return;
       }
+      if (raw.trim() === '' && a === 0 && hasEntry('block-' + p.id)) { correct++; setMark(id, ''); return; }
       const v = parseNum(raw);
       if (raw === '' || isNaN(v)) { setMark(id, 'blank'); return; }
       if (Math.abs(v - a) <= (r.tol != null ? r.tol : TOL) + 1e-9) { correct++; setMark(id, ''); }
