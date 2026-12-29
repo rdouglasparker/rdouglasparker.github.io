@@ -250,11 +250,16 @@
     .print-grade { border-color: #592C88; }
   }
   .sheet-head { font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; color: var(--wcu-purple); margin: 1rem 0 0.35rem; }
-  table.sheet-table thead th:first-child { width: 14% !important; }
-  table.sheet-table th[colspan] { text-align: left; }
-  table.sheet-table thead th:nth-child(2) { width: 56% !important; }
   table.sheet-table select { width: 100%; }
   @media print { .entry-block.sheet-block { break-inside: auto; } .sheet-head { break-after: avoid; margin-top: 0.5rem; } }
+  /* keep the amount column wide enough that figures are never cut off, on screen or in the PDF */
+  @media print, (min-width: 641px) {
+    table.sheet-table { table-layout: fixed; width: 100%; }
+    table.sheet-table thead th:first-child, table.sheet-table tbody th[scope="row"] { width: 70% !important; }
+    table.sheet-table thead th:nth-child(2) { width: 30% !important; }
+    table.sheet-table input.amt { width: 100%; min-width: 0; box-sizing: border-box; }
+  }
+  @media screen and (max-width: 640px) { table.sheet-table tbody tr { display: block; margin-bottom: 0.7rem; border-top: 3px solid var(--wcu-purple); } }
 </style>
 </head>
 <body>
@@ -869,14 +874,14 @@ function renderSheet(p) {
   const tables = p.groups.map(function(g, gi) {
     let body = g.lines.map(function(l, i) {
       const id = p.id + '-' + gi + '-' + i, name = attrText(g.title) + ', line ' + (i + 1);
-      return '<tr><th scope="row">Line ' + (i + 1) + '</th><td data-label="Account"><select id="' + id + '-a" aria-label="' + name + ', account" aria-describedby="m-' + id + '-a" autocomplete="off"><option value="">Select account\u2026</option>' + options + '</select><span class="cell-mark" id="m-' + id + '-a"></span></td>' +
+      return '<tr><td data-label="Account"><select id="' + id + '-a" aria-label="' + name + ', account" aria-describedby="m-' + id + '-a" autocomplete="off"><option value="">Select account\u2026</option>' + options + '</select><span class="cell-mark" id="m-' + id + '-a"></span></td>' +
         amtCell(id + '-v', name + ', amount') + '</tr>';
     }).join('');
     body += g.totals.map(function(t, i) {
-      return '<tr><th scope="row" colspan="2">' + t[0] + '</th>' + amtCell(p.id + '-' + gi + '-t' + i, attrText(t[0])) + '</tr>';
+      return '<tr><th scope="row">' + t[0] + '</th>' + amtCell(p.id + '-' + gi + '-t' + i, attrText(t[0])) + '</tr>';
     }).join('');
     return '<h4 class="sheet-head">' + g.title + '</h4><div class="table-scroll"><table class="grid-table cols-2 sheet-table"><caption class="sr-only">' + attrText(g.title) + '</caption>' +
-      '<thead><tr><th scope="col">Line</th><th scope="col">Account</th><th scope="col">Amount</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+      '<thead><tr><th scope="col">Account</th><th scope="col">Amount</th></tr></thead><tbody>' + body + '</tbody></table></div>';
   }).join('');
   return '<div class="entry-block sheet-block" id="block-' + p.id + '">' + tables + '<div class="entry-result" id="result-' + p.id + '"></div></div>';
 }
