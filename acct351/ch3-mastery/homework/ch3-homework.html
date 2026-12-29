@@ -249,6 +249,12 @@
     table.je-table th, table.fx-table th, table.grid-table thead th, .background-box table.data-table thead th { background: #eee; color: #000; }
     .print-grade { border-color: #592C88; }
   }
+  .sheet-head { font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; color: var(--wcu-purple); margin: 1rem 0 0.35rem; }
+  table.sheet-table thead th:first-child { width: 14% !important; }
+  table.sheet-table th[colspan] { text-align: left; }
+  table.sheet-table thead th:nth-child(2) { width: 56% !important; }
+  table.sheet-table select { width: 100%; }
+  @media print { .entry-block.sheet-block { break-inside: auto; } .sheet-head { break-after: avoid; margin-top: 0.5rem; } }
 </style>
 </head>
 <body>
@@ -382,7 +388,7 @@ function opts(list) { return list.map(function(t) { return { v: t, t: t }; }); }
 function cents(n) { return '$' + n.toFixed(2); }
 function sh(n) { return num(n); }
 function r2(x) { return Math.round(x * 100) / 100; }
-const EX_CODE = 'ch3v1';
+const EX_CODE = 'ch3v2';
 const ACCOUNTS = [];
 const CATS = ['Current asset','Investments','Property, plant, and equipment','Intangible asset','Current liability','Long-term liability','Shareholders’ equity'];
 const PLACE = ['Summary of significant accounting policies','Subsequent event note','Related-party note','Management’s discussion and analysis','Management’s responsibilities section','Proxy statement'];
@@ -416,14 +422,14 @@ function buildScenario(studentId) {
 
   let b;
   do {
-    b = { cash: k(20, 90), sti: k(10, 40), ar: k(30, 80), allow: k(2, 6), inv: k(50, 120), pre: k(3, 12), lti: k(20, 70), spec: k(20, 60),
-      land: k(40, 90), bldg: k(200, 400), eq: k(80, 160), ad: k(50, 140), pat: k(10, 45),
-      ap: k(25, 70), sal: k(4, 15), unr: k(5, 20), note: k(8, 20) * 4, inst: 0, bond: k(60, 150), reb: k(40, 120), div: k(10, 30), rev: k(400, 700), exp: 0 };
-    b.exp = b.rev - k(40, 110); b.inst = b.note / 4;
-    b.ca = b.cash + b.sti + b.ar - b.allow + b.inv + b.pre; b.inve = b.lti + b.spec; b.ppe = b.land + b.bldg + b.eq - b.ad;
-    b.ta = b.ca + b.inve + b.ppe + b.pat;
-    b.cl = b.ap + b.sal + b.unr + b.inst; b.ltl = b.note - b.inst + b.bond; b.ree = b.reb + b.rev - b.exp - b.div;
-    b.cs = b.ta - b.cl - b.ltl - b.ree; b.se = b.cs + b.ree;
+    b = { cash: k(20, 90), sti: k(10, 40), ar: k(30, 80), allow: k(2, 6), inv: k(50, 120), prem: ri(3, 12) * 3600, nrInst: k(8, 20), nrYears: ri(3, 5), lti: k(20, 70), spec: k(20, 60), rcash: k(20, 50),
+      land: k(40, 90), bldg: k(200, 400), eq: k(80, 160), ad: k(50, 140), pat: k(10, 45), fran: k(12, 48),
+      ap: k(25, 70), sal: k(4, 15), intp: k(2, 9), unr: k(5, 20), note: k(8, 20) * 4, bond: k(60, 150), apic: k(60, 140), reb: k(40, 120), div: k(10, 30), rev: k(400, 700) };
+    b.exp = b.rev - k(40, 110); b.pre = b.prem / 3; b.lpre = b.prem - b.pre; b.nr = b.nrInst * b.nrYears; b.lnr = b.nr - b.nrInst; b.inst = b.note / 4;
+    b.ca = b.cash + b.sti + b.ar - b.allow + b.nrInst + b.inv + b.pre; b.inve = b.lti + b.spec + b.rcash + b.lnr; b.ppe = b.land + b.bldg + b.eq - b.ad;
+    b.intang = b.pat + b.fran; b.ta = b.ca + b.inve + b.ppe + b.intang + b.lpre;
+    b.cl = b.ap + b.sal + b.intp + b.unr + b.inst; b.ltl = b.note - b.inst + b.bond; b.tl = b.cl + b.ltl; b.ree = b.reb + b.rev - b.exp - b.div;
+    b.cs = b.ta - b.tl - b.apic - b.ree; b.se = b.cs + b.apic + b.ree;
   } while (b.cs < 50000);
   s.b = b;
 
@@ -472,15 +478,28 @@ function buildModel(s) {
   const p2 = one(gridPart('split', 1, 1, 'Problem 2 (Current and noncurrent)', 'Current and Noncurrent Amounts', 'grid', { pts: 20, corner: 'Situation at December 31', cols: ['Current','Noncurrent'], btn: 'Check My Work — Problem 2',
     instructions: 'For each situation, enter the amount reported as current and the amount reported as noncurrent.',
     rows: s.p2.map(x => ({ label: x[0], ans: [x[1], x[2]] })) }));
-  const tbl = dataTable(s.co + ': selected balances, December 31, ' + yr, ['Account','Balance'], [
-    ['Cash', fmt(b.cash)], ['Short-term investments', fmt(b.sti)], ['Accounts receivable', fmt(b.ar)], ['Allowance for uncollectible accounts', fmt(b.allow)], ['Inventory', fmt(b.inv)], ['Prepaid insurance (next year)', fmt(b.pre)],
-    ['Investment in equity securities (long-term)', fmt(b.lti)], ['Land held for speculation', fmt(b.spec)], ['Land used in operations', fmt(b.land)], ['Buildings', fmt(b.bldg)], ['Equipment', fmt(b.eq)], ['Accumulated depreciation', fmt(b.ad)], ['Patent, net', fmt(b.pat)],
-    ['Accounts payable', fmt(b.ap)], ['Salaries payable', fmt(b.sal)], ['Unearned revenue (earned next year)', fmt(b.unr)], ['Notes payable, due in four equal annual payments starting next year', fmt(b.note)], ['Bonds payable, due in ten years', fmt(b.bond)],
-    ['Common stock', fmt(b.cs)], ['Retained earnings, January 1', fmt(b.reb)], ['Revenues', fmt(b.rev)], ['Expenses', fmt(b.exp)], ['Dividends', fmt(b.div)]], [1]);
-  const p3 = one(gridPart('bs', 1, 1, 'Problem 3 (Balance sheet)', 'Classified Balance Sheet Amounts', 'grid', { pts: 20, corner: 'Balance sheet line', cols: ['Amount'], btn: 'Check My Work — Problem 3',
-    instructions: 'Use the balances shown above to find each amount.',
-    rows: [['Total current assets', b.ca], ['Total investments', b.inve], ['Property, plant, and equipment, net', b.ppe], ['Total assets', b.ta], ['Total current liabilities', b.cl], ['Total long-term liabilities', b.ltl],
-      ['Retained earnings, December 31', b.ree], ['Total shareholders’ equity', b.se], ['Total liabilities and shareholders’ equity', b.ta]].map(x => ({ label: x[0], ans: [x[1]] })) }));
+  const tbl = dataTable(s.co + ': adjusted trial balance amounts, December 31, ' + yr, ['Account','Balance'], [
+    ['Cash', fmt(b.cash)], ['Short-term investments', fmt(b.sti)], ['Accounts receivable', fmt(b.ar)], ['Allowance for uncollectible accounts', fmt(b.allow)],
+    ['Note receivable, collected in ' + b.nrYears + ' equal annual installments starting next year', fmt(b.nr)], ['Inventory', fmt(b.inv)], ['Prepaid insurance for 36 months beginning next January 1', fmt(b.prem)],
+    ['Investment in equity securities, to be held several years', fmt(b.lti)], ['Land held for speculation', fmt(b.spec)], ['Cash restricted to build a plant in three years', fmt(b.rcash)],
+    ['Land used in operations', fmt(b.land)], ['Buildings', fmt(b.bldg)], ['Equipment', fmt(b.eq)], ['Accumulated depreciation', fmt(b.ad)], ['Patent, net', fmt(b.pat)], ['Franchise, net', fmt(b.fran)],
+    ['Accounts payable', fmt(b.ap)], ['Salaries payable', fmt(b.sal)], ['Interest payable, due next year', fmt(b.intp)], ['Unearned revenue, to be earned next year', fmt(b.unr)],
+    ['Notes payable, due in four equal annual installments starting next year', fmt(b.note)], ['Bonds payable, due in ten years', fmt(b.bond)],
+    ['Common stock', fmt(b.cs)], ['Additional paid-in capital', fmt(b.apic)], ['Retained earnings, January 1', fmt(b.reb)], ['Sales revenue', fmt(b.rev)], ['Operating expenses', fmt(b.exp)], ['Dividends', fmt(b.div)]], [1]);
+  const grp = (title, lines, totals) => ({ title: title, lines: lines, totals: totals || [] });
+  const p3 = one(gridPart('bs', 1, 1, 'Problem 3 (Balance sheet)', 'Classified Balance Sheet', 'sheet', { pts: 20, btn: 'Check My Work — Problem 3',
+    instructions: 'Prepare the full balance sheet. In each section, choose each account and enter its amount; the order of lines within a section does not matter. Enter accumulated depreciation as a positive number (it is subtracted). Some accounts must be split between two sections, and retained earnings must be updated.',
+    options: ['Accounts payable','Accounts receivable, net','Accumulated depreciation','Additional paid-in capital','Allowance for uncollectible accounts','Bonds payable','Buildings','Cash','Common stock','Current maturities of notes payable','Dividends','Equipment','Franchise','Interest payable','Inventory','Investment in equity securities','Land','Land held for speculation','Notes payable, long-term','Note receivable, current portion','Note receivable, long-term','Operating expenses','Patent','Prepaid insurance, current','Prepaid insurance, long-term','Restricted cash','Retained earnings','Salaries payable','Sales revenue','Short-term investments','Unearned revenue'],
+    groups: [
+      grp('Assets: Current assets', [['Cash', b.cash], ['Short-term investments', b.sti], ['Accounts receivable, net', b.ar - b.allow], ['Note receivable, current portion', b.nrInst], ['Inventory', b.inv], ['Prepaid insurance, current', b.pre]], [['Total current assets', b.ca]]),
+      grp('Assets: Investments', [['Investment in equity securities', b.lti], ['Land held for speculation', b.spec], ['Restricted cash', b.rcash], ['Note receivable, long-term', b.lnr]], [['Total investments', b.inve]]),
+      grp('Assets: Property, plant, and equipment', [['Land', b.land], ['Buildings', b.bldg], ['Equipment', b.eq], ['Accumulated depreciation', b.ad]], [['Property, plant, and equipment, net', b.ppe]]),
+      grp('Assets: Intangible assets', [['Patent', b.pat], ['Franchise', b.fran]], [['Total intangible assets', b.intang]]),
+      grp('Assets: Other assets', [['Prepaid insurance, long-term', b.lpre]], [['Total assets', b.ta]]),
+      grp('Liabilities: Current liabilities', [['Accounts payable', b.ap], ['Salaries payable', b.sal], ['Interest payable', b.intp], ['Unearned revenue', b.unr], ['Current maturities of notes payable', b.inst]], [['Total current liabilities', b.cl]]),
+      grp('Liabilities: Long-term liabilities', [['Notes payable, long-term', b.note - b.inst], ['Bonds payable', b.bond]], [['Total long-term liabilities', b.ltl], ['Total liabilities', b.tl]]),
+      grp('Shareholders’ equity', [['Common stock', b.cs], ['Additional paid-in capital', b.apic], ['Retained earnings', b.ree]], [['Total shareholders’ equity', b.se], ['Total liabilities and shareholders’ equity', b.ta]])
+    ] }));
   const p4a = gridPart('disc', 1, 2, 'Problem 4, Part 1 (Disclosures)', 'Where Is It Reported?', 'grid', { pts: 12, corner: 'Information', cols: ['Where a reader finds it'], options: opts(PLACE),
     instructions: 'Choose where each item of information is reported.', rows: s.p4a.map(x => ({ label: x[0], ans: [x[1]] })) });
   const p4b = gridPart('audit', 2, 2, 'Problem 4, Part 2 (Audit)', 'Auditor’s Opinions', 'grid', { pts: 8, corner: 'Situation', cols: ['Type of report'], options: opts(OPIN),
@@ -633,7 +652,7 @@ function renderAll() {
       html += '<section aria-labelledby="part-h-' + p.id + '">';
       html += '<h3 id="part-h-' + p.id + '">' + p.heading + '</h3>';
       html += '<p class="part-instructions">' + p.instructions + '</p>';
-      html += '<div id="part-' + p.id + '">' + (p.kind === 'entries' ? renderEntries(p) : renderGrid(p)) + '</div>';
+      html += '<div id="part-' + p.id + '">' + (p.kind === 'entries' ? renderEntries(p) : p.kind === 'sheet' ? renderSheet(p) : renderGrid(p)) + '</div>';
       html += '<div class="check-row"><button type="button" id="btn-' + p.id + '" data-part="' + p.id + '" aria-describedby="attempts-' + p.id + '">' + p.btn + '</button>' +
               '<div class="check-status"><span class="part-score" id="score-' + p.id + '" role="status"></span><span class="attempts" id="attempts-' + p.id + '"></span></div></div>';
       html += '</section>';
@@ -843,6 +862,51 @@ function setMark(id, state) {          // state: '' | 'bad' | 'blank'
   }
 }
 
+/* ---- full balance sheet: account dropdown and amount on every line ---- */
+function renderSheet(p) {
+  const options = p.options.map(function(o) { return '<option>' + o + '</option>'; }).join('');
+  const amtCell = function(id, label) { return '<td data-label="Amount"><input type="text" class="amt" inputmode="decimal" autocomplete="off" id="' + id + '" aria-label="' + label + '" aria-describedby="m-' + id + '"><span class="cell-mark" id="m-' + id + '"></span></td>'; };
+  const tables = p.groups.map(function(g, gi) {
+    let body = g.lines.map(function(l, i) {
+      const id = p.id + '-' + gi + '-' + i, name = attrText(g.title) + ', line ' + (i + 1);
+      return '<tr><th scope="row">Line ' + (i + 1) + '</th><td data-label="Account"><select id="' + id + '-a" aria-label="' + name + ', account" aria-describedby="m-' + id + '-a" autocomplete="off"><option value="">Select account\u2026</option>' + options + '</select><span class="cell-mark" id="m-' + id + '-a"></span></td>' +
+        amtCell(id + '-v', name + ', amount') + '</tr>';
+    }).join('');
+    body += g.totals.map(function(t, i) {
+      return '<tr><th scope="row" colspan="2">' + t[0] + '</th>' + amtCell(p.id + '-' + gi + '-t' + i, attrText(t[0])) + '</tr>';
+    }).join('');
+    return '<h4 class="sheet-head">' + g.title + '</h4><div class="table-scroll"><table class="grid-table cols-2 sheet-table"><caption class="sr-only">' + attrText(g.title) + '</caption>' +
+      '<thead><tr><th scope="col">Line</th><th scope="col">Account</th><th scope="col">Amount</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+  }).join('');
+  return '<div class="entry-block sheet-block" id="block-' + p.id + '">' + tables + '<div class="entry-result" id="result-' + p.id + '"></div></div>';
+}
+function gradeSheet(p) {
+  let correct = 0, total = 0;
+  const amount = function(id, want, contra) {
+    const raw = document.getElementById(id).value; let v = parseNum(raw);
+    if (contra) v = Math.abs(v);
+    if (want !== null && !isNaN(v) && Math.abs(v - want) <= TOL) { correct++; setMark(id, ''); }
+    else setMark(id, raw === '' ? 'blank' : 'bad');
+  };
+  p.groups.forEach(function(g, gi) {
+    const left = g.lines.slice();
+    g.lines.forEach(function(l, i) {
+      const id = p.id + '-' + gi + '-' + i, acct = document.getElementById(id + '-a').value;
+      const k = left.findIndex(function(x) { return x[0] === acct; });
+      const hit = k >= 0 ? left.splice(k, 1)[0] : null;
+      total += 2;
+      if (hit) { correct++; setMark(id + '-a', ''); } else setMark(id + '-a', acct === '' ? 'blank' : 'bad');
+      amount(id + '-v', hit ? hit[1] : null, !!hit && hit[0] === 'Accumulated depreciation');
+    });
+    g.totals.forEach(function(t, i) { total++; amount(p.id + '-' + gi + '-t' + i, t[1], false); });
+  });
+  const block = document.getElementById('block-' + p.id), res = document.getElementById('result-' + p.id), ok = correct === total;
+  block.className = 'entry-block sheet-block ' + (ok ? 'entry-correct' : 'entry-incorrect'); res.className = 'entry-result ' + (ok ? 'ok' : 'no');
+  res.innerHTML = ok ? '<span aria-hidden="true">\u2713</span> Balance sheet complete: all ' + total + ' items correct.'
+    : '<span aria-hidden="true">\u2717</span> ' + correct + ' of ' + total + ' items correct. An amount counts only when the account on its line is correct.';
+  return { correct: correct, total: total, unit: 'items' };
+}
+
 function gradeGrid(p) {
   let correct = 0, total = 0;
   p.rows.forEach(function(r, i) {
@@ -894,7 +958,7 @@ function checkPart(partId) {
   }
   const attempt = getAttempts(partId) + 1;
   setAttempts(partId, attempt);
-  const r = (p.kind === 'entries') ? gradeEntries(p) : gradeGrid(p);
+  const r = (p.kind === 'entries') ? gradeEntries(p) : p.kind === 'sheet' ? gradeSheet(p) : gradeGrid(p);
   saveResult(partId, r.correct, r.total);
   scoreEl.textContent = r.correct + ' of ' + r.total + ' ' + r.unit + ' correct (attempt ' + attempt + ' of ' + MAX_ATTEMPTS + ')';
   updateAttemptsUI(partId);
