@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework: Using and Disposing of Long-Lived Assets</title>
+<meta name="description" content="Self-grading ACCT 351 homework on depreciation, depletion, amortization, disposals and impairment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wcu-purple: #592C88; --wcu-purple-dark: #3B1D5C; --wcu-gold: #C1A875; --wcu-gold-light: #F3EEE3; --wcu-trail: #2C1B39;
+    --ink: #232023; --paper: #fdfcfb; --panel: #f7f3ec; --rule: #e2d9c8;
+    --field-border: #7a7168;          /* 4.8:1 on white (WCAG 1.4.11 non-text contrast for form controls) */
+    --muted: #5f5a56;                 /* 6.6:1 on paper */
+    --good: #2E6B45; --good-bg: #E7F3EB; --bad: #9C4221; --bad-bg: #FBEAE2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 1rem; line-height: 1.55; }
+
+  /* ---- accessibility helpers ---- */
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .skip-link { position: absolute; left: 0.75rem; top: -4rem; z-index: 100; background: #fff; color: var(--wcu-purple-dark); font-weight: 700; padding: 0.7rem 1.1rem; border: 3px solid var(--wcu-purple-dark); border-radius: 6px; text-decoration: none; }
+  .skip-link:focus { top: 0.75rem; }
+  :focus-visible { outline: 3px solid var(--wcu-purple-dark); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+  main:focus { outline: none; }
+
+  header { background: linear-gradient(135deg, var(--wcu-purple) 0%, var(--wcu-purple-dark) 100%); color: #fff; padding: 2.2rem 1.5rem 1.8rem; border-bottom: 6px solid var(--wcu-gold); }
+  header .eyebrow { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wcu-gold-light); margin-bottom: 0.4rem; }
+  header h1 { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 1.7rem; line-height: 1.25; margin: 0 0 0.3rem; }
+  header p.sub { margin: 0; color: #ece6f6; font-size: 1rem; }
+  main { max-width: 900px; margin: 0 auto; padding: 1.6rem 1.5rem 4rem; }
+
+  h2 { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 1.4rem; line-height: 1.3; margin: 2.2rem 0 0.8rem; color: var(--wcu-purple-dark); border-bottom: 2px solid var(--rule); padding-bottom: 0.4rem; }
+  h2.problem-title { background: var(--panel); border: 1px solid var(--rule); border-left: 8px solid var(--wcu-purple); border-radius: 6px; padding: 0.7rem 1rem; margin-top: 3rem; }
+  h3 { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 1.25rem; line-height: 1.3; margin: 1.8rem 0 0.6rem; color: var(--wcu-purple-dark); border-bottom: 2px solid var(--rule); padding-bottom: 0.3rem; }
+  p { margin: 0.6rem 0; }
+
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1.1rem; margin-top: 1.2rem; }
+  .meta-bar label { font-size: 0.95rem; font-weight: 600; color: var(--wcu-purple-dark); }
+  .meta-bar .year-note { font-size: 0.875rem; color: var(--muted); flex-basis: 100%; }
+  input[type="text"], input.amt { font-size: 1rem; color: var(--ink); min-height: 2.75rem; border: 1px solid var(--field-border); border-radius: 5px; background: #fff; }
+  input[type="text"] { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; padding: 0.4rem 0.6rem; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  .meta-bar input[type="text"] { width: 11rem; max-width: 100%; }
+  button { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 1rem; min-height: 2.75rem; padding: 0.55rem 1.2rem; border-radius: 6px; cursor: pointer; }
+  .meta-bar button { color: #fff; background: var(--wcu-purple); border: 2px solid var(--wcu-purple); }
+  .meta-bar button:hover { background: var(--wcu-purple-dark); border-color: var(--wcu-purple-dark); }
+
+  .rounding-note { font-size: 0.95rem; background: #fff; border: 1px solid var(--field-border); border-radius: 6px; padding: 0.7rem 1rem; margin-top: 1rem; }
+  .check-note { font-size: 0.95rem; background: #fff; border: 1px solid var(--rule); border-left: 5px solid var(--wcu-gold); border-radius: 6px; padding: 0.7rem 1rem; margin-top: 0.8rem; }
+  .bad-mark { color: var(--bad); font-weight: 800; }
+
+  .background-box { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.2rem; margin-top: 1rem; }
+  .table-scroll { overflow-x: auto; }
+  .background-box table.lease-terms { border-collapse: collapse; width: 100%; margin: 0.8rem 0 0.4rem; font-size: 0.95rem; }
+  .background-box table.lease-terms th, .background-box table.lease-terms td { border: 1px solid var(--field-border); padding: 0.4rem 0.6rem; text-align: left; }
+  .background-box table.lease-terms th { background: var(--panel); color: var(--wcu-purple-dark); font-weight: 600; }
+  .background-box table.lease-terms th[scope="row"] { width: 55%; }
+  .background-box table.lease-terms td { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; }
+  .background-box table.situation-terms { min-width: 34rem; }
+  .background-box table.situation-terms th[scope="row"] { width: 40%; }
+  .background-box table.situation-terms td { text-align: right; }
+  .background-box table.situation-terms th[scope="col"] { text-align: right; }
+  .background-box table.situation-terms th[scope="col"]:first-child { text-align: left; }
+  .terms-note { font-size: 0.95rem; color: #4a453f; }
+
+  .part-instructions { font-style: italic; color: #4a453f; margin-bottom: 1rem; }
+
+  .entry-block { background: #fff; border: 1px solid var(--rule); border-left: 5px solid var(--field-border); border-radius: 8px; padding: 0.9rem 1.1rem; margin-bottom: 1rem; transition: border-color 0.2s ease; }
+  .entry-block.entry-correct { border-left-color: var(--good); }
+  .entry-block.entry-incorrect { border-left-color: var(--bad); }
+
+  table.grid-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  table.grid-table.cols-4 { min-width: 40rem; }
+  table.grid-table.cols-1 { min-width: 26rem; }
+  table.grid-table th, table.grid-table td { border: 1px solid var(--field-border); padding: 0.45rem 0.55rem; vertical-align: top; }
+  table.grid-table thead th { background: var(--panel); font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.8rem; text-align: left; text-transform: uppercase; letter-spacing: 0.03em; color: var(--wcu-purple-dark); }
+  table.grid-table tbody th[scope="row"] { background: var(--panel); text-align: left; font-weight: 600; color: var(--wcu-purple-dark); width: 34%; }
+  table.grid-table.cols-1 tbody th[scope="row"] { width: 62%; }
+  table.grid-table input.amt { width: 100%; min-width: 7rem; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 1rem; padding: 0.3rem 0.4rem; }
+  table.grid-table input[aria-invalid="true"] { border: 2px solid var(--bad); }
+  .cell-mark { display: block; margin-top: 0.25rem; font-size: 0.85rem; font-weight: 700; color: var(--bad); }
+  .cell-mark:empty { display: none; }
+
+  .entry-desc { font-size: 0.97rem; margin-bottom: 0.7rem; }
+  .tx-recap { font-size: 0.95rem; background: var(--panel); border-radius: 6px; padding: 0.6rem 0.8rem; margin-bottom: 0.6rem; color: #4a453f; }
+  .tx-recap .letter { font-weight: 700; color: var(--wcu-purple-dark); }
+  table.je-table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: 0.95rem; }
+  table.je-table th, table.je-table td { border: 1px solid var(--field-border); padding: 0.4rem 0.5rem; }
+  table.je-table th { background: var(--panel); font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.8rem; text-align: left; text-transform: uppercase; letter-spacing: 0.03em; color: var(--wcu-purple-dark); }
+  table.je-table select { width: 100%; font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; padding: 0.3rem; min-height: 2.75rem; color: var(--ink); background: #fff; border: 1px solid var(--field-border); border-radius: 5px; }
+  table.je-table input.amt { width: 100%; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 1rem; padding: 0.3rem 0.4rem; }
+  .mark-text { font-family: 'Inter', system-ui, sans-serif; font-size: 0.85rem; font-weight: 700; }
+  td.mark-cell { width: 7rem; text-align: center; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-weight: 800; font-size: 1.15rem; color: var(--bad); border: none !important; background: transparent; }
+  th.mark-th { width: 7rem; border: none !important; background: transparent !important; }
+  table.je-table input[aria-invalid="true"], table.je-table select[aria-invalid="true"] { border: 2px solid var(--bad); }
+
+  .entry-result { font-size: 0.9rem; font-weight: 600; margin-top: 0.7rem; }
+  .entry-result.ok { color: var(--good); }
+  .entry-result.no { color: var(--bad); }
+
+  .check-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 1.2rem 0 2rem; }
+  .check-row button { color: var(--ink); background: var(--wcu-gold); border: 2px solid var(--wcu-gold); }
+  .check-row button:hover:not(:disabled) { background: #B39760; border-color: #B39760; }
+  .check-row button:disabled { color: #4a453f; background: #e9e4dc; border-color: #bdb5aa; cursor: not-allowed; }
+  .check-status { display: flex; flex-direction: column; gap: 0.1rem; }
+  .part-score { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-weight: 700; font-size: 0.95rem; color: var(--wcu-purple-dark); }
+  .attempts { font-size: 0.9rem; color: var(--muted); }
+  .attempts.out { color: var(--bad); font-weight: 600; }
+
+  .overall-score { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.3rem; margin-top: 2rem; font-size: 1rem; }
+  .overall-score strong { color: var(--wcu-purple-dark); }
+  .submit-box { margin-top: 2rem; padding: 1.2rem; background: #fff; border: 1px solid var(--rule); border-radius: 8px; }
+  .submit-box label { font-weight: 600; }
+  .submit-box input[type="text"] { font-family: 'Inter', system-ui, sans-serif; width: 16.5rem; max-width: 100%; margin: 0 0.8rem 0.5rem 0.3rem; }
+  .submit-box button { color: var(--wcu-purple-dark); background: #fff; border: 2px solid var(--wcu-purple); }
+  .submit-box button:hover { background: var(--panel); }
+  footer { text-align: center; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.8rem; color: var(--muted); padding: 1.5rem; }
+  noscript .js-warning { max-width: 900px; margin: 1.5rem auto; padding: 1rem 1.2rem; background: var(--bad-bg); border: 2px solid var(--bad); border-radius: 6px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  @media (max-width: 480px) { header { padding: 1.6rem 1rem 1.4rem; } main { padding: 1.2rem 1rem 3rem; } .entry-block { padding: 0.8rem; } }
+  @media print {
+    .skip-link, .meta-bar button, .check-row button, .submit-box button { display: none; }
+    .table-scroll { overflow: visible; }
+  }
+
+  /* Contain absolutely positioned screen-reader-only labels inside their scrolling table, so they cannot widen the page on small screens */
+  .table-scroll { position: relative; }
+  .background-box ul { margin: 0.6rem 0 0.6rem 1.3rem; padding: 0; }
+  .background-box li { margin: 0.55rem 0; }
+  .background-box table.data-table { border-collapse: collapse; width: 100%; margin: 0.6rem 0 0.4rem; font-size: 0.95rem; }
+  .background-box table.data-table caption { text-align: left; font-weight: 600; color: var(--wcu-purple-dark); padding: 0.2rem 0 0.4rem; }
+  .background-box table.data-table th, .background-box table.data-table td { border: 1px solid var(--field-border); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+  .background-box table.data-table thead th { background: var(--panel); color: var(--wcu-purple-dark); }
+  .background-box table.data-table tbody th[scope="row"] { background: #fff; font-weight: 600; }
+  .background-box table.data-table .num { text-align: right; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; white-space: nowrap; }
+  .background-box table.data-table thead th.num { font-family: 'Inter', system-ui, sans-serif; white-space: normal; }
+  .background-box table.data-table tr.total th, .background-box table.data-table tr.total td { background: var(--panel); font-weight: 700; }
+  .background-box table.data-table td.cr { padding-left: 1.6rem; }
+  table.grid-table.cols-5, table.grid-table.cols-6 { min-width: 46rem; }
+  table.grid-table.cols-5 input.amt, table.grid-table.cols-6 input.amt { min-width: 5.5rem; }
+  .part-note { font-size: 0.95rem; color: #4a453f; }
+  table.grid-table select { width: 100%; min-width: 12rem; font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; padding: 0.3rem; min-height: 2.75rem; color: var(--ink); background: #fff; border: 1px solid var(--field-border); border-radius: 5px; }
+  table.grid-table select[aria-invalid="true"] { border: 2px solid var(--bad); }
+  table.grid-table.cols-3 { min-width: 34rem; }
+  table.grid-table.cols-2 { min-width: 30rem; }
+
+  /* ---- final grade (screen box + printed header) ---- */
+  .grade-line { font-size: 1.2rem; }
+  .grade-line .grade-num { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-weight: 800; color: var(--wcu-purple-dark); }
+  .grade-detail { margin: 0.6rem 0 0; padding: 0; list-style: none; font-size: 0.95rem; }
+  .grade-detail li { margin: 0.2rem 0; }
+  .grade-note { font-size: 0.9rem; color: #4a453f; margin: 0.6rem 0 0; }
+  .print-grade { display: none; }
+  @media print {
+    @page { margin: 0.6in; }
+    .print-grade { display: block; border: 3px solid #3B1D5C; border-radius: 6px; padding: 0.6rem 0.9rem; margin: 0 0 0.8rem; color: #000; background: #fff; break-inside: avoid; }
+    .print-grade h2 { margin: 0 0 0.2rem; border: 0; padding: 0; font-size: 1.15rem; color: #000; }
+    .print-grade .pg-who { margin: 0.15rem 0; font-size: 1rem; }
+    .print-grade .pg-final { margin: 0.4rem 0; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 1.6rem; font-weight: 800; color: #000; }
+    .print-grade table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 0.3rem; }
+    .print-grade th, .print-grade td { border: 1px solid #000; padding: 0.2rem 0.45rem; text-align: left; }
+    .print-grade td.n { text-align: right; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; }
+    .print-grade .pg-note { font-size: 0.8rem; margin: 0.3rem 0 0; }
+    header { background: #fff !important; color: #000 !important; border-bottom: 4px solid #000; padding: 0.6rem 0 0.5rem; }
+    header .eyebrow, header h1, header p.sub { color: #000 !important; }
+    body { background: #fff; }
+    .meta-bar, .rounding-note, .check-note, .overall-score, .submit-box, .check-row .attempts { display: none; }
+    .entry-block, table { break-inside: avoid; }
+    input, select { color: #000; }
+  }
+  @media print {
+    html { font-size: 13px; }
+    main { padding: 0; max-width: none; }
+    h2.problem-title { margin-top: 0.8rem; padding: 0.35rem 0.6rem; }
+    h2, h3, .part-instructions, h2.problem-title + .background-box { break-after: avoid; }
+    h3 { margin-top: 0.7rem; }
+    .entry-block { padding: 0.4rem 0.6rem; margin-bottom: 0.5rem; }
+    .entry-desc { display: none; }
+    .tx-recap { margin-bottom: 0.3rem; padding: 0.3rem 0.5rem; }
+    table.je-table tr.blank-row { display: none; }
+    table.je-table select, table.grid-table select, table.grid-table input.amt, table.je-table input.amt { min-height: 0; min-width: 0; padding: 0.1rem 0.3rem; }
+    table.grid-table.cols-1, table.grid-table.cols-3, table.grid-table.cols-4, table.je-table { min-width: 0; }
+    table.grid-table.cols-3 tbody th[scope="row"] { width: 40%; }
+    .check-row { margin: 0.2rem 0 0.4rem; }
+  }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 6rem; scroll-padding-bottom: 2rem; }
+  .start-card { max-width: 30rem; margin: 1rem auto; background: #fff; border: 1px solid var(--rule); border-top: 6px solid var(--wcu-purple); border-radius: 8px; padding: 0.4rem 1.4rem 1.4rem; }
+  .start-card label { display: block; font-weight: 600; color: var(--wcu-purple-dark); margin: 0.8rem 0 0.25rem; }
+  .start-card input[type="text"] { width: 100%; }
+  .start-card input[aria-invalid="true"] { border: 2px solid var(--bad); }
+  .field-err { color: var(--bad); font-weight: 600; font-size: 0.95rem; margin: 0.25rem 0 0; }
+  .field-err:empty { display: none; }
+  .start-card button { margin-top: 1.2rem; width: 100%; color: #fff; background: var(--wcu-purple); border: 2px solid var(--wcu-purple); }
+  .who { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; font-weight: 600; color: var(--wcu-purple-dark); }
+  .who button { color: var(--wcu-purple-dark); background: #fff; border: 2px solid var(--wcu-purple); }
+  .jump { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 3px solid var(--wcu-gold); padding: 0.5rem 0; }
+  .jump ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; }
+  .jump a { display: block; height: 100%; text-align: center; text-decoration: none; font-weight: 700; font-size: 0.9rem; color: var(--wcu-purple-dark); background: #fff; border: 2px solid var(--wcu-purple); border-radius: 6px; padding: 0.35rem 0.2rem; }
+  .jump a span { display: block; font-weight: 500; font-size: 0.75rem; }
+  .jump a:hover, .jump a[aria-current] { background: var(--wcu-purple-dark); color: #fff; }
+  h2[tabindex]:focus, .overall-score:focus, .who:focus { outline: 3px solid var(--wcu-purple-dark); outline-offset: 2px; }
+  .fx-title { font-weight: 700; color: var(--wcu-purple-dark); font-size: 0.95rem; margin: 0.5rem 0 0.3rem; }
+  table.fx-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  table.fx-table th, table.fx-table td { border: 1px solid var(--field-border); padding: 0.35rem 0.45rem; vertical-align: top; text-align: left; }
+  table.fx-table th { background: var(--panel); color: var(--wcu-purple-dark); font-size: 0.9rem; }
+  table.fx-table select, table.fx-table input.amt { width: 100%; min-width: 0; min-height: 2.75rem; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--field-border); border-radius: 5px; }
+  table.fx-table select[aria-invalid="true"], table.fx-table input[aria-invalid="true"] { border: 2px solid var(--bad); }
+  @media (max-width: 640px) {
+    html { scroll-padding-top: 1rem; }
+    .jump { position: static; }
+    .jump ul { grid-template-columns: repeat(2, 1fr); }
+    table.je-table, table.grid-table, table.fx-table, table.grid-table.cols-1, table.grid-table.cols-2, table.grid-table.cols-3 { display: block; min-width: 0; }
+    table.je-table tbody, table.je-table tr, table.je-table td, table.grid-table tbody, table.grid-table tr, table.grid-table tbody th[scope="row"], table.grid-table.cols-1 tbody th[scope="row"], table.grid-table td, table.fx-table tbody, table.fx-table tr, table.fx-table td { display: block; width: auto; }
+    table.je-table thead, table.grid-table thead, table.fx-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    table.je-table tr { margin-bottom: 0.7rem; border-top: 3px solid var(--wcu-purple); }
+    table.je-table td[data-label]::before, table.grid-table td[data-label]::before, table.fx-table td[data-label]::before { content: attr(data-label); display: block; font-weight: 700; font-size: 0.85rem; color: var(--wcu-purple-dark); }
+    td.mark-cell { width: auto; text-align: left; }
+    td.mark-cell:empty { display: none !important; }
+    table.grid-table select { min-width: 0; }
+  }
+  @media print {
+    html { scroll-padding-top: 0; }
+    .start-card, .jump, .who { display: none !important; }
+    .fx-title { margin: 0.2rem 0; }
+    table.fx-table select, table.fx-table input.amt { min-height: 0; padding: 0.1rem 0.3rem; }
+  }
+  /* ---- WCU Purple #592C88 and Catamount Gold #C1A875; text on gold is always dark for contrast ---- */
+  header { background: var(--wcu-purple); border-bottom: 10px solid var(--wcu-gold); }
+  header .eyebrow { display: inline-block; background: var(--wcu-gold); color: var(--wcu-trail); font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; }
+  header p.sub { color: #fff; }
+  .start-card { border-top: 0; overflow: hidden; }
+  .start-card h2 { background: var(--wcu-purple); color: #fff; margin: -0.4rem -1.4rem 1rem; padding: 0.8rem 1.4rem; border-bottom: 5px solid var(--wcu-gold); }
+  h2.problem-title { background: var(--wcu-purple); color: #fff; border: 0; border-bottom: 5px solid var(--wcu-gold); }
+  h3 { border-bottom-color: var(--wcu-gold); }
+  .jump { border-bottom: 5px solid var(--wcu-gold); }
+  .jump a:hover, .jump a[aria-current] { background: var(--wcu-gold); border-color: var(--wcu-purple); color: var(--wcu-trail); }
+  table.je-table th, table.fx-table th, table.grid-table thead th, .background-box table.data-table thead th { background: var(--wcu-purple); color: #fff; }
+  .check-row button { color: var(--wcu-trail); border-color: var(--wcu-purple); }
+  .check-row button:hover:not(:disabled) { border-color: var(--wcu-purple); }
+  .tx-recap { border-left: 5px solid var(--wcu-gold); background: var(--wcu-gold-light); }
+  @media print {
+    h2.problem-title { background: #fff; color: #000; border: 2px solid #000; }
+    table.je-table th, table.fx-table th, table.grid-table thead th, .background-box table.data-table thead th { background: #eee; color: #000; }
+    .print-grade { border-color: #592C88; }
+  }
+  .sheet-head { font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; color: var(--wcu-purple); margin: 1rem 0 0.35rem; }
+  table.sheet-table select { width: 100%; }
+  @media print { .entry-block.sheet-block { break-inside: auto; } .sheet-head { break-after: avoid; margin-top: 0.5rem; } }
+  /* keep the amount column wide enough that figures are never cut off, on screen or in the PDF */
+  @media print, (min-width: 641px) {
+    table.sheet-table { table-layout: fixed; width: 100%; }
+    table.sheet-table thead th:first-child, table.sheet-table tbody th[scope="row"] { width: 70% !important; }
+    table.sheet-table thead th:nth-child(2) { width: 30% !important; }
+    table.sheet-table input.amt { width: 100%; min-width: 0; box-sizing: border-box; }
+  }
+  @media screen and (max-width: 640px) { table.sheet-table tbody tr { display: block; margin-bottom: 0.7rem; border-top: 3px solid var(--wcu-purple); } }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<section class="print-grade" id="printGrade" aria-label="Grade summary for printing">
+  <h2>ACCT 351 &middot; Using and Disposing of Long-Lived Assets &middot; Homework grade</h2>
+  <p class="pg-who" id="pgWho"></p>
+  <p class="pg-final" id="pgFinal"></p>
+  <div id="pgTable"></div>
+  <p class="pg-note" id="pgNote"></p>
+</section>
+
+
+<header>
+  <div class="eyebrow">ACCT 351 &middot; Intermediate Accounting I</div>
+  <h1>Homework: Using and Disposing of Long-Lived Assets</h1>
+  <p class="sub">Depreciation, depletion, amortization, disposals, changes and impairment</p>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <noscript><div class="js-warning" role="alert">This homework packet needs JavaScript. Please turn JavaScript on in your browser and reload the page.</div></noscript>
+
+  <section class="start-card" id="start" aria-labelledby="startHeading">
+    <h2 id="startHeading">Start your homework</h2>
+    <p>Enter your name and WCU student ID. Your problems are built from your ID, and both appear on your graded PDF.</p>
+    <form id="startForm" novalidate>
+      <label for="studentName">Your full name</label>
+      <input type="text" id="studentName" autocomplete="name" maxlength="60" required aria-describedby="nameErr">
+      <p class="field-err" id="nameErr"></p>
+      <label for="studentId">Student ID (9 digits, starting with 92)</label>
+      <input type="text" id="studentId" inputmode="numeric" autocomplete="off" maxlength="9" required aria-describedby="idErr">
+      <p class="field-err" id="idErr"></p>
+      <button type="submit">Start homework</button>
+    </form>
+  </section>
+
+  <div id="work" hidden>
+  <p class="who" id="who" tabindex="-1"></p>
+  <nav class="jump" aria-label="Go to a problem"><ul>
+    <li><a href="#sec-h-s1">Problem 1<span>Full years</span></a></li>
+    <li><a href="#sec-h-s2">Problem 2<span>Partial years</span></a></li>
+    <li><a href="#sec-h-s3">Problem 3<span>Depletion</span></a></li>
+    <li><a href="#sec-h-s4">Problem 4<span>Sale</span></a></li>
+    <li><a href="#sec-h-s5">Problem 5<span>Changes</span></a></li>
+    <li><a href="#sec-h-s6">Problem 6<span>Impairment</span></a></li>
+    <li><a href="#overallScore">Grade<span>Print / PDF</span></a></li>
+  </ul></nav>
+
+  <div class="rounding-note" id="noteCalc"></div>
+
+  <div class="check-note">
+    <strong>Checking your work:</strong> you have <strong>3 attempts per part</strong>. Each time you select <em>Check My Work</em>, a <strong class="bad-mark" aria-hidden="true">&#10007;</strong> mark and the words &ldquo;Incorrect,&rdquo; &ldquo;Not answered,&rdquo; or &ldquo;Incorrect line&rdquo; appear next to every effect, answer, amount or journal entry line that is wrong, so you can fix it and check again. A message under each table also tells you how many amounts or lines are correct. Your attempts are saved in this browser for your Student ID, and regenerating the scenario will not reset them. After your third attempt, that part is locked.
+  </div>
+
+  <div id="problems">
+    <p>Select &ldquo;Generate Scenario&rdquo; above to build your version of this problem.</p>
+  </div>
+
+  <div class="overall-score" id="overallScore" role="status" tabindex="-1">Check every part above to see your grade.</div>
+
+  <section class="submit-box" aria-labelledby="submitHeading">
+    <h2 id="submitHeading" class="sr-only">Printing</h2>
+    <button type="button" id="btnPrint">Print / Save as PDF</button>
+  </section>
+  </div>
+
+  <div id="announce" class="sr-only" role="status" aria-live="polite"></div>
+
+</main>
+
+<footer>Homework: Using and Disposing of Long-Lived Assets &middot; ACCT 351 &middot; Western Carolina University</footer>
+
+<script>
+/* ---------------------------------------------------------------------
+   Homework: Using and Disposing of Long-Lived Assets.
+   Numbers come from the last six digits of the Student ID; dates use the current year.
+--------------------------------------------------------------------- */
+
+const TOL_DOLLARS = 1;   // amounts are accepted within $2
+const YEAR = new Date().getFullYear();
+const MAX_ATTEMPTS = 3;
+const TOL = TOL_DOLLARS;
+
+function seedFromString(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+function last6Of(id) { return String(id).replace(/\D/g, '').slice(-6).padStart(6, '0'); }
+function num(n) { return Math.abs(Math.round(n)).toLocaleString('en-US'); }
+function fmt(n) { return (n < 0 ? '−' : '') + '$' + num(n); }
+function sum(a) { return a.reduce(function(x, y) { return x + y; }, 0); }
+function rnd(x) { return Math.round(x); }
+function Y(k) { return String(YEAR + k); }
+
+const NOTE_TAIL = ' Dollar amounts are accepted within $' + TOL + ' unless a row says otherwise. This scenario is generated from the last six digits of the Student ID entered above &mdash; the same ID always produces the same numbers, and the dates update automatically to the current year.';
+
+function dataTable(caption, heads, rows, numCols, totalLast) {
+  const h = heads.map(function(t, i) { return '<th scope="col"' + (numCols.indexOf(i) >= 0 ? ' class="num"' : '') + '>' + t + '</th>'; }).join('');
+  const b = rows.map(function(r, ri) {
+    const cells = r.map(function(c, i) {
+      if (i === 0) return '<th scope="row">' + c + '</th>';
+      return '<td class="' + (numCols.indexOf(i) >= 0 ? 'num' : '') + '">' + c + '</td>';
+    }).join('');
+    return '<tr' + (totalLast && ri === rows.length - 1 ? ' class="total"' : '') + '>' + cells + '</tr>';
+  }).join('');
+  return '<div class="table-scroll"><table class="data-table"><caption>' + caption + '</caption><thead><tr>' + h + '</tr></thead><tbody>' + b + '</tbody></table></div>';
+}
+
+function gridPart(id, n, total, short, title, kind, o) { return Object.assign({ id: id, short: short, kind: kind, title: title,
+  heading: 'Part ' + n + ' of ' + total + ' &mdash; ' + title, btn: 'Check My Work — Part ' + n }, o); }
+
+/* Builds journal entry lines; amounts of zero are dropped */
+function L(a, side, amt) { return { a: a, side: side, amt: Math.round(amt) }; }
+function gridless(id, short, title, pts, party, instructions, blocks) {
+  return { id: id, short: short, kind: 'entries', title: title, heading: title, btn: 'Check My Work — ' + short, pts: pts, party: party, instructions: instructions, blocks: blocks };
+}
+function lines() { return Array.prototype.slice.call(arguments).filter(function(x) { return x.amt !== 0; }); }
+
+function shuffle(rng, arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function scnRng(last6) { return mulberry32(seedFromString(EX_CODE + '-' + last6)); }
+function opts(list) { return list.map(function(t) { return { v: t, t: t }; }); }
+function cents(n) { return '$' + n.toFixed(2); }
+function sh(n) { return num(n); }
+function r2(x) { return Math.round(x * 100) / 100; }
+const EX_CODE = 'ch11v1';
+const ACCOUNTS = ['Accumulated Depreciation','Amortization Expense','Cash','Depreciation Expense','Equipment','Gain on Sale of Equipment','Impairment Loss','Loss on Sale of Equipment'];
+const COMPANIES = ['Catamount Freight Works','Whee Hollow Timber and Stone','Cullowhee Creek Fabrication','Purple Summit Outfitters','Gold Ridge Milling Company'];
+const NOTE_CALC = '<strong>How to enter answers:</strong> type dollar amounts in whole dollars; commas are added for you. In journal entries, choose accounts from the dropdown lists, use one line per account and leave extra lines blank. For each entry\u2019s effects, type the dollar change to assets, liabilities, equity and net income (a minus sign for a decrease, 0 for no change), then choose the cash flow category.' + NOTE_TAIL;
+
+function buildScenario(studentId) {
+  const last6 = last6Of(studentId); const rng = scnRng(last6);
+  const ri = (a, b) => a + Math.floor(rng() * (b - a + 1));
+  const s = { last6: last6, co: pick(rng, COMPANIES) };
+  const total = pick(rng, [20000, 40000, 50000]);
+  s.f = { base: ri(10, 20) * 20000, res: ri(2, 4) * 10000, total: total, h1: ri(8, 11) * total / 40, h2: ri(9, 13) * total / 40 };
+  s.p = { base: ri(3, 8) * 60000, res: ri(1, 2) * 10000, m: pick(rng, [4, 7, 10]) };
+  const rate = ri(3, 9), tons = ri(5, 12) * 100000, out = tons * ri(2, 4) / 20;
+  s.d = { rate: rate, tons: tons, dev: ri(3, 6) * 100000, aro: ri(1, 3) * 100000, res: ri(1, 3) * 100000, out: out, sold: out - ri(2, 6) * 5000 };
+  const u = pick(rng, [4, 5, 8]);
+  s.am = { u: u, legal: ri(12, 16), pat: ri(8, 30) * 1000 * u, fr: ri(10, 40) * 10000, mark: ri(10, 40) * 10000 };
+  const n = pick(rng, [5, 8, 10]), mon = ri(4, 15) * 250;
+  s.s = { n: n, mon: mon, res: ri(2, 6) * 5000, sm: pick(rng, [4, 7, 10]), gain: rng() < 0.5, d: ri(3, 12) * 1000 };
+  const ann = ri(2, 6) * 20000, res = ri(3, 6) * 10000, rem = pick(rng, [4, 5]);
+  s.c = { ann: ann, res: res, rem: rem, res2: res - rem * ri(1, 2) * 1000 };
+  const cost = ri(20, 60) * 10000, D = Math.floor((cost * 36 / 100 - 10000) / 3000) * 1000;
+  s.m = { cost: cost, res: cost * 36 / 100 - 3 * D, D: D };
+  const mk = (fails) => { const bv = ri(40, 90) * 10000, fv = bv - ri(8, 20) * 10000; return { bv: bv, cf: fails ? bv - ri(2, 6) * 10000 : bv + ri(2, 9) * 10000, fv: fv }; };
+  const first = rng() < 0.5;
+  s.im = { a: mk(first), b: mk(!first) };
+  const tm = ri(20, 60) * 10000;
+  s.tm = { bv: tm, cf: tm + ri(5, 15) * 10000, fv: tm - ri(3, 12) * 10000 };
+  const gwl = ri(10, 30) * 100000, unit = gwl * 4 + ri(5, 20) * 100000, cap = rng() < 0.4;
+  s.g = { gw: gwl, bv: unit, fv: unit - (cap ? gwl + ri(2, 8) * 100000 : gwl - ri(2, 8) * 100000) };
+  return s;
+}
+const calc11 = {
+  full: (f) => { const b = f.base, c = b + f.res, sl = b / 4;
+    return { c: c, sl: [sl, sl], syd: [b * 4 / 10, b * 3 / 10], ddb: [c / 2, c / 4], uop: [Math.round(f.h1 * b / f.total), Math.round(f.h2 * b / f.total)] }; },
+  part: (p) => { const b = p.base, c = b + p.res, f = (13 - p.m) / 12, R = Math.round;
+    const sl = [b / 5 * f, b / 5, b / 5].map(R);
+    const y = [b * 5 / 15, b * 4 / 15, b * 3 / 15], syd = [y[0] * f, y[0] * (1 - f) + y[1] * f, y[1] * (1 - f) + y[2] * f].map(R);
+    const d1 = R(c * 0.4 * f), d2 = R((c - d1) * 0.4), d3 = R((c - d1 - d2) * 0.4);
+    return { c: c, sl: sl, syd: syd, ddb: [d1, d2, d3] }; },
+  dep: (d, am) => { const base = d.tons * d.rate; return { cost: base + d.res - d.dev - d.aro, exp: d.out * d.rate, cogs: d.sold * d.rate, pat: am.pat / am.u, fr: am.fr / 10 }; },
+  sale: (s) => { const cost = s.res + s.mon * 12 * s.n, m = s.sm - 1, cur = s.mon * m, ad = s.mon * 36 + cur, bv = cost - ad, cash = s.gain ? bv + s.d : bv - s.d;
+    return { cost: cost, m: m, cur: cur, ad: ad, bv: bv, cash: cash, gl: cash - bv }; },
+  est: (c) => { const cost = c.res + c.ann * 10, ad = c.ann * 3, bv = cost - ad; return { cost: cost, ad: ad, bv: bv, dep: (bv - c.res2) / c.rem }; },
+  loss: (x) => x.cf < x.bv ? x.bv - x.fv : 0,
+  gw: (g) => { const l = Math.min(Math.max(g.bv - g.fv, 0), g.gw); return { loss: l, left: g.gw - l }; }
+};
+
+function buildModel(s) {
+  const yr = Y(0);
+  const one = (x) => { x.heading = x.title; x.btn = 'Check My Work — ' + x.short; return x; };
+  const grid = (id, short, title, pts, instructions, cols, rows) => one(gridPart(id, 1, 1, short, title, 'grid', { pts: pts, corner: 'Item', cols: cols, instructions: instructions, rows: rows }));
+  const row = (label, ans, tol) => ({ label: label, ans: Array.isArray(ans) ? ans : [ans], tol: tol === undefined ? 2 : tol });
+  const cell = 'border:1px solid #d6cfe0;padding:3px 8px';
+  const tbl = (cap, heads, rows) => '<div class="table-scroll" style="overflow-x:auto" tabindex="0" role="region" aria-label="' + cap + '"><table style="border-collapse:collapse;margin:.5rem 0"><caption style="text-align:left;font-weight:700;color:#592C88">' + cap + '</caption><tr>' +
+    heads.map(h => '<th scope="col" style="' + cell + '">' + h + '</th>').join('') + '</tr>' + rows.map(x => '<tr><th scope="row" style="' + cell + ';text-align:left">' + x[0] + '</th>' + x.slice(1).map(q => '<td style="' + cell + ';text-align:right">' + q + '</td>').join('') + '</tr>').join('') + '</table></div>';
+  const m = (v) => '$' + v.toLocaleString('en-US');
+  const num0 = (v) => v.toLocaleString('en-US');
+  const co = '<strong>' + s.co + '</strong>';
+  const MONTH = { 4: 'April 1', 7: 'July 1', 10: 'October 1' };
+
+  const f = s.f, F = calc11.full(f);
+  const p1 = grid('full', 'Problem 1', 'Depreciation Methods, Full Years', 18,
+    co + ' bought a machine on January 1, ' + yr + '.' +
+    tbl('Machine', ['Item', 'Amount'], [['Cost', m(F.c)], ['Residual value', m(f.res)], ['Useful life', '4 years'], ['Estimated total machine hours', num0(f.total)], ['Hours used in ' + yr, num0(f.h1)], ['Hours used in ' + Y(1), num0(f.h2)]]) +
+    'Compute depreciation under each method. Double-declining balance uses twice the straight-line rate.',
+    ['Straight-line', 'Sum-of-the-years’-digits', 'Double-declining balance', 'Units of production'],
+    [row('Depreciation for ' + yr, [F.sl[0], F.syd[0], F.ddb[0], F.uop[0]]), row('Depreciation for ' + Y(1), [F.sl[1], F.syd[1], F.ddb[1], F.uop[1]]),
+     row('Book value, December 31, ' + Y(1), [F.c - F.sl[0] - F.sl[1], F.c - F.syd[0] - F.syd[1], F.c - F.ddb[0] - F.ddb[1], F.c - F.uop[0] - F.uop[1]])]);
+
+  const p = s.p, P = calc11.part(p), add = (a) => a[0] + a[1];
+  const p2 = grid('part', 'Problem 2', 'Depreciation for Partial Years', 20,
+    co + ' bought equipment on ' + MONTH[p.m] + ', ' + yr + '. Its fiscal year ends December 31, and it records depreciation to the month.' +
+    tbl('Equipment', ['Item', 'Amount'], [['Cost', m(P.c)], ['Residual value', m(p.res)], ['Useful life', '5 years']]) +
+    'For sum-of-the-years’-digits, split each asset year between the two calendar years it covers. Round to whole dollars.',
+    ['Straight-line', 'Sum-of-the-years’-digits', 'Double-declining balance'],
+    [0, 1, 2].map(k => row('Depreciation for ' + Y(k), [P.sl[k], P.syd[k], P.ddb[k]])).concat([row('Book value, December 31, ' + Y(1), [P.c - add(P.sl), P.c - add(P.syd), P.c - add(P.ddb)])]));
+
+  const d = s.d, am = s.am, D = calc11.dep(d, am);
+  const p3 = grid('depl', 'Problem 3', 'Depletion and Amortization', 16,
+    co + ' acquired the following on January 1, ' + yr + '.' +
+    tbl('A. Stone quarry', ['Item', 'Amount'], [['Purchase price', m(D.cost)], ['Development costs', m(d.dev)], ['Present value of restoration obligation', m(d.aro)], ['Residual value after mining', m(d.res)], ['Estimated tons of stone', num0(d.tons)], ['Tons mined in ' + yr, num0(d.out)], ['Tons sold in ' + yr, num0(d.sold)]]) +
+    tbl('B. Intangible assets', ['Asset', 'Cost', 'Life'], [['Patent', m(am.pat), am.legal + ' years of legal life left; useful for ' + am.u + ' years'], ['Franchise', m(am.fr), '10-year agreement'], ['Trademark', m(am.mark), 'Indefinite']]) +
+    'The intangible assets have no residual value and are amortized by the straight-line method.', ['Amount'],
+    [row('Depletion rate per ton', d.rate, 0), row('Depletion for ' + yr, D.exp), row('Depletion included in cost of goods sold', D.cogs), row('Patent amortization for ' + yr, D.pat), row('Franchise amortization for ' + yr, D.fr), row('Trademark amortization for ' + yr, 0, 0)]);
+
+  const x = s.s, S = calc11.sale(x);
+  const xl = [L('Cash', 'debit', S.cash), L('Accumulated Depreciation', 'debit', S.ad)];
+  if (S.gl < 0) xl.push(L('Loss on Sale of Equipment', 'debit', -S.gl));
+  xl.push(L('Equipment', 'credit', S.cost));
+  if (S.gl > 0) xl.push(L('Gain on Sale of Equipment', 'credit', S.gl));
+  const p4 = one(gridless('sale', 'Problem 4', 'Sale of Equipment', 16, 'Sale', co + ' bought equipment on January 1, ' + Y(-3) + ', for ' + m(S.cost) + '. It has a ' + x.n + '-year life, a residual value of ' + m(x.res) + ' and is depreciated by the straight-line method. Depreciation was last recorded on December 31, ' + Y(-1) + '. The company sold the equipment on ' + MONTH[x.sm] + ', ' + yr + ', for ' + m(S.cash) + ' cash.', [
+    { key: 'a', tx: MONTH[x.sm] + ', ' + yr + ': update depreciation to the date of sale.', desc: 'Prepare the journal entry.', lines: lines(L('Depreciation Expense', 'debit', S.cur), L('Accumulated Depreciation', 'credit', S.cur)) },
+    { key: 'b', tx: MONTH[x.sm] + ', ' + yr + ': record the sale.', desc: 'Prepare the journal entry.', lines: lines.apply(null, xl) }]));
+
+  const c = s.c, E = calc11.est(c), mm = s.m;
+  const p5 = grid('chg', 'Problem 5', 'Changes in Estimate and Method', 14,
+    'Two changes by ' + co + ' take effect for ' + yr + '.' +
+    tbl('A. Change in estimate: machine bought January 1, ' + Y(-3) + ', depreciated straight-line', ['Item', 'Amount'], [['Cost', m(E.cost)], ['Original residual value', m(c.res)], ['Original useful life', '10 years'], ['New total useful life', (3 + c.rem) + ' years'], ['New residual value', m(c.res2)]]) +
+    tbl('B. Change in method: truck bought January 1, ' + Y(-2) + ', changing from double-declining balance to straight-line', ['Item', 'Amount'], [['Cost', m(mm.cost)], ['Residual value', m(mm.res)], ['Total useful life', '5 years']]) +
+    '<p>Enter 0 if no adjustment is made.</p>', ['Amount'],
+    [row('A. Accumulated depreciation, January 1, ' + yr, E.ad), row('A. Book value, January 1, ' + yr, E.bv), row('A. Depreciation for ' + yr, E.dep),
+     row('B. Book value, January 1, ' + yr, mm.cost * 36 / 100), row('B. Depreciation for ' + yr, mm.D), row('B. Adjustment to beginning retained earnings', 0, 0)]);
+
+  const a = s.im.a, b = s.im.b, t = s.tm, g = s.g, G = calc11.gw(g);
+  const p6 = grid('imp', 'Problem 6', 'Impairment, Including Goodwill', 16,
+    'Events in ' + yr + ' indicate that some assets of ' + co + ' may be impaired.' +
+    tbl('A. Assets at December 31', ['Asset', 'Book value', 'Undiscounted future cash flows', 'Fair value'], [['Plant A', m(a.bv), m(a.cf), m(a.fv)], ['Plant B', m(b.bv), m(b.cf), m(b.fv)], ['Trademark (indefinite life)', m(t.bv), m(t.cf), m(t.fv)]]) +
+    tbl('B. A reporting unit acquired several years ago', ['Item', 'Amount'], [['Book value of net assets, including goodwill', m(g.bv)], ['Goodwill included above', m(g.gw)], ['Fair value of the reporting unit', m(g.fv)]]) +
+    '<p>Enter 0 if no loss is recognized.</p>', ['Amount'],
+    [row('Impairment loss, Plant A', calc11.loss(a)), row('Impairment loss, Plant B', calc11.loss(b)), row('Impairment loss, trademark', t.bv - t.fv), row('Impairment loss, goodwill', G.loss), row('Goodwill remaining after the loss', G.left)]);
+
+  const parts = [p1, p2, p3, p4, p5, p6];
+  const intro = ['Same asset, four patterns of expense.', 'An asset year rarely matches a calendar year.', 'Allocate natural resources and intangible assets.', 'Update depreciation before removing the asset.', 'Look forward, not back.', 'Choose the right test for each kind of asset.'];
+  const names = ['Full Years', 'Partial Years', 'Depletion and Amortization', 'Sale', 'Changes', 'Impairment'];
+  return { bgTitle: 'Before You Begin', background: '<p>These problems cover how the cost of long-lived assets is used up, and what happens when an asset is sold, re-estimated or impaired. Check every part before you save your PDF, because a part that is not checked earns 0 points.</p>', parts: parts, sections: parts.map((q, k) => ({ id: 's' + (k + 1), title: 'Problem ' + (k + 1) + ' — ' + names[k], intro: '<p>' + intro[k] + '</p>', parts: [q] })) };
+}
+/* ---------------------------------------------------------------------
+   GRADE (points per part sum to 100; each part earns its points in proportion to the
+   amounts or lines correct on the MOST RECENT check of that part)
+--------------------------------------------------------------------- */
+const memResults = {};
+let LAST = {};
+function resultKey(part, last6) { return 'ch11hw-' + EX_CODE + '-result-' + last6 + '-' + part; }
+function saveResult(part, c, t) {
+  LAST[part] = { c: c, t: t };
+  const key = resultKey(part, SCN.last6);
+  memResults[key] = c + '/' + t;
+  try { window.localStorage.setItem(key, c + '/' + t); } catch (e) { /* storage blocked */ }
+}
+function loadResults() {
+  LAST = {};
+  MODEL.parts.forEach(function(p) {
+    const key = resultKey(p.id, SCN.last6);
+    let v = memResults[key] || null;
+    try { v = window.localStorage.getItem(key) || v; } catch (e) { /* storage blocked */ }
+    const m = v && /^(\d+)\/(\d+)$/.exec(v);
+    if (m) LAST[p.id] = { c: parseInt(m[1], 10), t: parseInt(m[2], 10) };
+  });
+}
+function earned(p) { const r = LAST[p.id]; return r && r.t > 0 ? p.pts * r.c / r.t : 0; }
+function computeGrade() { return Math.round(MODEL.parts.reduce(function(s, p) { return s + earned(p); }, 0) * 10) / 10; }
+function pts1(x) { x = Math.round(x * 10) / 10; return Number.isInteger(x) ? String(x) : x.toFixed(1); }
+function unchecked() { return MODEL.parts.filter(function(p) { return !LAST[p.id]; }).length; }
+
+function renderOverall() {
+  const g = computeGrade();
+  const nu = unchecked();
+  let h = '<div class="grade-line"><strong>Final grade:</strong> <span class="grade-num">' + pts1(g) + ' / 100</span></div><ul class="grade-detail">';
+  MODEL.parts.forEach(function(p) {
+    const r = LAST[p.id];
+    h += '<li><strong>' + p.short + ':</strong> ' + (r ? pts1(earned(p)) + ' of ' + p.pts + ' points (' + r.c + ' of ' + r.t + ' correct)' : 'not checked yet (0 of ' + p.pts + ' points)') + '</li>';
+  });
+  h += '</ul><p class="grade-note">' + (nu ? nu + ' part' + (nu > 1 ? 's have' : ' has') + ' not been checked yet and count as 0 points. ' : '') + 'Each part’s points come from your most recent check of that part.</p>';
+  document.getElementById('overallScore').innerHTML = h;
+}
+
+function refreshPrintGrade() {
+  if (!MODEL) return;
+  const name = document.getElementById('studentName').value.trim();
+  const id = document.getElementById('studentId').value.trim();
+  const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('pgWho').textContent = 'Name: ' + (name || '____________________') + '   Student ID: ' + (id || '____________') + '   Problem set: ' + SCN.last6 + '   Date: ' + today;
+  document.getElementById('pgFinal').textContent = 'Final grade: ' + pts1(computeGrade()) + ' / 100';
+  let t = '<table><caption class="sr-only">Points earned by part</caption><thead><tr><th scope="col">Part</th><th scope="col">Points earned</th><th scope="col">Points possible</th></tr></thead><tbody>';
+  MODEL.parts.forEach(function(p) {
+    t += '<tr><th scope="row" style="font-weight:normal">' + p.short + '</th><td class="n">' + pts1(earned(p)) + '</td><td class="n">' + p.pts + '</td></tr>';
+  });
+  document.getElementById('pgTable').innerHTML = t + '</tbody></table>';
+  const nu = unchecked();
+  document.getElementById('pgNote').textContent = (nu ? nu + ' part' + (nu > 1 ? 's were' : ' was') + ' not checked and earn' + (nu > 1 ? '' : 's') + ' 0 points. ' : '') + 'Grade is based on the most recent Check My Work result for each part.';
+}
+
+/* ---------------------------------------------------------------------
+   ATTEMPT LIMIT (saved per Student ID in this browser)
+--------------------------------------------------------------------- */
+const memAttempts = {};
+function attemptKey(part, last6) { return 'ch11hw-' + EX_CODE + '-attempts-' + last6 + '-' + part; }
+function getAttempts(part, last6) {
+  const key = attemptKey(part, last6 || SCN.last6);
+  let stored = 0;
+  try { stored = parseInt(window.localStorage.getItem(key) || '0', 10) || 0; } catch (e) { /* storage blocked */ }
+  return Math.max(stored, memAttempts[key] || 0);
+}
+function setAttempts(part, n) {
+  const key = attemptKey(part, SCN.last6);
+  memAttempts[key] = n;
+  try { window.localStorage.setItem(key, String(n)); } catch (e) { /* storage blocked */ }
+}
+function lockPart(part, locked) {
+  document.getElementById('part-' + part).querySelectorAll('input, select').forEach(function(el) { el.disabled = locked; });
+}
+function updateAttemptsUI(part) {
+  const used = getAttempts(part);
+  const btn = document.getElementById('btn-' + part);
+  const lab = document.getElementById('attempts-' + part);
+  if (used >= MAX_ATTEMPTS) {
+    btn.disabled = true;
+    lab.className = 'attempts out';
+    lab.textContent = 'No attempts remaining (' + MAX_ATTEMPTS + ' of ' + MAX_ATTEMPTS + ' used). This part is locked.';
+    lockPart(part, true);
+  } else {
+    btn.disabled = false;
+    lab.className = 'attempts';
+    lab.textContent = 'Attempts used: ' + used + ' of ' + MAX_ATTEMPTS;
+    lockPart(part, false);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   RENDERING
+--------------------------------------------------------------------- */
+let SCN = null;
+let MODEL = null;
+const DEFAULT_OVERALL = 'Check every part above to see your combined score.';
+
+function announce(msg) {
+  const el = document.getElementById('announce');
+  el.textContent = '';
+  window.setTimeout(function() { el.textContent = msg; }, 50);
+}
+
+function generateScenario(announceIt) {
+  SCN = buildScenario(document.getElementById('studentId').value.trim());
+  MODEL = buildModel(SCN);
+  renderAll();
+  MODEL.parts.forEach(function(p) { updateAttemptsUI(p.id); });
+  loadResults();
+  renderOverall();
+  if (announceIt) announce('Scenario generated for the Student ID ending in ' + SCN.last6 + '. All answer fields are empty.');
+}
+
+function renderAll() {
+  let html = '';
+  html += '<section aria-labelledby="bg-h"><h2 class="problem-title" id="bg-h">' + (MODEL.bgTitle || 'Background') + '</h2><div class="background-box">' + MODEL.background + '</div></section>';
+  MODEL.sections.forEach(function(sec) {
+    html += '<section aria-labelledby="sec-h-' + sec.id + '">';
+    html += '<h2 class="problem-title" id="sec-h-' + sec.id + '" tabindex="-1">' + sec.title + '</h2>';
+    html += '<div class="background-box">' + sec.intro + '</div>';
+    sec.parts.forEach(function(p) {
+      html += '<section aria-labelledby="part-h-' + p.id + '">';
+      html += '<h3 id="part-h-' + p.id + '">' + p.heading + '</h3>';
+      html += '<p class="part-instructions">' + p.instructions + '</p>';
+      html += '<div id="part-' + p.id + '">' + (p.kind === 'entries' ? renderEntries(p) : p.kind === 'sheet' ? renderSheet(p) : renderGrid(p)) + '</div>';
+      html += '<div class="check-row"><button type="button" id="btn-' + p.id + '" data-part="' + p.id + '" aria-describedby="attempts-' + p.id + '">' + p.btn + '</button>' +
+              '<div class="check-status"><span class="part-score" id="score-' + p.id + '" role="status"></span><span class="attempts" id="attempts-' + p.id + '"></span></div></div>';
+      html += '</section>';
+    });
+    html += '</section>';
+  });
+  document.getElementById('problems').innerHTML = html;
+  sizeScrollers();
+  document.querySelectorAll('#problems button[data-part]').forEach(function(b) {
+    b.addEventListener('click', function() { checkPart(b.getAttribute('data-part')); });
+  });
+}
+
+/* ---- answer grids (rows of items by columns, or a single Amount column) ---- */
+function attrText(s) { return String(s).replace(/<[^>]+>/g, '').replace(/&rsquo;/g, '\u2019').replace(/&mdash;/g, '\u2014').replace(/"/g, ''); }
+
+function gridHasSelect(p) { return p.rows.some(function(r) { return r.ans.some(function(a) { return typeof a === 'string'; }); }); }
+function cellId(p, i, j) { return 'g-' + p.id + '-' + i + '-' + j; }
+
+function renderGrid(p) {
+  const multi = p.cols.length > 1;
+  let head = '<tr><th scope="col">' + p.corner + '</th>' + p.cols.map(function(c) { return '<th scope="col">' + c + '</th>'; }).join('') + '</tr>';
+  let body = '';
+  p.rows.forEach(function(r, i) {
+    body += '<tr><th scope="row">' + r.label + '</th>';
+    r.ans.forEach(function(a, j) {
+      if (a === null) { body += '<td><span aria-hidden="true">\u2014</span><span class="sr-only">Not applicable</span></td>'; return; }
+      const label = attrText(r.label) + (multi ? ', ' + p.cols[j] : '');
+      if (typeof a === 'string') {
+        body += '<td data-label="' + attrText(p.cols[j]) + '"><select id="' + cellId(p, i, j) + '" aria-label="' + label + '" aria-describedby="m-' + cellId(p, i, j) + '" autocomplete="off"><option value="">Select\u2026</option>' +
+                (r.options || p.options).map(function(o) { return '<option value="' + o.v + '">' + o.t + '</option>'; }).join('') + '</select>' +
+                '<span class="cell-mark" id="m-' + cellId(p, i, j) + '"></span></td>';
+        return;
+      }
+      body += '<td data-label="' + attrText(p.cols[j]) + '"><input type="text" class="amt" inputmode="decimal" autocomplete="off" id="' + cellId(p, i, j) + '" aria-label="' + label + '" aria-describedby="m-' + cellId(p, i, j) + '">' +
+              '<span class="cell-mark" id="m-' + cellId(p, i, j) + '"></span></td>';
+    });
+    body += '</tr>';
+  });
+  return '<div class="entry-block" id="block-' + p.id + '"><div class="table-scroll"><table class="grid-table cols-' + p.cols.length + '"><caption class="sr-only">' + attrText(p.title) + '</caption>' +
+         '<thead>' + head + '</thead><tbody>' + body + '</tbody></table></div><div class="entry-result" id="result-' + p.id + '"></div></div>';
+}
+
+/* ---- amounts: commas are added while typing ---- */
+function parseNum(s) { s = String(s).replace(/[$,\s]/g, '').replace(/\u2212/g, '-'); return /^-?(\d+(\.\d*)?|\.\d+)$/.test(s) ? parseFloat(s) : NaN; }
+function commas(v) {
+  let s = v.replace(/\u2212/g, '-').replace(/^\s*\(/, '-').replace(/[^0-9.\-]/g, '');
+  const neg = s.charAt(0) === '-'; s = s.replace(/-/g, '');
+  const dot = s.indexOf('.'); let whole = dot < 0 ? s : s.slice(0, dot); const dec = dot < 0 ? '' : '.' + s.slice(dot + 1).replace(/\./g, '');
+  whole = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (neg ? '-' : '') + whole + dec;
+}
+document.addEventListener('input', function(e) {
+  const t = e.target; if (!t.classList || !t.classList.contains('amt')) return;
+  const before = t.value.slice(0, t.selectionStart).replace(/^\s*\(/, '-').replace(/\u2212/g, '-').replace(/[^0-9.\-]/g, '').length;
+  const out = commas(t.value); if (out === t.value) return;
+  t.value = out; let pos = 0, seen = 0;
+  while (pos < out.length && seen < before) { if (out.charAt(pos) !== ',') seen++; pos++; }
+  t.setSelectionRange(pos, pos);
+});
+
+/* ---- effect on the accounting equation ---- */
+const ACCT_TYPE = { 'Accumulated Depreciation':'XA', 'Amortization Expense':'EXP', 'Cash':'A', 'Depreciation Expense':'EXP', 'Equipment':'A', 'Gain on Sale of Equipment':'REV', 'Impairment Loss':'EXP', 'Loss on Sale of Equipment':'EXP' };
+const FX = [['A', 'Assets'], ['L', 'Liabilities'], ['E', 'Equity'], ['NI', 'Net income'], ['CF', 'Cash flow']];
+const CF_OPTS = ['Operating inflow', 'Operating outflow', 'Investing inflow', 'Investing outflow', 'Financing inflow', 'Financing outflow', 'No cash effect'];
+function effects(ls) {
+  const t = { A: 0, L: 0, E: 0, NI: 0 }; let cash = 0, other = null;
+  ls.forEach(function(l) {
+    const type = ACCT_TYPE[l.a], d = l.side === 'debit' ? l.amt : -l.amt;   // debit positive
+    if (type === 'A' || type === 'XA') t.A += d; else if (type === 'L') t.L -= d; else t.E -= d;
+    if (type === 'REV' || type === 'EXP') t.NI -= d;
+    if (l.a === 'Cash') cash += d; else other = l.a;
+  });
+  let cf = 'No cash effect';
+  if (cash !== 0) {
+    const act = /^(Equipment|Gain on Sale)/.test(other) ? 'Investing' : ['Liability - Financing Arrangement', 'Notes Payable', 'Common Stock', 'Dividends'].indexOf(other) >= 0 ? 'Financing' : 'Operating';
+    cf = act + (cash > 0 ? ' inflow' : ' outflow');
+  }
+  return { A: t.A, L: t.L, E: t.E, NI: t.NI, CF: cf };
+}
+function renderEffects(uid, name) {
+  return '<p class="fx-title">Effects of this transaction</p><table class="fx-table"><caption class="sr-only">' + name + ': effects on the accounting equation, net income and cash flow</caption><thead><tr>' +
+    FX.map(function(f) { return '<th scope="col">' + f[1] + '</th>'; }).join('') + '</tr></thead><tbody><tr>' +
+    FX.map(function(f) {
+      const id = uid + '-fx-' + f[0];
+      const attrs = ' id="' + id + '" aria-label="' + name + ', effect on ' + f[1].toLowerCase() + '" aria-describedby="m-' + id + '" autocomplete="off"';
+      const field = f[0] === 'CF'
+        ? '<select' + attrs + '><option value="">Select\u2026</option>' + CF_OPTS.map(function(o) { return '<option>' + o + '</option>'; }).join('') + '</select>'
+        : '<input type="text" class="amt" inputmode="text"' + attrs + '>';
+      return '<td data-label="' + f[1] + '">' + field + '<span class="cell-mark" id="m-' + id + '"></span></td>';
+    }).join('') + '</tr></tbody></table><p class="fx-title">Journal entry</p>';
+}
+
+/* ---- journal entries ---- */
+function acctOptions() {
+  return ACCOUNTS.map(function(a) { return '<option value="' + a + '">' + a + '</option>'; }).join('');
+}
+function stripTags(str) { return String(str).replace(/<[^>]+>/g, '').replace(/&mdash;/g, '\u2014').replace(/&ldquo;|&rdquo;/g, '"'); }
+
+function renderEntries(p) {
+  let html = '';
+  p.blocks.forEach(function(b) {
+    const uid = p.id + '-' + b.key;
+    const nRows = b.lines.length + 1;     // one spare row so the line count does not give away the answer
+    let rows = '';
+    for (let i = 0; i < nRows; i++) {
+      const ln = p.party + ' entry (' + b.key + '), line ' + (i + 1);
+      rows += '<tr>' +
+        '<td data-label="Account"><select id="' + uid + '-acct-' + i + '" aria-label="' + ln + ', account" autocomplete="off"><option value="">Select account\u2026</option>' + acctOptions() + '</select></td>' +
+        '<td data-label="Debit"><input type="text" class="amt" inputmode="decimal" id="' + uid + '-dr-' + i + '" aria-label="' + ln + ', debit amount" autocomplete="off"></td>' +
+        '<td data-label="Credit"><input type="text" class="amt" inputmode="decimal" id="' + uid + '-cr-' + i + '" aria-label="' + ln + ', credit amount" autocomplete="off"></td>' +
+        '<td class="mark-cell" id="mark-' + uid + '-' + i + '"></td></tr>';
+    }
+    html += '<div class="entry-block" role="group" id="block-' + uid + '" aria-labelledby="recap-' + uid + '">' +
+      '<div class="tx-recap" id="recap-' + uid + '"><span class="letter">(' + b.key + ')</span> ' + b.tx + '</div>' +
+      renderEffects(uid, p.party + ' (' + b.key + ')') +
+      '<div class="table-scroll"><table class="je-table"><caption class="sr-only">' + p.party + ' journal entry (' + b.key + '): ' + stripTags(b.tx) + '</caption>' +
+      '<thead><tr><th scope="col" style="width:55%">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col" class="mark-th"><span class="sr-only">Status</span></th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div><div class="entry-result" id="result-' + uid + '"></div></div>';
+  });
+  return html;
+}
+
+function setEntryMark(uid, i, bad) {
+  const m = document.getElementById('mark-' + uid + '-' + i);
+  m.innerHTML = bad ? '<span aria-hidden="true">\u2717</span> <span class="mark-text">Incorrect line</span>' : '';
+  m.parentElement.querySelectorAll('select, input').forEach(function(el) {
+    if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  });
+}
+
+function checkEntry(uid, b) {
+  const expected = b.lines.slice();
+  const nRows = expected.length + 1;
+  const remaining = expected.slice();
+  let correct = 0, badRows = 0;
+  for (let i = 0; i < nRows; i++) {
+    const acct = document.getElementById(uid + '-acct-' + i).value;
+    const drRaw = document.getElementById(uid + '-dr-' + i).value;
+    const crRaw = document.getElementById(uid + '-cr-' + i).value;
+    const dr = parseNum(drRaw), cr = parseNum(crRaw);
+    const hasDr = !isNaN(dr) && dr > 0, hasCr = !isNaN(cr) && cr > 0;
+    setEntryMark(uid, i, false);
+    if (acct === '' && drRaw === '' && crRaw === '') continue;
+    let ok = false;
+    if (acct && hasDr !== hasCr) {
+      const side = hasDr ? 'debit' : 'credit';
+      const amt = hasDr ? dr : cr;
+      const idx = remaining.findIndex(function(exp) { return exp.a === acct && exp.side === side && Math.abs(exp.amt - amt) <= TOL; });
+      if (idx >= 0) { ok = true; correct++; remaining.splice(idx, 1); }
+    }
+    if (!ok) { badRows++; setEntryMark(uid, i, true); }
+  }
+  const n = expected.length;
+  const fx = checkEffects(uid, b);
+  const block = document.getElementById('block-' + uid);
+  const resultEl = document.getElementById('result-' + uid);
+  if (correct === n && badRows === 0 && fx === 5) {
+    block.className = 'entry-block entry-correct';
+    resultEl.className = 'entry-result ok';
+    resultEl.innerHTML = '<span aria-hidden="true">\u2713</span> All effects and entry lines correct.';
+  } else {
+    block.className = 'entry-block entry-incorrect';
+    resultEl.className = 'entry-result no';
+    let msg = fx + ' of 5 effects and ' + correct + ' of ' + n + ' entry lines correct.';
+    if (badRows) msg += ' Fix the line' + (badRows > 1 ? 's' : '') + ' marked \u201CIncorrect line\u201D.';
+    const missing = n - correct - badRows;
+    if (missing > 0) msg += ' ' + missing + ' more line' + (missing > 1 ? 's are' : ' is') + ' needed.';
+    resultEl.innerHTML = '<span aria-hidden="true">\u2717</span> ' + msg;
+  }
+  return { correct: correct + fx, total: n + 5 };
+}
+
+// A blank counts as 0, but only once something has been entered in that transaction or part,
+// so checking an untouched problem earns nothing.
+function hasEntry(blockId) {
+  return Array.prototype.some.call(document.getElementById(blockId).querySelectorAll('input, select'), function(el) { return el.value.trim() !== ''; });
+}
+
+function checkEffects(uid, b) {
+  const want = effects(b.lines); let c = 0;
+  FX.forEach(function(f) {
+    const id = uid + '-fx-' + f[0], v = document.getElementById(id).value;
+    const ok = f[0] === 'CF' ? v === want.CF : (v.trim() === '' ? want[f[0]] === 0 && hasEntry('block-' + uid) : Math.abs(parseNum(v) - want[f[0]]) <= TOL);
+    if (ok) { c++; setMark(id, ''); } else setMark(id, v === '' ? 'blank' : 'bad');
+  });
+  return c;
+}
+
+function gradeEntries(p) {
+  let c = 0, t = 0;
+  p.blocks.forEach(function(b) { const r = checkEntry(p.id + '-' + b.key, b); c += r.correct; t += r.total; });
+  return { correct: c, total: t, unit: 'items' };
+}
+
+function setMark(id, state) {          // state: '' | 'bad' | 'blank'
+  const m = document.getElementById('m-' + id), el = document.getElementById(id);
+  if (state) {
+    m.innerHTML = '<span aria-hidden="true">\u2717</span> ' + (state === 'blank' ? 'Not answered' : 'Incorrect');
+    el.setAttribute('aria-invalid', 'true');
+  } else {
+    m.innerHTML = '';
+    el.removeAttribute('aria-invalid');
+  }
+}
+
+/* ---- full balance sheet: account dropdown and amount on every line ---- */
+function renderSheet(p) {
+  const options = p.options.map(function(o) { return '<option>' + o + '</option>'; }).join('');
+  const amtCell = function(id, label) { return '<td data-label="Amount"><input type="text" class="amt" inputmode="decimal" autocomplete="off" id="' + id + '" aria-label="' + label + '" aria-describedby="m-' + id + '"><span class="cell-mark" id="m-' + id + '"></span></td>'; };
+  const tables = p.groups.map(function(g, gi) {
+    let body = g.lines.map(function(l, i) {
+      const id = p.id + '-' + gi + '-' + i, name = attrText(g.title) + ', line ' + (i + 1);
+      return '<tr><td data-label="Account"><select id="' + id + '-a" aria-label="' + name + ', account" aria-describedby="m-' + id + '-a" autocomplete="off"><option value="">Select account\u2026</option>' + options + '</select><span class="cell-mark" id="m-' + id + '-a"></span></td>' +
+        amtCell(id + '-v', name + ', amount') + '</tr>';
+    }).join('');
+    body += g.totals.map(function(t, i) {
+      return '<tr><th scope="row">' + t[0] + '</th>' + amtCell(p.id + '-' + gi + '-t' + i, attrText(t[0])) + '</tr>';
+    }).join('');
+    return '<h4 class="sheet-head">' + g.title + '</h4><div class="table-scroll"><table class="grid-table cols-2 sheet-table"><caption class="sr-only">' + attrText(g.title) + '</caption>' +
+      '<thead><tr><th scope="col">Account</th><th scope="col">Amount</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+  }).join('');
+  return '<div class="entry-block sheet-block" id="block-' + p.id + '">' + tables + '<div class="entry-result" id="result-' + p.id + '"></div></div>';
+}
+function gradeSheet(p) {
+  let correct = 0, total = 0;
+  const amount = function(id, want, contra, tol) {
+    const raw = document.getElementById(id).value; let v = parseNum(raw);
+    if (contra) v = Math.abs(v);
+    if (want !== null && !isNaN(v) && Math.abs(v - want) <= (tol != null ? tol + 1e-9 : TOL)) { correct++; setMark(id, ''); }
+    else setMark(id, raw === '' ? 'blank' : 'bad');
+  };
+  p.groups.forEach(function(g, gi) {
+    const left = g.lines.slice();
+    g.lines.forEach(function(l, i) {
+      const id = p.id + '-' + gi + '-' + i, acct = document.getElementById(id + '-a').value;
+      const k = left.findIndex(function(x) { return x[0] === acct; });
+      const hit = k >= 0 ? left.splice(k, 1)[0] : null;
+      total += 2;
+      if (hit) { correct++; setMark(id + '-a', ''); } else setMark(id + '-a', acct === '' ? 'blank' : 'bad');
+      amount(id + '-v', hit ? hit[1] : null, !!hit && hit[0] === 'Accumulated depreciation');
+    });
+    g.totals.forEach(function(t, i) { total++; amount(p.id + '-' + gi + '-t' + i, t[1], false, t[2]); });
+  });
+  const block = document.getElementById('block-' + p.id), res = document.getElementById('result-' + p.id), ok = correct === total;
+  block.className = 'entry-block sheet-block ' + (ok ? 'entry-correct' : 'entry-incorrect'); res.className = 'entry-result ' + (ok ? 'ok' : 'no');
+  res.innerHTML = ok ? '<span aria-hidden="true">\u2713</span> Statement complete: all ' + total + ' items correct.'
+    : '<span aria-hidden="true">\u2717</span> ' + correct + ' of ' + total + ' items correct. An amount counts only when the account on its line is correct.';
+  return { correct: correct, total: total, unit: 'items' };
+}
+
+function gradeGrid(p) {
+  let correct = 0, total = 0;
+  p.rows.forEach(function(r, i) {
+    r.ans.forEach(function(a, j) {
+      if (a === null) return;
+      total++;
+      const id = cellId(p, i, j);
+      const raw = document.getElementById(id).value;
+      if (typeof a === 'string') {
+        if (raw === '') { setMark(id, 'blank'); return; }
+        if (raw === a) { correct++; setMark(id, ''); } else { setMark(id, 'bad'); }
+        return;
+      }
+      if (raw.trim() === '' && a === 0 && hasEntry('block-' + p.id)) { correct++; setMark(id, ''); return; }
+      const v = parseNum(raw);
+      if (raw === '' || isNaN(v)) { setMark(id, 'blank'); return; }
+      if (Math.abs(v - a) <= (r.tol != null ? r.tol : TOL) + 1e-9) { correct++; setMark(id, ''); }
+      else { setMark(id, 'bad'); }
+    });
+  });
+  const block = document.getElementById('block-' + p.id), res = document.getElementById('result-' + p.id);
+  if (correct === total) {
+    block.className = 'entry-block entry-correct'; res.className = 'entry-result ok';
+    res.innerHTML = '<span aria-hidden="true">\u2713</span> All ' + total + ' ' + (gridHasSelect(p) ? 'answers' : 'amounts') + ' correct.';
+  } else {
+    block.className = 'entry-block entry-incorrect'; res.className = 'entry-result no';
+    res.innerHTML = '<span aria-hidden="true">\u2717</span> ' + correct + ' of ' + total + ' ' + (gridHasSelect(p) ? 'answers' : 'amounts') + ' correct. Fix the ' + (gridHasSelect(p) ? 'answers' : 'amounts') + ' marked &ldquo;Incorrect&rdquo; or &ldquo;Not answered&rdquo;.';
+  }
+  return { correct: correct, total: total, unit: gridHasSelect(p) ? 'answers' : 'amounts' };
+}
+
+/* ---------------------------------------------------------------------
+   CHECKING
+--------------------------------------------------------------------- */
+function partHasInput(part) {
+  let any = false;
+  document.getElementById('part-' + part).querySelectorAll('input, select').forEach(function(el) { if (el.value !== '') any = true; });
+  return any;
+}
+
+function checkPart(partId) {
+  if (!MODEL) { return; }
+  const p = MODEL.parts.find(function(x) { return x.id === partId; });
+  if (getAttempts(partId) >= MAX_ATTEMPTS) { updateAttemptsUI(partId); return; }
+  const scoreEl = document.getElementById('score-' + partId);
+  if (!partHasInput(partId)) {
+    scoreEl.textContent = 'Enter your answers first. This did not use an attempt.';
+    return;
+  }
+  const attempt = getAttempts(partId) + 1;
+  setAttempts(partId, attempt);
+  const r = (p.kind === 'entries') ? gradeEntries(p) : p.kind === 'sheet' ? gradeSheet(p) : gradeGrid(p);
+  saveResult(partId, r.correct, r.total);
+  scoreEl.textContent = r.correct + ' of ' + r.total + ' ' + r.unit + ' correct (attempt ' + attempt + ' of ' + MAX_ATTEMPTS + ')';
+  updateAttemptsUI(partId);
+  updateOverall();
+}
+
+function updateOverall() { renderOverall(); }
+
+/* Editing an amount or a journal entry line clears its Incorrect mark until the next check */
+function clearMark(e) {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  if ((t.tagName === 'INPUT' || t.tagName === 'SELECT') && t.id && t.id.indexOf('g-') === 0) {          // answer grids
+    const m = document.getElementById('m-' + t.id);
+    if (m && m.innerHTML !== '') setMark(t.id, '');
+    return;
+  }
+  if (t.id && t.id.indexOf('-fx-') > 0) { setMark(t.id, ''); return; }        // equation effects
+  const tr = t.closest('tr');                                               // journal entry rows
+  if (!tr) return;
+  const mc = tr.querySelector('.mark-cell');
+  if (mc && mc.innerHTML !== '') {
+    mc.innerHTML = '';
+    tr.querySelectorAll('select, input').forEach(function(el) { el.removeAttribute('aria-invalid'); });
+  }
+}
+document.addEventListener('input', clearMark);
+document.addEventListener('change', clearMark);
+
+/* ---------------------------------------------------------------------
+   INIT
+--------------------------------------------------------------------- */
+document.getElementById('noteCalc').innerHTML = NOTE_CALC;
+document.getElementById('btnPrint').addEventListener('click', function() { refreshPrintGrade(); window.print(); });
+window.addEventListener('beforeprint', refreshPrintGrade);
+/* unused journal entry lines are left off the printout */
+window.addEventListener('beforeprint', function() {
+  document.querySelectorAll('table.je-table tbody tr').forEach(function(tr) {
+    tr.classList.toggle('blank-row', Array.prototype.every.call(tr.querySelectorAll('select, input'), function(el) { return el.value === ''; }));
+  });
+});
+document.getElementById('startForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const nameEl = document.getElementById('studentName'), idEl = document.getElementById('studentId');
+  const name = nameEl.value.trim().replace(/\s+/g, ' '), id = idEl.value.trim();
+  const bad = [];
+  function mark(el, errId, ok, msg) {
+    document.getElementById(errId).textContent = ok ? '' : 'Error: ' + msg;
+    if (ok) el.removeAttribute('aria-invalid'); else { el.setAttribute('aria-invalid', 'true'); bad.push(el); }
+  }
+  mark(nameEl, 'nameErr', name.length >= 2, 'enter your full name.');
+  mark(idEl, 'idErr', /^92\d{7}$/.test(id), 'enter your 9-digit student ID, starting with 92.');
+  if (bad.length) { bad[0].focus(); return; }
+  nameEl.value = name;
+  document.getElementById('start').hidden = true;
+  document.getElementById('work').hidden = false;
+  generateScenario(false);
+  const who = document.getElementById('who');
+  who.innerHTML = '';
+  who.appendChild(document.createTextNode('Working as ' + name + ', ID ' + id + '. '));
+  const out = document.createElement('button'); out.type = 'button'; out.textContent = 'Not you? Start over';
+  out.addEventListener('click', function() { if (window.confirm('Starting over clears what you have typed. Attempts already used still count. Continue?')) window.location.reload(); });
+  who.appendChild(out);
+  window.scrollTo(0, 0); who.focus();
+});
+
+/* problem menu: move keyboard focus to the chosen heading and mark the current problem */
+document.querySelectorAll('.jump a').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView(); target.focus({ preventScroll: true });
+    setCurrent(a);
+  });
+});
+function setCurrent(a) {
+  document.querySelectorAll('.jump a').forEach(function(x) { x.removeAttribute('aria-current'); });
+  if (a) a.setAttribute('aria-current', 'location');
+}
+window.addEventListener('scroll', function() {
+  let cur = null;
+  document.querySelectorAll('.jump a').forEach(function(a) {
+    const t = document.getElementById(a.getAttribute('href').slice(1));
+    if (t && t.getBoundingClientRect().top < 160) cur = a;
+  });
+  setCurrent(cur);
+}, { passive: true });
+
+/* Tables that are wider than the screen scroll sideways; make them keyboard-focusable only when they actually overflow */
+function sizeScrollers() {
+  let n = 0;
+  document.querySelectorAll('.table-scroll').forEach(function(w) {
+    const cap = w.querySelector('caption');
+    if (w.querySelector('input, select, textarea, button, a[href]')) { return; }
+    if (w.scrollWidth > w.clientWidth + 1) {
+      if (cap && !cap.id) { cap.id = 'tcap-' + (++n); }
+      w.setAttribute('tabindex', '0'); w.setAttribute('role', 'group');
+      if (cap) { w.setAttribute('aria-labelledby', cap.id); }
+    } else { w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-labelledby'); }
+  });
+}
+let scrollTimer;
+window.addEventListener('resize', function() { clearTimeout(scrollTimer); scrollTimer = setTimeout(sizeScrollers, 150); });
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(sizeScrollers); }
+</script>
+
+</body>
+</html>
