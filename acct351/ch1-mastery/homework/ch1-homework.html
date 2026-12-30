@@ -1,319 +1,1044 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Homework: Financial Accounting Environment &amp; Conceptual Framework</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<title>Homework: Environment and Conceptual Framework</title>
+<meta name="description" content="Self-grading ACCT 351 homework on the classified balance sheet, disclosures and risk ratios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --purple:#592C88; --purple-dk:#3B1D5C; --purple-lt:#F3EEF9; --gold:#FFC425; --gold-lt:#FFF6DA;
-  --ink:#1F1A24; --muted:#4F4A55; --line:#D9D2E3; --paper:#FFFFFF; --bg:#FAF8FC;
-  --ok:#1E6B3A; --ok-bg:#E6F4EA; --bad:#A4161A; --bad-bg:#FBE9EA; --key:#14532D; --key-bg:#E7F5EC;
-}
-*{box-sizing:border-box}
-html{font-size:17px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Source Serif 4",Georgia,serif;line-height:1.6}
-a{color:var(--purple)} a:hover{color:var(--purple-dk)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px;box-shadow:0 0 0 5px var(--purple-dk)}
-.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--ink);padding:.5rem 1rem;z-index:10;font-family:Inter,Arial,sans-serif}
-.skip:focus{left:1rem}
-header.banner{background:var(--purple);color:#fff;border-bottom:6px solid var(--gold)}
-header.banner .inner{max-width:960px;margin:0 auto;padding:1.6rem 1.25rem 1.3rem}
-header.banner .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 .35rem}
-header.banner h1{font-family:Inter,Arial,sans-serif;font-weight:800;font-size:1.9rem;line-height:1.2;margin:0}
-header.banner p.sub{margin:.5rem 0 0;color:#EDE6F5;font-size:1rem}
-.instructor-banner{background:#A4161A;color:#fff;font-family:Inter,Arial,sans-serif;font-weight:700;text-align:center;padding:.6rem 1rem;letter-spacing:.03em}
-main{max-width:960px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
-h2{font-family:Inter,Arial,sans-serif;color:var(--purple-dk);font-size:1.45rem;margin:2.2rem 0 .6rem;padding-bottom:.3rem;border-bottom:3px solid var(--gold)}
-h3{font-family:Inter,Arial,sans-serif;color:var(--purple);font-size:1.15rem;margin:1.6rem 0 .4rem}
-h4{font-family:Inter,Arial,sans-serif;font-size:1rem;margin:1.2rem 0 .3rem;color:var(--ink)}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin:1rem 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.toc{background:var(--purple-lt);border-left:6px solid var(--purple)}
-.toc ol{margin:.3rem 0 0 1.2rem;padding:0}
-.callout{border-radius:8px;padding:.9rem 1.1rem;margin:1rem 0;border-left:6px solid}
-.callout .label{display:block;font-family:Inter,Arial,sans-serif;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.25rem}
-.callout.key{background:var(--gold-lt);border-color:var(--gold)}
-.callout.important{background:#FFF1F1;border-color:var(--bad)}
-.callout.tip{background:var(--purple-lt);border-color:var(--purple)}
-.callout.ifrs{background:#EEF5FB;border-color:#1D4E89}
-.callout.update{background:#F1F7EE;border-color:var(--ok)}
-.def{font-weight:700;color:var(--purple-dk)}
-table{border-collapse:collapse;width:100%;margin:.8rem 0;font-size:.95rem;background:#fff}
-caption{text-align:left;font-family:Inter,Arial,sans-serif;font-weight:700;color:var(--purple-dk);padding:.3rem 0}
-th,td{border:1px solid var(--line);padding:.5rem .65rem;vertical-align:top;text-align:left}
-thead th{background:var(--purple);color:#fff;font-family:Inter,Arial,sans-serif;font-size:.9rem}
-tbody th{background:var(--purple-lt);font-family:Inter,Arial,sans-serif}
-td.num,th.num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
-tr.total td{font-weight:700;border-top:2px solid var(--ink)}
-.table-wrap{overflow-x:auto}
-.mono{font-family:"IBM Plex Mono",monospace}
-.formula{font-family:"IBM Plex Mono",monospace;background:var(--purple-lt);padding:.6rem .9rem;border-radius:6px;display:block;margin:.6rem 0}
-/* Interactive */
-.step{background:#fff;border:1px solid var(--line);border-left:6px solid var(--purple);border-radius:10px;padding:1rem 1.2rem;margin:1.2rem 0}
-.step h3{margin-top:0}
-.q{margin:.9rem 0;padding:.75rem .9rem;border:1px solid var(--line);border-radius:8px;background:#fff}
-.q > label,.q .prompt{display:block;font-weight:600;margin-bottom:.4rem}
-input[type=text],input[type=number],select,textarea{font:inherit;font-family:"IBM Plex Mono",monospace;font-size:.95rem;padding:.45rem .55rem;border:2px solid #77707F;border-radius:6px;background:#fff;color:var(--ink);max-width:100%}
-input.money{width:11rem;text-align:right}
-select{font-family:Inter,Arial,sans-serif;min-width:16rem}
-textarea{width:100%;min-height:7rem;font-family:"Source Serif 4",Georgia,serif}
-input.correct,select.correct{border-color:var(--ok);background:var(--ok-bg)}
-input.wrong,select.wrong{border-color:var(--bad);background:var(--bad-bg)}
-.btn{font-family:Inter,Arial,sans-serif;font-weight:700;font-size:.95rem;border:2px solid var(--purple);background:var(--purple);color:#fff;border-radius:8px;padding:.55rem 1.1rem;cursor:pointer;margin:.4rem .4rem .4rem 0}
-.btn:hover{background:var(--purple-dk)}
-.btn.secondary{background:#fff;color:var(--purple)}
-.btn.gold{background:var(--gold);border-color:#B88A00;color:var(--ink)}
-.btn[disabled]{opacity:.55;cursor:not-allowed}
-.fb{margin-top:.5rem;font-family:Inter,Arial,sans-serif;font-size:.93rem;font-weight:600}
-.fb.ok{color:var(--ok)} .fb.no{color:var(--bad)}
-.explain{display:none;margin-top:.6rem;background:var(--key-bg);border-left:5px solid var(--key);padding:.7rem .9rem;border-radius:6px}
-.explain.show{display:block}
-.key{background:var(--key-bg);border:2px solid var(--key);color:var(--key);font-family:"IBM Plex Mono",monospace;font-size:.88rem;padding:.25rem .5rem;border-radius:5px;display:inline-block;margin-top:.35rem}
-.summary{font-family:Inter,Arial,sans-serif;font-weight:700;padding:.6rem .9rem;border-radius:8px;background:var(--purple-lt);margin:.6rem 0}
-.idbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;background:var(--gold-lt);border:2px solid var(--gold);border-radius:10px;padding:1rem 1.2rem}
-.idbar label{font-family:Inter,Arial,sans-serif;font-weight:700;display:block}
-.problem{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin:1.4rem 0}
-.problem > h2{margin-top:.2rem}
-.part{break-inside:auto}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.75rem;background:var(--purple);color:#fff;border-radius:999px;padding:.1rem .55rem;vertical-align:middle}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-@media (max-width:720px){.grid2{grid-template-columns:1fr} header.banner h1{font-size:1.5rem} select{min-width:0;width:100%}}
-footer{max-width:960px;margin:0 auto;padding:1rem 1.25rem 2rem;color:var(--muted);font-size:.85rem;font-family:Inter,Arial,sans-serif}
-@media print{
-  .btn,.skip,.idbar .btn{display:none!important}
-  body{background:#fff}
-  .problem{page-break-before:always;border:none}
-  h2,h3{break-after:avoid}
-  .explain{display:block}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  :root {
+    --wcu-purple: #592C88; --wcu-purple-dark: #3B1D5C; --wcu-gold: #C1A875; --wcu-gold-light: #F3EEE3; --wcu-trail: #2C1B39;
+    --ink: #232023; --paper: #fdfcfb; --panel: #f7f3ec; --rule: #e2d9c8;
+    --field-border: #7a7168;          /* 4.8:1 on white (WCAG 1.4.11 non-text contrast for form controls) */
+    --muted: #5f5a56;                 /* 6.6:1 on paper */
+    --good: #2E6B45; --good-bg: #E7F3EB; --bad: #9C4221; --bad-bg: #FBEAE2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 1rem; line-height: 1.55; }
 
+  /* ---- accessibility helpers ---- */
+  .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .skip-link { position: absolute; left: 0.75rem; top: -4rem; z-index: 100; background: #fff; color: var(--wcu-purple-dark); font-weight: 700; padding: 0.7rem 1.1rem; border: 3px solid var(--wcu-purple-dark); border-radius: 6px; text-decoration: none; }
+  .skip-link:focus { top: 0.75rem; }
+  :focus-visible { outline: 3px solid var(--wcu-purple-dark); outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+  main:focus { outline: none; }
+
+  header { background: linear-gradient(135deg, var(--wcu-purple) 0%, var(--wcu-purple-dark) 100%); color: #fff; padding: 2.2rem 1.5rem 1.8rem; border-bottom: 6px solid var(--wcu-gold); }
+  header .eyebrow { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--wcu-gold-light); margin-bottom: 0.4rem; }
+  header h1 { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-weight: 700; font-size: 1.7rem; line-height: 1.25; margin: 0 0 0.3rem; }
+  header p.sub { margin: 0; color: #ece6f6; font-size: 1rem; }
+  main { max-width: 900px; margin: 0 auto; padding: 1.6rem 1.5rem 4rem; }
+
+  h2 { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 1.4rem; line-height: 1.3; margin: 2.2rem 0 0.8rem; color: var(--wcu-purple-dark); border-bottom: 2px solid var(--rule); padding-bottom: 0.4rem; }
+  h2.problem-title { background: var(--panel); border: 1px solid var(--rule); border-left: 8px solid var(--wcu-purple); border-radius: 6px; padding: 0.7rem 1rem; margin-top: 3rem; }
+  h3 { font-family: 'Source Serif 4', Georgia, 'Times New Roman', serif; font-size: 1.25rem; line-height: 1.3; margin: 1.8rem 0 0.6rem; color: var(--wcu-purple-dark); border-bottom: 2px solid var(--rule); padding-bottom: 0.3rem; }
+  p { margin: 0.6rem 0; }
+
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1.1rem; margin-top: 1.2rem; }
+  .meta-bar label { font-size: 0.95rem; font-weight: 600; color: var(--wcu-purple-dark); }
+  .meta-bar .year-note { font-size: 0.875rem; color: var(--muted); flex-basis: 100%; }
+  input[type="text"], input.amt { font-size: 1rem; color: var(--ink); min-height: 2.75rem; border: 1px solid var(--field-border); border-radius: 5px; background: #fff; }
+  input[type="text"] { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; padding: 0.4rem 0.6rem; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  .meta-bar input[type="text"] { width: 11rem; max-width: 100%; }
+  button { font-family: 'Inter', system-ui, sans-serif; font-weight: 700; font-size: 1rem; min-height: 2.75rem; padding: 0.55rem 1.2rem; border-radius: 6px; cursor: pointer; }
+  .meta-bar button { color: #fff; background: var(--wcu-purple); border: 2px solid var(--wcu-purple); }
+  .meta-bar button:hover { background: var(--wcu-purple-dark); border-color: var(--wcu-purple-dark); }
+
+  .rounding-note { font-size: 0.95rem; background: #fff; border: 1px solid var(--field-border); border-radius: 6px; padding: 0.7rem 1rem; margin-top: 1rem; }
+  .check-note { font-size: 0.95rem; background: #fff; border: 1px solid var(--rule); border-left: 5px solid var(--wcu-gold); border-radius: 6px; padding: 0.7rem 1rem; margin-top: 0.8rem; }
+  .bad-mark { color: var(--bad); font-weight: 800; }
+
+  .background-box { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.2rem; margin-top: 1rem; }
+  .table-scroll { overflow-x: auto; }
+  .background-box table.lease-terms { border-collapse: collapse; width: 100%; margin: 0.8rem 0 0.4rem; font-size: 0.95rem; }
+  .background-box table.lease-terms th, .background-box table.lease-terms td { border: 1px solid var(--field-border); padding: 0.4rem 0.6rem; text-align: left; }
+  .background-box table.lease-terms th { background: var(--panel); color: var(--wcu-purple-dark); font-weight: 600; }
+  .background-box table.lease-terms th[scope="row"] { width: 55%; }
+  .background-box table.lease-terms td { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; }
+  .background-box table.situation-terms { min-width: 34rem; }
+  .background-box table.situation-terms th[scope="row"] { width: 40%; }
+  .background-box table.situation-terms td { text-align: right; }
+  .background-box table.situation-terms th[scope="col"] { text-align: right; }
+  .background-box table.situation-terms th[scope="col"]:first-child { text-align: left; }
+  .terms-note { font-size: 0.95rem; color: #4a453f; }
+
+  .part-instructions { font-style: italic; color: #4a453f; margin-bottom: 1rem; }
+
+  .entry-block { background: #fff; border: 1px solid var(--rule); border-left: 5px solid var(--field-border); border-radius: 8px; padding: 0.9rem 1.1rem; margin-bottom: 1rem; transition: border-color 0.2s ease; }
+  .entry-block.entry-correct { border-left-color: var(--good); }
+  .entry-block.entry-incorrect { border-left-color: var(--bad); }
+
+  table.grid-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  table.grid-table.cols-4 { min-width: 40rem; }
+  table.grid-table.cols-1 { min-width: 26rem; }
+  table.grid-table th, table.grid-table td { border: 1px solid var(--field-border); padding: 0.45rem 0.55rem; vertical-align: top; }
+  table.grid-table thead th { background: var(--panel); font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.8rem; text-align: left; text-transform: uppercase; letter-spacing: 0.03em; color: var(--wcu-purple-dark); }
+  table.grid-table tbody th[scope="row"] { background: var(--panel); text-align: left; font-weight: 600; color: var(--wcu-purple-dark); width: 34%; }
+  table.grid-table.cols-1 tbody th[scope="row"] { width: 62%; }
+  table.grid-table input.amt { width: 100%; min-width: 7rem; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 1rem; padding: 0.3rem 0.4rem; }
+  table.grid-table input[aria-invalid="true"] { border: 2px solid var(--bad); }
+  .cell-mark { display: block; margin-top: 0.25rem; font-size: 0.85rem; font-weight: 700; color: var(--bad); }
+  .cell-mark:empty { display: none; }
+
+  .entry-desc { font-size: 0.97rem; margin-bottom: 0.7rem; }
+  .tx-recap { font-size: 0.95rem; background: var(--panel); border-radius: 6px; padding: 0.6rem 0.8rem; margin-bottom: 0.6rem; color: #4a453f; }
+  .tx-recap .letter { font-weight: 700; color: var(--wcu-purple-dark); }
+  table.je-table { border-collapse: collapse; width: 100%; min-width: 36rem; font-size: 0.95rem; }
+  table.je-table th, table.je-table td { border: 1px solid var(--field-border); padding: 0.4rem 0.5rem; }
+  table.je-table th { background: var(--panel); font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.8rem; text-align: left; text-transform: uppercase; letter-spacing: 0.03em; color: var(--wcu-purple-dark); }
+  table.je-table select { width: 100%; font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; padding: 0.3rem; min-height: 2.75rem; color: var(--ink); background: #fff; border: 1px solid var(--field-border); border-radius: 5px; }
+  table.je-table input.amt { width: 100%; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 1rem; padding: 0.3rem 0.4rem; }
+  .mark-text { font-family: 'Inter', system-ui, sans-serif; font-size: 0.85rem; font-weight: 700; }
+  td.mark-cell { width: 7rem; text-align: center; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-weight: 800; font-size: 1.15rem; color: var(--bad); border: none !important; background: transparent; }
+  th.mark-th { width: 7rem; border: none !important; background: transparent !important; }
+  table.je-table input[aria-invalid="true"], table.je-table select[aria-invalid="true"] { border: 2px solid var(--bad); }
+
+  .entry-result { font-size: 0.9rem; font-weight: 600; margin-top: 0.7rem; }
+  .entry-result.ok { color: var(--good); }
+  .entry-result.no { color: var(--bad); }
+
+  .check-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 1.2rem 0 2rem; }
+  .check-row button { color: var(--ink); background: var(--wcu-gold); border: 2px solid var(--wcu-gold); }
+  .check-row button:hover:not(:disabled) { background: #B39760; border-color: #B39760; }
+  .check-row button:disabled { color: #4a453f; background: #e9e4dc; border-color: #bdb5aa; cursor: not-allowed; }
+  .check-status { display: flex; flex-direction: column; gap: 0.1rem; }
+  .part-score { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-weight: 700; font-size: 0.95rem; color: var(--wcu-purple-dark); }
+  .attempts { font-size: 0.9rem; color: var(--muted); }
+  .attempts.out { color: var(--bad); font-weight: 600; }
+
+  .overall-score { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 1.1rem 1.3rem; margin-top: 2rem; font-size: 1rem; }
+  .overall-score strong { color: var(--wcu-purple-dark); }
+  .submit-box { margin-top: 2rem; padding: 1.2rem; background: #fff; border: 1px solid var(--rule); border-radius: 8px; }
+  .submit-box label { font-weight: 600; }
+  .submit-box input[type="text"] { font-family: 'Inter', system-ui, sans-serif; width: 16.5rem; max-width: 100%; margin: 0 0.8rem 0.5rem 0.3rem; }
+  .submit-box button { color: var(--wcu-purple-dark); background: #fff; border: 2px solid var(--wcu-purple); }
+  .submit-box button:hover { background: var(--panel); }
+  footer { text-align: center; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 0.8rem; color: var(--muted); padding: 1.5rem; }
+  noscript .js-warning { max-width: 900px; margin: 1.5rem auto; padding: 1rem 1.2rem; background: var(--bad-bg); border: 2px solid var(--bad); border-radius: 6px; }
+
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  @media (max-width: 480px) { header { padding: 1.6rem 1rem 1.4rem; } main { padding: 1.2rem 1rem 3rem; } .entry-block { padding: 0.8rem; } }
+  @media print {
+    .skip-link, .meta-bar button, .check-row button, .submit-box button { display: none; }
+    .table-scroll { overflow: visible; }
+  }
+
+  /* Contain absolutely positioned screen-reader-only labels inside their scrolling table, so they cannot widen the page on small screens */
+  .table-scroll { position: relative; }
+  .background-box ul { margin: 0.6rem 0 0.6rem 1.3rem; padding: 0; }
+  .background-box li { margin: 0.55rem 0; }
+  .background-box table.data-table { border-collapse: collapse; width: 100%; margin: 0.6rem 0 0.4rem; font-size: 0.95rem; }
+  .background-box table.data-table caption { text-align: left; font-weight: 600; color: var(--wcu-purple-dark); padding: 0.2rem 0 0.4rem; }
+  .background-box table.data-table th, .background-box table.data-table td { border: 1px solid var(--field-border); padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+  .background-box table.data-table thead th { background: var(--panel); color: var(--wcu-purple-dark); }
+  .background-box table.data-table tbody th[scope="row"] { background: #fff; font-weight: 600; }
+  .background-box table.data-table .num { text-align: right; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; white-space: nowrap; }
+  .background-box table.data-table thead th.num { font-family: 'Inter', system-ui, sans-serif; white-space: normal; }
+  .background-box table.data-table tr.total th, .background-box table.data-table tr.total td { background: var(--panel); font-weight: 700; }
+  .background-box table.data-table td.cr { padding-left: 1.6rem; }
+  table.grid-table.cols-5, table.grid-table.cols-6 { min-width: 46rem; }
+  table.grid-table.cols-5 input.amt, table.grid-table.cols-6 input.amt { min-width: 5.5rem; }
+  .part-note { font-size: 0.95rem; color: #4a453f; }
+  table.grid-table select { width: 100%; min-width: 12rem; font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; padding: 0.3rem; min-height: 2.75rem; color: var(--ink); background: #fff; border: 1px solid var(--field-border); border-radius: 5px; }
+  table.grid-table select[aria-invalid="true"] { border: 2px solid var(--bad); }
+  table.grid-table.cols-3 { min-width: 34rem; }
+  table.grid-table.cols-2 { min-width: 30rem; }
+
+  /* ---- final grade (screen box + printed header) ---- */
+  .grade-line { font-size: 1.2rem; }
+  .grade-line .grade-num { font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-weight: 800; color: var(--wcu-purple-dark); }
+  .grade-detail { margin: 0.6rem 0 0; padding: 0; list-style: none; font-size: 0.95rem; }
+  .grade-detail li { margin: 0.2rem 0; }
+  .grade-note { font-size: 0.9rem; color: #4a453f; margin: 0.6rem 0 0; }
+  .print-grade { display: none; }
+  @media print {
+    @page { margin: 0.6in; }
+    .print-grade { display: block; border: 3px solid #3B1D5C; border-radius: 6px; padding: 0.6rem 0.9rem; margin: 0 0 0.8rem; color: #000; background: #fff; break-inside: avoid; }
+    .print-grade h2 { margin: 0 0 0.2rem; border: 0; padding: 0; font-size: 1.15rem; color: #000; }
+    .print-grade .pg-who { margin: 0.15rem 0; font-size: 1rem; }
+    .print-grade .pg-final { margin: 0.4rem 0; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; font-size: 1.6rem; font-weight: 800; color: #000; }
+    .print-grade table { border-collapse: collapse; width: 100%; font-size: 0.9rem; margin-top: 0.3rem; }
+    .print-grade th, .print-grade td { border: 1px solid #000; padding: 0.2rem 0.45rem; text-align: left; }
+    .print-grade td.n { text-align: right; font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace; }
+    .print-grade .pg-note { font-size: 0.8rem; margin: 0.3rem 0 0; }
+    header { background: #fff !important; color: #000 !important; border-bottom: 4px solid #000; padding: 0.6rem 0 0.5rem; }
+    header .eyebrow, header h1, header p.sub { color: #000 !important; }
+    body { background: #fff; }
+    .meta-bar, .rounding-note, .check-note, .overall-score, .submit-box, .check-row .attempts { display: none; }
+    .entry-block, table { break-inside: avoid; }
+    input, select { color: #000; }
+  }
+  @media print {
+    html { font-size: 13px; }
+    main { padding: 0; max-width: none; }
+    h2.problem-title { margin-top: 0.8rem; padding: 0.35rem 0.6rem; }
+    h2, h3, .part-instructions, h2.problem-title + .background-box { break-after: avoid; }
+    h3 { margin-top: 0.7rem; }
+    .entry-block { padding: 0.4rem 0.6rem; margin-bottom: 0.5rem; }
+    .entry-desc { display: none; }
+    .tx-recap { margin-bottom: 0.3rem; padding: 0.3rem 0.5rem; }
+    table.je-table tr.blank-row { display: none; }
+    table.je-table select, table.grid-table select, table.grid-table input.amt, table.je-table input.amt { min-height: 0; min-width: 0; padding: 0.1rem 0.3rem; }
+    table.grid-table.cols-1, table.grid-table.cols-3, table.grid-table.cols-4, table.je-table { min-width: 0; }
+    table.grid-table.cols-3 tbody th[scope="row"] { width: 40%; }
+    .check-row { margin: 0.2rem 0 0.4rem; }
+  }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 6rem; scroll-padding-bottom: 2rem; }
+  .start-card { max-width: 30rem; margin: 1rem auto; background: #fff; border: 1px solid var(--rule); border-top: 6px solid var(--wcu-purple); border-radius: 8px; padding: 0.4rem 1.4rem 1.4rem; }
+  .start-card label { display: block; font-weight: 600; color: var(--wcu-purple-dark); margin: 0.8rem 0 0.25rem; }
+  .start-card input[type="text"] { width: 100%; }
+  .start-card input[aria-invalid="true"] { border: 2px solid var(--bad); }
+  .field-err { color: var(--bad); font-weight: 600; font-size: 0.95rem; margin: 0.25rem 0 0; }
+  .field-err:empty { display: none; }
+  .start-card button { margin-top: 1.2rem; width: 100%; color: #fff; background: var(--wcu-purple); border: 2px solid var(--wcu-purple); }
+  .who { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; font-weight: 600; color: var(--wcu-purple-dark); }
+  .who button { color: var(--wcu-purple-dark); background: #fff; border: 2px solid var(--wcu-purple); }
+  .jump { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 3px solid var(--wcu-gold); padding: 0.5rem 0; }
+  .jump ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.35rem; }
+  .jump a { display: block; height: 100%; text-align: center; text-decoration: none; font-weight: 700; font-size: 0.9rem; color: var(--wcu-purple-dark); background: #fff; border: 2px solid var(--wcu-purple); border-radius: 6px; padding: 0.35rem 0.2rem; }
+  .jump a span { display: block; font-weight: 500; font-size: 0.75rem; }
+  .jump a:hover, .jump a[aria-current] { background: var(--wcu-purple-dark); color: #fff; }
+  h2[tabindex]:focus, .overall-score:focus, .who:focus { outline: 3px solid var(--wcu-purple-dark); outline-offset: 2px; }
+  .fx-title { font-weight: 700; color: var(--wcu-purple-dark); font-size: 0.95rem; margin: 0.5rem 0 0.3rem; }
+  table.fx-table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+  table.fx-table th, table.fx-table td { border: 1px solid var(--field-border); padding: 0.35rem 0.45rem; vertical-align: top; text-align: left; }
+  table.fx-table th { background: var(--panel); color: var(--wcu-purple-dark); font-size: 0.9rem; }
+  table.fx-table select, table.fx-table input.amt { width: 100%; min-width: 0; min-height: 2.75rem; font: inherit; color: var(--ink); background: #fff; border: 1px solid var(--field-border); border-radius: 5px; }
+  table.fx-table select[aria-invalid="true"], table.fx-table input[aria-invalid="true"] { border: 2px solid var(--bad); }
+  @media (max-width: 640px) {
+    html { scroll-padding-top: 1rem; }
+    .jump { position: static; }
+    .jump ul { grid-template-columns: repeat(2, 1fr); }
+    table.je-table, table.grid-table, table.fx-table, table.grid-table.cols-1, table.grid-table.cols-2, table.grid-table.cols-3 { display: block; min-width: 0; }
+    table.je-table tbody, table.je-table tr, table.je-table td, table.grid-table tbody, table.grid-table tr, table.grid-table tbody th[scope="row"], table.grid-table.cols-1 tbody th[scope="row"], table.grid-table td, table.fx-table tbody, table.fx-table tr, table.fx-table td { display: block; width: auto; }
+    table.je-table thead, table.grid-table thead, table.fx-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    table.je-table tr { margin-bottom: 0.7rem; border-top: 3px solid var(--wcu-purple); }
+    table.je-table td[data-label]::before, table.grid-table td[data-label]::before, table.fx-table td[data-label]::before { content: attr(data-label); display: block; font-weight: 700; font-size: 0.85rem; color: var(--wcu-purple-dark); }
+    td.mark-cell { width: auto; text-align: left; }
+    td.mark-cell:empty { display: none !important; }
+    table.grid-table select { min-width: 0; }
+  }
+  @media print {
+    html { scroll-padding-top: 0; }
+    .start-card, .jump, .who { display: none !important; }
+    .fx-title { margin: 0.2rem 0; }
+    table.fx-table select, table.fx-table input.amt { min-height: 0; padding: 0.1rem 0.3rem; }
+  }
+  /* ---- WCU Purple #592C88 and Catamount Gold #C1A875; text on gold is always dark for contrast ---- */
+  header { background: var(--wcu-purple); border-bottom: 10px solid var(--wcu-gold); }
+  header .eyebrow { display: inline-block; background: var(--wcu-gold); color: var(--wcu-trail); font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 4px; }
+  header p.sub { color: #fff; }
+  .start-card { border-top: 0; overflow: hidden; }
+  .start-card h2 { background: var(--wcu-purple); color: #fff; margin: -0.4rem -1.4rem 1rem; padding: 0.8rem 1.4rem; border-bottom: 5px solid var(--wcu-gold); }
+  h2.problem-title { background: var(--wcu-purple); color: #fff; border: 0; border-bottom: 5px solid var(--wcu-gold); }
+  h3 { border-bottom-color: var(--wcu-gold); }
+  .jump { border-bottom: 5px solid var(--wcu-gold); }
+  .jump a:hover, .jump a[aria-current] { background: var(--wcu-gold); border-color: var(--wcu-purple); color: var(--wcu-trail); }
+  table.je-table th, table.fx-table th, table.grid-table thead th, .background-box table.data-table thead th { background: var(--wcu-purple); color: #fff; }
+  .check-row button { color: var(--wcu-trail); border-color: var(--wcu-purple); }
+  .check-row button:hover:not(:disabled) { border-color: var(--wcu-purple); }
+  .tx-recap { border-left: 5px solid var(--wcu-gold); background: var(--wcu-gold-light); }
+  @media print {
+    h2.problem-title { background: #fff; color: #000; border: 2px solid #000; }
+    table.je-table th, table.fx-table th, table.grid-table thead th, .background-box table.data-table thead th { background: #eee; color: #000; }
+    .print-grade { border-color: #592C88; }
+  }
+  .sheet-head { font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; color: var(--wcu-purple); margin: 1rem 0 0.35rem; }
+  table.sheet-table select { width: 100%; }
+  @media print { .entry-block.sheet-block { break-inside: auto; } .sheet-head { break-after: avoid; margin-top: 0.5rem; } }
+  /* keep the amount column wide enough that figures are never cut off, on screen or in the PDF */
+  @media print, (min-width: 641px) {
+    table.sheet-table { table-layout: fixed; width: 100%; }
+    table.sheet-table thead th:first-child, table.sheet-table tbody th[scope="row"] { width: 70% !important; }
+    table.sheet-table thead th:nth-child(2) { width: 30% !important; }
+    table.sheet-table input.amt { width: 100%; min-width: 0; box-sizing: border-box; }
+  }
+  @media screen and (max-width: 640px) { table.sheet-table tbody tr { display: block; margin-bottom: 0.7rem; border-top: 3px solid var(--wcu-purple); } }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to main content</a>
 
-<header class="banner"><div class="inner">
-<p class="eyebrow">ACCT 351 · Homework</p>
-<h1>Homework: Environment & Conceptual Framework</h1>
-<p class="sub">Cash vs. accrual, assumptions and principles, elements, qualitative characteristics, and measurement.</p>
-</div></header>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<section class="print-grade" id="printGrade" aria-label="Grade summary for printing">
+  <h2>ACCT 351 &middot; Environment and Framework &middot; Homework grade</h2>
+  <p class="pg-who" id="pgWho"></p>
+  <p class="pg-final" id="pgFinal"></p>
+  <div id="pgTable"></div>
+  <p class="pg-note" id="pgNote"></p>
+</section>
+
+
+<header>
+  <div class="eyebrow">ACCT 351 &middot; Intermediate Accounting I</div>
+  <h1>Homework: Environment and Conceptual Framework</h1>
+  <p class="sub">Cash and accrual accounting, concepts, elements, qualitative characteristics, standard setting and measurement</p>
+</header>
+
 <main id="main" tabindex="-1">
 
-<div class="card">
-<h2 style="margin-top:0">Instructions</h2>
-<ol>
-<li>Enter your <strong>WCU student ID</strong> and select <em>Load my problems</em>. Your company names, amounts, and situations are generated from your ID, so every student's packet is different — but yours is the same every time you load it.</li>
-<li>Work all five problems. Use a minus sign for negative amounts. You may enter amounts with or without dollar signs and commas.</li>
-<li>Select <em>Check my work</em> as often as you like. Each answer is marked ✓ Correct or ✗ Incorrect, and each problem shows how many you have correct.</li>
-<li>When finished, select <em>Print / Save as PDF</em> and upload the PDF to the Canvas assignment.</li>
-</ol>
-</div>
-<div class="idbar" role="group" aria-labelledby="idlbl">
-<div><label id="idlbl" for="sid">Student ID</label><input id="sid" type="text" inputmode="numeric" autocomplete="off" aria-describedby="idmsg" style="width:14rem"></div>
-<button type="button" class="btn" id="loadbtn">Load my problems</button>
-<div id="idmsg" class="fb" aria-live="polite" style="flex-basis:100%"></div>
-</div>
-<div id="hw"></div>
-<div id="actions" hidden>
-<button type="button" class="btn gold" id="checkbtn">Check my work</button>
-<button type="button" class="btn secondary" id="printbtn">Print / Save as PDF</button>
-<div id="overall" class="summary" tabindex="-1" aria-live="polite" hidden></div>
-</div>
+  <noscript><div class="js-warning" role="alert">This homework packet needs JavaScript. Please turn JavaScript on in your browser and reload the page.</div></noscript>
+
+  <section class="start-card" id="start" aria-labelledby="startHeading">
+    <h2 id="startHeading">Start your homework</h2>
+    <p>Enter your name and WCU student ID. Your problems are built from your ID, and both appear on your graded PDF.</p>
+    <form id="startForm" novalidate>
+      <label for="studentName">Your full name</label>
+      <input type="text" id="studentName" autocomplete="name" maxlength="60" required aria-describedby="nameErr">
+      <p class="field-err" id="nameErr"></p>
+      <label for="studentId">Student ID (9 digits, starting with 92)</label>
+      <input type="text" id="studentId" inputmode="numeric" autocomplete="off" maxlength="9" required aria-describedby="idErr">
+      <p class="field-err" id="idErr"></p>
+      <button type="submit">Start homework</button>
+    </form>
+  </section>
+
+  <div id="work" hidden>
+  <p class="who" id="who" tabindex="-1"></p>
+  <nav class="jump" aria-label="Go to a problem"><ul>
+    <li><a href="#sec-h-s1">Problem 1<span>Cash and accrual</span></a></li>
+    <li><a href="#sec-h-s2">Problem 2<span>Concepts</span></a></li>
+    <li><a href="#sec-h-s3">Problem 3<span>Elements</span></a></li>
+    <li><a href="#sec-h-s4">Problem 4<span>Qualities</span></a></li>
+    <li><a href="#sec-h-s5">Problem 5<span>Standards</span></a></li>
+    <li><a href="#overallScore">Grade<span>Print / PDF</span></a></li>
+  </ul></nav>
+
+  <div class="rounding-note" id="noteCalc"></div>
+
+  <div class="check-note">
+    <strong>Checking your work:</strong> you have <strong>3 attempts per part</strong>. Each time you select <em>Check My Work</em>, a <strong class="bad-mark" aria-hidden="true">&#10007;</strong> mark and the words &ldquo;Incorrect,&rdquo; &ldquo;Not answered,&rdquo; or &ldquo;Incorrect line&rdquo; appear next to every effect, answer, amount or journal entry line that is wrong, so you can fix it and check again. A message under each table also tells you how many amounts or lines are correct. Your attempts are saved in this browser for your Student ID, and regenerating the scenario will not reset them. After your third attempt, that part is locked.
+  </div>
+
+  <div id="problems">
+    <p>Select &ldquo;Generate Scenario&rdquo; above to build your version of this problem.</p>
+  </div>
+
+  <div class="overall-score" id="overallScore" role="status" tabindex="-1">Check every part above to see your grade.</div>
+
+  <section class="submit-box" aria-labelledby="submitHeading">
+    <h2 id="submitHeading" class="sr-only">Printing</h2>
+    <button type="button" id="btnPrint">Print / Save as PDF</button>
+  </section>
+  </div>
+
+  <div id="announce" class="sr-only" role="status" aria-live="polite"></div>
 
 </main>
-<footer>ACCT 351 · Intermediate Accounting I · Western Carolina University · <span class="yr"></span></footer>
+
+<footer>Homework: Environment and Conceptual Framework &middot; ACCT 351 &middot; Western Carolina University</footer>
+
 <script>
-document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
-(function(){
-'use strict';
-const INSTRUCTOR = window.__INSTRUCTOR__ === true;
-const Y = new Date().getFullYear(), Y1 = Y-1, Y2 = Y;
-function fnv1a(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193);}return h>>>0;}
-function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-let R;
-const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
-const pick=a=>a[Math.floor(R()*a.length)];
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-const $=n=>'$'+Math.round(n).toLocaleString('en-US');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------------------------------------------------------------------
+   Homework: Environment and Conceptual Framework.
+   Numbers come from the last six digits of the Student ID; dates use the current year.
+--------------------------------------------------------------------- */
 
-const SERVICE_CO=['Catamount Peak Consulting','Cullowhee Valley Event Co.','Reid Gym Sports Medicine','Hunter Library Archival Services','Killian Knob Web Design','Forsyth Hall Tax & Advisory','Speas Ridge Engineering','Ramsey Center Productions','Tuckasegee Trail Tech Support','Balsam Range Marketing Group'];
-const COS=['Sylva Supply Co.','Webster Wood Products','Dillsboro Station Outfitters','Jackson County Brewing','Whittier Ceramics','Caney Fork Construction','Glenville Lake Marine','Cashiers Crossroads Hardware','Bryson Ridge Bakery','Scotts Creek Software','Little Savannah Tools','Pinnacle Park Printing','Panthertown Gear Co.','Wolf Ridge Apparel','East LaPorte Electric'];
-const OWNERS=['Maya Ledford','Jordan Ensley','Avery Queen','Riley Shook','Sam Cagle','Taylor Moody','Casey Buchanan','Morgan Painter'];
+const TOL_DOLLARS = 1;   // amounts are accepted within $2
+const YEAR = new Date().getFullYear();
+const MAX_ATTEMPTS = 3;
+const TOL = TOL_DOLLARS;
 
-const CONCEPTS=['Economic entity assumption','Going concern assumption','Periodicity assumption','Monetary unit assumption','Historical cost principle','Revenue recognition','Expense recognition','Full-disclosure principle','Materiality and cost constraint'];
-const AD=['Agree','Disagree'];
-const ELEMENTS=['Assets','Liabilities','Equity','Investments by owners','Distributions to owners','Revenues','Expenses','Gains','Losses','Comprehensive income'];
-const QCS=['Relevance','Predictive value','Confirmatory value','Materiality','Faithful representation','Completeness','Neutrality','Comparability','Consistency','Verifiability','Timeliness','Understandability','Cost constraint'];
-const LEVELS=['Level 1','Level 2','Level 3'];
-
-function conceptPool(){
-  const c=()=>pick(COS), o=()=>pick(OWNERS), k=(a,b)=>ri(a,b)*1000;
-  return [
-   ()=>{const n=o(),co='the '+n.split(' ')[1]+' Studio';return{t:`${n} is the sole owner of ${co}. The business paid ${$(ri(3,9)*100)} for ${n}'s personal home internet bill and recorded it as utilities expense.`,a:'Disagree',c:'Economic entity assumption'};},
-   ()=>{const n=o();return{t:`${n}, sole owner of ${c()}, personally borrowed ${$(k(150,400))} to buy a family home. The loan was not recorded in the company's books.`,a:'Agree',c:'Economic entity assumption'};},
-   ()=>{const cost=k(200,500),fv=cost+k(80,250);return{t:`${c()} bought land three years ago for ${$(cost)}. Because the land is now appraised at ${$(fv)}, the controller increased its carrying value to ${$(fv)}.`,a:'Disagree',c:'Historical cost principle'};},
-   ()=>{const cost=k(120,300),fv=cost+k(50,200);return{t:`${c()} reports land on its balance sheet at its ${$(cost)} purchase price, even though its current fair value is about ${$(fv)}.`,a:'Agree',c:'Historical cost principle'};},
-   ()=>({t:`${c()} recorded ${$(k(40,90))} of sales revenue on December 20, ${Y1}, the day a customer's order was received. The goods will ship in January ${Y2}.`,a:'Disagree',c:'Revenue recognition'}),
-   ()=>({t:`${c()} records revenue when products are delivered to customers, even though customers have 30 days to pay.`,a:'Agree',c:'Revenue recognition'}),
-   ()=>({t:`${c()} received a ${$(k(20,60))} deposit in November ${Y1} for custom work to be completed and delivered in March ${Y2}, and recorded the full amount as ${Y1} revenue.`,a:'Disagree',c:'Revenue recognition'}),
-   ()=>({t:`${c()} purchased a ${$(k(600,1500))} production machine (a material amount) with a 10-year life and recorded the entire cost as an expense.`,a:'Disagree',c:'Expense recognition'}),
-   ()=>({t:`${c()} depreciates its delivery trucks over their estimated useful lives.`,a:'Agree',c:'Expense recognition'}),
-   ()=>{const r=ri(12,30)*2000;return{t:`At the beginning of ${Y1}, ${c()} paid ${$(r)} for a two-year warehouse lease and recorded it as an asset to be expensed equally over the two years.`,a:'Agree',c:'Expense recognition'};},
-   ()=>({t:`${c()} is the defendant in a ${$(k(1500,4000))} lawsuit (a material amount) and is uninsured. It did not mention the suit in its financial statements because no verdict has been reached.`,a:'Disagree',c:'Full-disclosure principle'}),
-   ()=>({t:`${c()} included a note in its financial statements describing a pending lawsuit against the company.`,a:'Agree',c:'Full-disclosure principle'}),
-   ()=>({t:`${c()}, which has outside lenders and investors, provides financial statements to external users only once every three years.`,a:'Disagree',c:'Periodicity assumption'}),
-   ()=>({t:`${c()}, a publicly traded company, files quarterly and annual financial statements with the SEC.`,a:'Agree',c:'Periodicity assumption'}),
-   ()=>({t:`Because of recent inflation, ${c()} adjusted every asset and liability on its balance sheet to reflect changes in the purchasing power of the dollar.`,a:'Disagree',c:'Monetary unit assumption'}),
-   ()=>({t:`${c()}, a company with annual revenue over ${$(k(80,300)*1000)}, bought small hand tools costing ${$(ri(4,9)*100)} that will last several years, and expensed them immediately.`,a:'Agree',c:'Materiality and cost constraint'}),
-   ()=>({t:`${c()} is profitable with no plans to close, yet it measured its equipment at the amount it would bring in a forced liquidation sale.`,a:'Disagree',c:'Going concern assumption'}),
-   ()=>({t:`${c()} reports its buildings at depreciated cost rather than liquidation value because it expects to keep operating.`,a:'Agree',c:'Going concern assumption'})
-  ];
+function seedFromString(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
 }
-const ELEM_POOL=[
- ['An obligation to transfer cash or other resources as a result of a past transaction','Liabilities'],
- ['Dividends paid by a corporation to its shareholders','Distributions to owners'],
- ['An inflow of assets from providing services as part of central operations','Revenues'],
- ['The increase in equity during a period from all nonowner sources','Comprehensive income'],
- ['An increase in equity from a peripheral or incidental transaction','Gains'],
- ['A bakery sells one of its ovens for less than the oven\'s book value','Losses'],
- ['The owners\' residual interest in the assets of the company','Equity'],
- ['A resource controlled by the company that is expected to provide future economic benefits','Assets'],
- ['An owner contributes cash to the corporation in exchange for shares of stock','Investments by owners'],
- ['The using up of assets to produce revenue from central operations','Expenses'],
- ['Rent collected in advance for months the tenant has not yet occupied','Liabilities'],
- ['Office supplies on hand at year-end','Assets'],
- ['Uninsured flood damage to a retailer\'s warehouse','Losses']
-];
-const QC_POOL=[
- ['Two outdoor retailers use the same inventory method, making their gross margins easier to evaluate side by side.','Comparability'],
- ['A company uses the same depreciation method year after year.','Consistency'],
- ['The SEC requires registrants to file quarterly reports in addition to annual reports.','Timeliness'],
- ['An analyst uses current-year earnings to forecast next year\'s cash flows.','Predictive value'],
- ['A lender uses this year\'s results to confirm the cash-flow estimate it made last year.','Confirmatory value'],
- ['There is agreement between a measure or description and the economic phenomenon it purports to represent.','Faithful representation'],
- ['Several independent appraisers arrive at nearly the same value for a building.','Verifiability'],
- ['A standard is written to produce high-quality information rather than to help a particular industry.','Neutrality'],
- ['The financial statements include all information necessary to depict the economic phenomenon.','Completeness'],
- ['A company should provide information only if the perceived benefits exceed the costs of providing it.','Cost constraint'],
- ['Users with a reasonable knowledge of business who study the information diligently can comprehend it.','Understandability'],
- ['An omitted item is small enough that including it would not affect a user\'s judgment.','Materiality'],
- ['Information is capable of making a difference in a user\'s decision.','Relevance']
-];
-const FV_POOL=[
- ['Shares of common stock traded on the New York Stock Exchange, valued at the closing price','Level 1'],
- ['Corporate bonds traded actively on an exchange, valued at their quoted price','Level 1'],
- ['A building received in a noncash exchange, valued using recent sales of similar buildings','Level 2'],
- ['An interest rate swap valued using observable market interest rate yield curves','Level 2'],
- ['An asset retirement obligation valued using the company\'s own cash flow estimates','Level 3'],
- ['An investment in a private start-up valued using the company\'s internal cash flow projections','Level 3']
-];
-
-function sel(id,label,opts,ans){
-  return `<div class="q"><label for="${id}">${label}</label><select id="${id}" data-ans="${esc(ans)}"><option value="">— Select —</option>${opts.map(o=>`<option value="${esc(o)}">${esc(o)}</option>`).join('')}</select><span class="mark" aria-live="polite"></span>${INSTRUCTOR?`<div class="key">Answer: ${esc(ans)}</div>`:''}</div>`;
+function mulberry32(a) {
+  return function() {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
 }
-function num(id,label,ans,unit){
-  unit=unit||'$';
-  const disp=unit==='%'?ans.toFixed(1)+'%':$(ans);
-  return `<div class="q"><label for="${id}">${label}</label>${unit==='$'?'<span aria-hidden="true">$ </span>':''}<input id="${id}" type="text" inputmode="decimal" class="money" autocomplete="off" data-ans="${ans}" data-unit="${unit}">${unit==='%'?'<span aria-hidden="true"> %</span>':''}<span class="mark" aria-live="polite"></span>${INSTRUCTOR?`<div class="key">Answer: ${disp}</div>`:''}</div>`;
+function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+function last6Of(id) { return String(id).replace(/\D/g, '').slice(-6).padStart(6, '0'); }
+function num(n) { return Math.abs(Math.round(n)).toLocaleString('en-US'); }
+function fmt(n) { return (n < 0 ? '−' : '') + '$' + num(n); }
+function sum(a) { return a.reduce(function(x, y) { return x + y; }, 0); }
+function rnd(x) { return Math.round(x); }
+function Y(k) { return String(YEAR + k); }
+
+const NOTE_TAIL = ' Dollar amounts are accepted within $' + TOL + ' unless a row says otherwise. This scenario is generated from the last six digits of the Student ID entered above &mdash; the same ID always produces the same numbers, and the dates update automatically to the current year.';
+
+function dataTable(caption, heads, rows, numCols, totalLast) {
+  const h = heads.map(function(t, i) { return '<th scope="col"' + (numCols.indexOf(i) >= 0 ? ' class="num"' : '') + '>' + t + '</th>'; }).join('');
+  const b = rows.map(function(r, ri) {
+    const cells = r.map(function(c, i) {
+      if (i === 0) return '<th scope="row">' + c + '</th>';
+      return '<td class="' + (numCols.indexOf(i) >= 0 ? 'num' : '') + '">' + c + '</td>';
+    }).join('');
+    return '<tr' + (totalLast && ri === rows.length - 1 ? ' class="total"' : '') + '>' + cells + '</tr>';
+  }).join('');
+  return '<div class="table-scroll"><table class="data-table"><caption>' + caption + '</caption><thead><tr>' + h + '</tr></thead><tbody>' + b + '</tbody></table></div>';
 }
 
-function build(id){
-  R=mulberry32(fnv1a('ACCT351-CH1|'+id.trim().toUpperCase()));
-  let h='';
-  // ---------- Problem 1 ----------
-  const co=pick(SERVICE_CO);
-  const billed1=ri(36,64)*5000, billed2=billed1+ri(4,16)*5000;
-  const ar1=ri(4,12)*5000, col1=billed1-ar1;
-  const ar2=ri(1,Math.max(1,ar1/5000-1))*5000, col2=ar1+billed2-ar2;
-  const sal1=ri(16,28)*5000, sal2=sal1+ri(1,4)*5000;
-  const n=pick([2,3,4]), per=ri(6,14)*1000, prem=n*per;
-  const ut1=ri(12,24)*1000, unp=ri(2,5)*1000, ut2=ut1+ri(1,4)*1000;
-  const A={c1:col1-sal1-prem-(ut1-unp), c2:col2-sal2-(unp+ut2), n1:billed1-sal1-per-ut1, n2:billed2-sal2-per-ut2, ar1, ar2, pp:prem-2*per, up:unp};
-  h+=`<section class="problem part" aria-labelledby="p1h"><h2 id="p1h">Problem 1 — Cash Basis vs. Accrual Basis</h2>
-  <p><strong>${co}</strong> began operations on January 1, ${Y1}. Its first two years of activity were:</p>
-  <div class="table-wrap"><table><caption>${co} — activity</caption><thead><tr><th scope="col">Item</th><th scope="col" class="num">${Y1}</th><th scope="col" class="num">${Y2}</th></tr></thead><tbody>
-  <tr><th scope="row">Amounts billed to clients for services performed</th><td class="num">${$(billed1)}</td><td class="num">${$(billed2)}</td></tr>
-  <tr><th scope="row">Cash collected from clients</th><td class="num">${$(col1)}</td><td class="num">${$(col2)}</td></tr>
-  <tr><th scope="row">Salaries paid to employees for work done that year</th><td class="num">${$(sal1)}</td><td class="num">${$(sal2)}</td></tr></tbody></table></div>
-  <ul><li>On January 1, ${Y1}, the company paid ${$(prem)} for a ${n}-year insurance policy.</li>
-  <li>Utilities cost ${$(ut1)} in ${Y1}; ${$(unp)} of that was unpaid at year-end and was paid in January ${Y2}. The ${Y2} utilities cost of ${$(ut2)} was paid in full in ${Y2}.</li>
-  <li>No bad debts are anticipated. Enter negative amounts with a minus sign.</li></ul>
-  <h3>Required</h3>
-  ${num('p1a',`1. Net operating cash flow for ${Y1}`,A.c1)}${num('p1b',`2. Net operating cash flow for ${Y2}`,A.c2)}
-  ${num('p1c',`3. Accrual net income for ${Y1}`,A.n1)}${num('p1d',`4. Accrual net income for ${Y2}`,A.n2)}
-  ${num('p1e',`5. Accounts receivable at December 31, ${Y1}`,A.ar1)}${num('p1f',`6. Accounts receivable at December 31, ${Y2}`,A.ar2)}
-  ${num('p1g',`7. Prepaid insurance at December 31, ${Y2}`,A.pp)}${num('p1h',`8. Utilities payable at December 31, ${Y1}`,A.up)}
-  <div class="summary" data-part="p1" aria-live="polite"></div></section>`;
-  // ---------- Problem 2 ----------
-  const pool=shuffle(conceptPool()).slice(0,8).map(f=>f());
-  h+=`<section class="problem part" aria-labelledby="p2h"><h2 id="p2h">Problem 2 — Assumptions and Principles: Agree or Disagree?</h2>
-  <p>For each situation, (a) indicate whether you <strong>agree</strong> or <strong>disagree</strong> with the financial reporting practice, and (b) select the accounting concept that is <strong>applied</strong> (if you agree) or <strong>violated</strong> (if you disagree).</p>`;
-  pool.forEach((s,i)=>{h+=`<div class="card"><p><strong>${i+1}.</strong> ${s.t}</p>${sel(`p2a${i}`,`${i+1}(a) Agree or disagree?`,AD,s.a)}${sel(`p2b${i}`,`${i+1}(b) Concept applied or violated`,CONCEPTS,s.c)}</div>`;});
-  h+=`<div class="summary" data-part="p2" aria-live="polite"></div></section>`;
-  // ---------- Problem 3 ----------
-  const el=shuffle(ELEM_POOL).slice(0,8);
-  h+=`<section class="problem part" aria-labelledby="p3h"><h2 id="p3h">Problem 3 — Elements of Financial Statements</h2><p>Select the financial statement element that best fits each item.</p>`;
-  el.forEach((e,i)=>{h+=sel(`p3${i}`,`${i+1}. ${e[0]}`,ELEMENTS,e[1]);});
-  h+=`<div class="summary" data-part="p3" aria-live="polite"></div></section>`;
-  // ---------- Problem 4 ----------
-  const qc=shuffle(QC_POOL).slice(0,6);
-  h+=`<section class="problem part" aria-labelledby="p4h"><h2 id="p4h">Problem 4 — Qualitative Characteristics and Constraints</h2><p>Select the characteristic or constraint that each statement describes.</p>`;
-  qc.forEach((e,i)=>{h+=sel(`p4${i}`,`${i+1}. ${e[0]}`,QCS,e[1]);});
-  h+=`<div class="summary" data-part="p4" aria-live="polite"></div></section>`;
-  // ---------- Problem 5 ----------
-  const inv=ri(8,40)*500, div=ri(2,12)*50, gain=ri(-4,14)*100, sale=inv+gain;
-  const ror=Math.round((div+gain)/inv*1000)/10;
-  const sp=ri(20,60)*1000, comp=ri(10,40)*100, ship=ri(4,15)*100, nrv=sp-comp-ship;
-  const co5=pick(COS), co6=pick(COS.filter(x=>x!==co5));
-  const fv=shuffle(FV_POOL).slice(0,3);
-  h+=`<section class="problem part" aria-labelledby="p5h"><h2 id="p5h">Problem 5 — Return, Measurement, and Fair Value</h2>
-  <p><strong>Part A.</strong> On December 31, ${Y1}, an investor bought shares of ${co5} for ${$(inv)}. During ${Y2} she received ${$(div)} in dividends, and on December 31, ${Y2}, she sold the shares for ${$(sale)}.</p>
-  ${num('p5a',`1. Rate of return on the investment for ${Y2} (round to one decimal place, e.g., 7.5)`,ror,'%')}
-  <p><strong>Part B.</strong> ${co6} has partially finished inventory that it expects to sell for ${$(sp)} in the ordinary course of business. It expects to spend ${$(comp)} to finish the goods and ${$(ship)} to ship them to customers.</p>
-  ${num('p5b','2. Net realizable value of the inventory',nrv)}
-  <p><strong>Part C.</strong> Identify the level of the fair value hierarchy for the primary input used in each measurement.</p>
-  ${fv.map((f,i)=>sel(`p5c${i}`,`${i+3}. ${f[0]}`,LEVELS,f[1])).join('')}
-  <div class="summary" data-part="p5" aria-live="polite"></div></section>`;
-  return h;
+function gridPart(id, n, total, short, title, kind, o) { return Object.assign({ id: id, short: short, kind: kind, title: title,
+  heading: 'Part ' + n + ' of ' + total + ' &mdash; ' + title, btn: 'Check My Work — Part ' + n }, o); }
+
+/* Builds journal entry lines; amounts of zero are dropped */
+function L(a, side, amt) { return { a: a, side: side, amt: Math.round(amt) }; }
+function lines() { return Array.prototype.slice.call(arguments).filter(function(x) { return x.amt !== 0; }); }
+
+function shuffle(rng, arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function scnRng(last6) { return mulberry32(seedFromString(EX_CODE + '-' + last6)); }
+function opts(list) { return list.map(function(t) { return { v: t, t: t }; }); }
+function cents(n) { return '$' + n.toFixed(2); }
+function sh(n) { return num(n); }
+function r2(x) { return Math.round(x * 100) / 100; }
+const EX_CODE = 'ch1v2';
+const ACCOUNTS = [];
+const AD = ['Agree','Disagree'];
+const CONCEPTS = ['Economic entity assumption','Going concern assumption','Periodicity assumption','Monetary unit assumption','Historical cost principle','Revenue recognition','Expense recognition','Full-disclosure principle','Materiality and cost constraint'];
+const ELEMENTS = ['Assets','Liabilities','Equity','Investments by owners','Distributions to owners','Revenues','Expenses','Gains','Losses','Comprehensive income'];
+const QCS = ['Relevance','Predictive value','Confirmatory value','Materiality','Faithful representation','Completeness','Neutrality','Comparability','Consistency','Verifiability','Timeliness','Understandability','Cost constraint'];
+const BODIES = ['Securities and Exchange Commission (SEC)','Financial Accounting Standards Board (FASB)','Financial Accounting Foundation (FAF)','Emerging Issues Task Force (EITF)','Public Company Accounting Oversight Board (PCAOB)','International Accounting Standards Board (IASB)','American Institute of CPAs (AICPA)','Committee on Accounting Procedure (CAP)','Accounting Principles Board (APB)'];
+const LEVELS = ['Level 1','Level 2','Level 3'];
+const SERVICE_CO = ['Catamount Peak Consulting','Cullowhee Valley Event Company','Reid Gym Sports Medicine','Hunter Library Archival Services','Killian Knob Web Design','Speas Ridge Engineering','Ramsey Center Productions','Tuckasegee Trail Tech Support','Balsam Range Marketing Group','Forsyth Hill Advisory'];
+const COS = ['Sylva Supply Company','Webster Wood Products','Dillsboro Station Outfitters','Jackson County Brewing','Whittier Ceramics','Caney Fork Construction','Glenville Lake Marine','Cashiers Crossroads Hardware','Bryson Ridge Bakery','Scotts Creek Software','Little Savannah Tools','Pinnacle Park Printing','Panthertown Gear Company','Wolf Ridge Apparel','East LaPorte Electric'];
+const OWNERS = ['Maya Ledford','Jordan Ensley','Avery Queen','Riley Shook','Sam Cagle','Taylor Moody','Casey Buchanan','Morgan Painter'];
+const NOTE_CALC = '<strong>How to enter answers:</strong> choose from the dropdown lists. Type dollar amounts in whole dollars; commas are added for you. Use a minus sign for a negative amount. Type percentages as numbers rounded to one decimal place (for example, 7.5). If an amount is zero, you may leave it blank once you have answered something in that part.' + NOTE_TAIL;
+
+function buildScenario(studentId) {
+  const last6 = last6Of(studentId); const rng = scnRng(last6);
+  const ri = (a, b) => a + Math.floor(rng() * (b - a + 1));
+  const k = (a, b) => ri(a, b) * 1000;
+  const s = { last6: last6, co: pick(rng, SERVICE_CO) };
+  const billed1 = ri(36, 64) * 5000, billed2 = billed1 + ri(4, 16) * 5000, ar1 = ri(4, 12) * 5000, col1 = billed1 - ar1;
+  const ar2 = ri(1, ar1 / 5000 - 1) * 5000, col2 = ar1 + billed2 - ar2, sal1 = ri(16, 28) * 5000, sal2 = sal1 + ri(1, 4) * 5000;
+  const n = pick(rng, [3, 4]), per = ri(6, 14) * 1000, prem = n * per, ut1 = ri(12, 24) * 1000, unp = ri(2, 5) * 1000, ut2 = ut1 + ri(1, 4) * 1000;
+  s.p1 = { billed1, billed2, col1, col2, sal1, sal2, n, per, prem, ut1, unp, ut2, ar1, ar2,
+    cf1: col1 - sal1 - prem - (ut1 - unp), cf2: col2 - sal2 - (unp + ut2), ni1: billed1 - sal1 - per - ut1, ni2: billed2 - sal2 - per - ut2 };
+
+  const c = () => pick(rng, COS), o = () => pick(rng, OWNERS), K = (a, b) => fmt(ri(a, b) * 1000);
+  const concepts = [
+    () => { const w = o(); return [w + ' is the sole owner of a studio. The business paid ' + fmt(ri(3, 9) * 100) + ' for the owner’s personal home internet bill and recorded it as utilities expense.', 'Disagree', 'Economic entity assumption']; },
+    () => [o() + ', sole owner of ' + c() + ', personally borrowed ' + K(150, 400) + ' to buy a family home. The loan was not recorded in the company’s books.', 'Agree', 'Economic entity assumption'],
+    () => { const cost = k(200, 500), fv = cost + k(80, 250); return [c() + ' bought land three years ago for ' + fmt(cost) + '. Because it is now appraised at ' + fmt(fv) + ', the controller raised its carrying value to ' + fmt(fv) + '.', 'Disagree', 'Historical cost principle']; },
+    () => { const cost = k(120, 300), fv = cost + k(50, 200); return [c() + ' reports land at its ' + fmt(cost) + ' purchase price, although its current fair value is about ' + fmt(fv) + '.', 'Agree', 'Historical cost principle']; },
+    () => [c() + ' recorded ' + K(40, 90) + ' of sales revenue on December 20, the day a customer’s order arrived. The goods will ship in January.', 'Disagree', 'Revenue recognition'],
+    () => [c() + ' records revenue when products are delivered, even though customers have 30 days to pay.', 'Agree', 'Revenue recognition'],
+    () => [c() + ' received a ' + K(20, 60) + ' deposit in November for custom work to be delivered next March and recorded all of it as this year’s revenue.', 'Disagree', 'Revenue recognition'],
+    () => [c() + ' bought a ' + K(600, 1500) + ' production machine with a 10-year life and recorded the entire cost as an expense.', 'Disagree', 'Expense recognition'],
+    () => [c() + ' depreciates its delivery trucks over their estimated useful lives.', 'Agree', 'Expense recognition'],
+    () => [c() + ' is the uninsured defendant in a ' + K(1500, 4000) + ' lawsuit and did not mention it in the financial statements because there is no verdict yet.', 'Disagree', 'Full-disclosure principle'],
+    () => [c() + ' included a note in its financial statements describing a pending lawsuit.', 'Agree', 'Full-disclosure principle'],
+    () => [c() + ' has outside lenders and investors but gives external users financial statements only once every three years.', 'Disagree', 'Periodicity assumption'],
+    () => [c() + ', a publicly traded company, files quarterly and annual financial statements with the SEC.', 'Agree', 'Periodicity assumption'],
+    () => [c() + ' restated every asset and liability on its balance sheet for changes in the purchasing power of the dollar.', 'Disagree', 'Monetary unit assumption'],
+    () => [c() + ', which has annual revenue over ' + fmt(ri(80, 300) * 1000000) + ', expensed ' + fmt(ri(4, 9) * 100) + ' of small hand tools that will last several years.', 'Agree', 'Materiality and cost constraint'],
+    () => [c() + ' is profitable with no plans to close, yet measured its equipment at what it would bring in a forced liquidation sale.', 'Disagree', 'Going concern assumption'],
+    () => [c() + ' reports its buildings at depreciated cost rather than liquidation value because it expects to keep operating.', 'Agree', 'Going concern assumption']];
+  s.p2 = shuffle(rng, concepts).slice(0, 8).map(f => f());
+  s.p3 = shuffle(rng, [
+    ['An obligation to transfer cash or other resources as a result of a past transaction', 'Liabilities'], ['Dividends paid by a corporation to its shareholders', 'Distributions to owners'],
+    ['An inflow of assets from providing services as part of central operations', 'Revenues'], ['The change in equity during a period from all nonowner sources', 'Comprehensive income'],
+    ['An increase in equity from a peripheral or incidental transaction', 'Gains'], ['A bakery sells one of its ovens for less than the oven’s book value', 'Losses'],
+    ['The owners’ residual interest in the assets of the company', 'Equity'], ['A present right of the company to an economic benefit', 'Assets'],
+    ['An owner contributes cash to the corporation in exchange for shares of stock', 'Investments by owners'], ['The using up of assets to produce revenue from central operations', 'Expenses'],
+    ['Rent collected in advance for months the tenant has not yet occupied', 'Liabilities'], ['Office supplies on hand at year-end', 'Assets'], ['Uninsured flood damage to a retailer’s warehouse', 'Losses']]).slice(0, 10);
+  s.p4 = shuffle(rng, [
+    ['Two outdoor retailers use the same inventory method, so their gross margins are easier to evaluate side by side.', 'Comparability'],
+    ['A company uses the same depreciation method year after year.', 'Consistency'], ['Public companies file quarterly reports so that users get information while it can still affect decisions.', 'Timeliness'],
+    ['An analyst uses current-year earnings to forecast next year’s cash flows.', 'Predictive value'], ['A lender uses this year’s results to check the cash flow estimate it made last year.', 'Confirmatory value'],
+    ['A measure or description agrees with the economic event it claims to represent.', 'Faithful representation'], ['Several independent appraisers arrive at nearly the same value for a building.', 'Verifiability'],
+    ['A standard is written to produce unbiased information rather than to help a particular industry.', 'Neutrality'], ['The statements include all the information needed to depict the economic event.', 'Completeness'],
+    ['Information should be provided only if its expected benefits exceed the cost of providing it.', 'Cost constraint'], ['Users with a reasonable knowledge of business who study the information diligently can grasp it.', 'Understandability'],
+    ['An omitted item is so small that including it would not affect a user’s judgment.', 'Materiality'], ['Information is capable of making a difference in a user’s decision.', 'Relevance']]).slice(0, 10);
+  s.p5a = shuffle(rng, [
+    ['Has the legal authority to set accounting standards for publicly traded companies', 0], ['The private-sector body that currently sets U.S. GAAP', 1], ['Oversees and funds the FASB and appoints its members', 2],
+    ['A FASB group that resolves new implementation questions quickly', 3], ['Sets auditing standards for audits of public companies; created by the Sarbanes-Oxley Act', 4], ['Issues International Financial Reporting Standards', 5],
+    ['The national professional organization of CPAs, which sponsored the earlier private standard setters', 6], ['Issued Accounting Research Bulletins from 1938 to 1959', 7], ['Issued Opinions from 1959 to 1973', 8]]).slice(0, 8).map(x => [x[0], BODIES[x[1]]]);
+  const inv = ri(8, 40) * 500, div = ri(2, 12) * 50, gain = ri(-4, 14) * 100, sp = ri(20, 60) * 1000, comp = ri(10, 40) * 100, ship = ri(4, 15) * 100;
+  const fv = shuffle(rng, [['Common stock traded on the New York Stock Exchange, valued at the closing price', 'Level 1'], ['Corporate bonds traded actively on an exchange, valued at their quoted price', 'Level 1'],
+    ['A building valued using recent sales of similar buildings', 'Level 2'], ['An interest rate swap valued using observable market yield curves', 'Level 2'],
+    ['An asset retirement obligation valued using the company’s own cash flow estimates', 'Level 3'], ['A private start-up investment valued using the company’s internal cash flow projections', 'Level 3']]).slice(0, 4);
+  s.p5 = { inv, div, sale: inv + gain, ror: Math.round((div + gain) / inv * 1000) / 10, sp, comp, ship, nrv: sp - comp - ship, co5: pick(rng, COS), fv };
+  return s;
 }
 
-function parse(s){s=String(s).trim().replace(/[$,%\s]/g,'');let neg=false;if(/^\(.*\)$/.test(s)){neg=true;s=s.slice(1,-1);}const v=parseFloat(s);return isNaN(v)?NaN:(neg?-v:v);}
-function grade(){
-  let tot=0,ok=0;
-  document.querySelectorAll('.summary[data-part]').forEach(sum=>{
-    const sec=sum.closest('section');let t=0,c=0;
-    sec.querySelectorAll('[data-ans]').forEach(f=>{
-      t++;const m=f.parentElement.querySelector('.mark');let good;
-      if(f.tagName==='SELECT')good=f.value===f.dataset.ans;
-      else{const tol=f.dataset.unit==='%'?0.051:0.5;good=Math.abs(parse(f.value)-parseFloat(f.dataset.ans))<tol;}
-      if(f.value.trim()===''){good=false;}
-      f.classList.toggle('correct',good);f.classList.toggle('wrong',!good);f.setAttribute('aria-invalid',good?'false':'true');
-      m.textContent=good?' ✓ Correct':(f.value.trim()===''?' ✗ No answer':' ✗ Incorrect');m.className='mark fb '+(good?'ok':'no');
-      if(good)c++;});
-    sum.textContent=c+' of '+t+' correct';tot+=t;ok+=c;});
-  const o=document.getElementById('overall');o.textContent='Overall: '+ok+' of '+tot+' correct ('+Math.round(ok/tot*100)+'%)';o.hidden=false;o.focus();
+function buildModel(s) {
+  const a = s.p1, q = s.p5, y1 = Y(-1), y2 = Y(0);
+  const bg = '<p>These five problems cover the accounting environment and the conceptual framework: cash and accrual accounting, assumptions and principles, financial statement elements, qualitative characteristics, standard setting and measurement.</p>' +
+    '<p>Each problem is worth 20 points, for 100 points total. Check every part before you save your PDF, because a part that is not checked earns 0 points.</p>';
+  const one = (p) => { p.heading = p.title; p.btn = p.btn.replace(/Part \d+$/, p.short.split(' (')[0]); return p; };
+  const p1 = one(gridPart('cash', 1, 1, 'Problem 1 (Cash and accrual)', 'Cash Basis and Accrual Basis', 'grid', { pts: 20, corner: 'Measure', cols: [y1, y2],
+    instructions: 'Enter each amount for both years. Balance sheet amounts are at December 31.',
+    rows: [{ label: 'Net operating cash flow', ans: [a.cf1, a.cf2] }, { label: 'Accrual-basis net income', ans: [a.ni1, a.ni2] }, { label: 'Accounts receivable', ans: [a.ar1, a.ar2] },
+      { label: 'Prepaid insurance', ans: [a.prem - a.per, a.prem - 2 * a.per] }, { label: 'Utilities payable', ans: [a.unp, 0] }] }));
+  const p2 = one(gridPart('concepts', 1, 1, 'Problem 2 (Concepts)', 'Assumptions and Principles', 'grid', { pts: 20, corner: 'Situation', cols: ['Agree or disagree?', 'Concept applied or violated'], colOptions: [opts(AD), opts(CONCEPTS)], options: opts(AD),
+    instructions: 'For each practice, choose whether you agree, then choose the concept that is applied (if you agree) or violated (if you disagree).',
+    rows: s.p2.map(x => ({ label: x[0], ans: [x[1], x[2]] })) }));
+  const p3 = one(gridPart('elements', 1, 1, 'Problem 3 (Elements)', 'Elements of Financial Statements', 'grid', { pts: 20, corner: 'Description', cols: ['Element'], options: opts(ELEMENTS),
+    instructions: 'Choose the element that each item describes.', rows: s.p3.map(x => ({ label: x[0], ans: [x[1]] })) }));
+  const p4 = one(gridPart('quality', 1, 1, 'Problem 4 (Qualities)', 'Qualitative Characteristics', 'grid', { pts: 20, corner: 'Statement', cols: ['Characteristic or constraint'], options: opts(QCS),
+    instructions: 'Choose the characteristic or constraint that each statement describes.', rows: s.p4.map(x => ({ label: x[0], ans: [x[1]] })) }));
+  const p5a = gridPart('bodies', 1, 2, 'Problem 5, Part 1 (Standard setting)', 'Who Does What?', 'grid', { pts: 10, corner: 'Role', cols: ['Organization'], options: opts(BODIES),
+    instructions: 'Choose the organization that matches each role.', rows: s.p5a.map(x => ({ label: x[0], ans: [x[1]] })) });
+  const rows = [{ label: 'Rate of return on the investment, in percent', ans: [q.ror], tol: 0.051 }, { label: 'Net realizable value of the inventory', ans: [q.nrv] }]
+    .concat(q.fv.map(f => ({ label: 'Fair value level: ' + f[0], ans: [f[1]], options: opts(LEVELS) })));
+  const p5b = gridPart('measure', 2, 2, 'Problem 5, Part 2 (Measurement)', 'Return, Measurement and Fair Value', 'grid', { pts: 10, corner: 'Item', cols: ['Answer'], options: opts(LEVELS),
+    instructions: 'Use the facts above. For each fair value item, choose the level of the main input used.', rows: rows });
+  const t1 = dataTable(s.co + ': activity for its first two years', ['Item', y1, y2], [
+    ['Amounts billed to clients for services performed', fmt(a.billed1), fmt(a.billed2)], ['Cash collected from clients', fmt(a.col1), fmt(a.col2)], ['Salaries paid for work done that year', fmt(a.sal1), fmt(a.sal2)]], [1, 2]) +
+    '<ul><li>On January 1, ' + y1 + ', the company paid ' + fmt(a.prem) + ' for a ' + a.n + '-year insurance policy.</li><li>Utilities cost ' + fmt(a.ut1) + ' in ' + y1 + '; ' + fmt(a.unp) + ' of that was unpaid at year-end and was paid in January ' + y2 + '. The ' + y2 + ' utilities cost of ' + fmt(a.ut2) + ' was paid in full in ' + y2 + '.</li><li>No bad debts are expected.</li></ul>';
+  const t5 = '<ul><li>On December 31, ' + y1 + ', an investor bought shares of ' + q.co5 + ' for ' + fmt(q.inv) + '. During ' + y2 + ' she received ' + fmt(q.div) + ' of dividends, and on December 31, ' + y2 + ', she sold the shares for ' + fmt(q.sale) + '.</li>' +
+    '<li>A company has partly finished inventory that it expects to sell for ' + fmt(q.sp) + '. It expects to spend ' + fmt(q.comp) + ' to finish the goods and ' + fmt(q.ship) + ' to ship them.</li></ul>';
+  const sec = (id, title, intro, parts) => ({ id: id, title: title, intro: intro, parts: parts });
+  return { bgTitle: 'Before You Begin', background: bg, parts: [p1, p2, p3, p4, p5a, p5b], sections: [
+    sec('s1', 'Problem 1 — Cash Basis and Accrual Basis', t1, [p1]),
+    sec('s2', 'Problem 2 — Assumptions and Principles', '<p>Each situation describes a financial reporting practice.</p>', [p2]),
+    sec('s3', 'Problem 3 — Elements of Financial Statements', '<p>Each element has a specific meaning in the conceptual framework.</p>', [p3]),
+    sec('s4', 'Problem 4 — Qualitative Characteristics', '<p>Useful information has certain qualities and is subject to a cost constraint.</p>', [p4]),
+    sec('s5', 'Problem 5 — Standard Setting and Measurement', t5, [p5a, p5b]) ] };
 }
-function load(){
-  const v=document.getElementById('sid').value.trim();
-  const msg=document.getElementById('idmsg');
-  if(!/^\d{6,12}$/.test(v)){msg.textContent='Enter your WCU student ID number (digits only, e.g., 92xxxxxxx).';msg.className='fb no';document.getElementById('sid').focus();return;}
-  msg.textContent='Problems loaded for ID '+v+'. Your numbers and situations are unique to this ID.';msg.className='fb ok';
-  document.getElementById('hw').innerHTML=build(v);
-  document.getElementById('actions').hidden=false;
-  document.getElementById('overall').hidden=true;
-  document.querySelectorAll('.yr1').forEach(e=>e.textContent=Y1);
-}
-document.getElementById('loadbtn').addEventListener('click',load);
-document.getElementById('sid').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();load();}});
-document.getElementById('checkbtn').addEventListener('click',grade);
-document.getElementById('printbtn').addEventListener('click',()=>window.print());
-window.__hw={build,fnv1a,mulberry32,grade,load};
-})();
 
+/* ---------------------------------------------------------------------
+   GRADE (points per part sum to 100; each part earns its points in proportion to the
+   amounts or lines correct on the MOST RECENT check of that part)
+--------------------------------------------------------------------- */
+const memResults = {};
+let LAST = {};
+function resultKey(part, last6) { return 'ch1hw-' + EX_CODE + '-result-' + last6 + '-' + part; }
+function saveResult(part, c, t) {
+  LAST[part] = { c: c, t: t };
+  const key = resultKey(part, SCN.last6);
+  memResults[key] = c + '/' + t;
+  try { window.localStorage.setItem(key, c + '/' + t); } catch (e) { /* storage blocked */ }
+}
+function loadResults() {
+  LAST = {};
+  MODEL.parts.forEach(function(p) {
+    const key = resultKey(p.id, SCN.last6);
+    let v = memResults[key] || null;
+    try { v = window.localStorage.getItem(key) || v; } catch (e) { /* storage blocked */ }
+    const m = v && /^(\d+)\/(\d+)$/.exec(v);
+    if (m) LAST[p.id] = { c: parseInt(m[1], 10), t: parseInt(m[2], 10) };
+  });
+}
+function earned(p) { const r = LAST[p.id]; return r && r.t > 0 ? p.pts * r.c / r.t : 0; }
+function computeGrade() { return Math.round(MODEL.parts.reduce(function(s, p) { return s + earned(p); }, 0) * 10) / 10; }
+function pts1(x) { x = Math.round(x * 10) / 10; return Number.isInteger(x) ? String(x) : x.toFixed(1); }
+function unchecked() { return MODEL.parts.filter(function(p) { return !LAST[p.id]; }).length; }
+
+function renderOverall() {
+  const g = computeGrade();
+  const nu = unchecked();
+  let h = '<div class="grade-line"><strong>Final grade:</strong> <span class="grade-num">' + pts1(g) + ' / 100</span></div><ul class="grade-detail">';
+  MODEL.parts.forEach(function(p) {
+    const r = LAST[p.id];
+    h += '<li><strong>' + p.short + ':</strong> ' + (r ? pts1(earned(p)) + ' of ' + p.pts + ' points (' + r.c + ' of ' + r.t + ' correct)' : 'not checked yet (0 of ' + p.pts + ' points)') + '</li>';
+  });
+  h += '</ul><p class="grade-note">' + (nu ? nu + ' part' + (nu > 1 ? 's have' : ' has') + ' not been checked yet and count as 0 points. ' : '') + 'Each part’s points come from your most recent check of that part.</p>';
+  document.getElementById('overallScore').innerHTML = h;
+}
+
+function refreshPrintGrade() {
+  if (!MODEL) return;
+  const name = document.getElementById('studentName').value.trim();
+  const id = document.getElementById('studentId').value.trim();
+  const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  document.getElementById('pgWho').textContent = 'Name: ' + (name || '____________________') + '   Student ID: ' + (id || '____________') + '   Problem set: ' + SCN.last6 + '   Date: ' + today;
+  document.getElementById('pgFinal').textContent = 'Final grade: ' + pts1(computeGrade()) + ' / 100';
+  let t = '<table><caption class="sr-only">Points earned by part</caption><thead><tr><th scope="col">Part</th><th scope="col">Points earned</th><th scope="col">Points possible</th></tr></thead><tbody>';
+  MODEL.parts.forEach(function(p) {
+    t += '<tr><th scope="row" style="font-weight:normal">' + p.short + '</th><td class="n">' + pts1(earned(p)) + '</td><td class="n">' + p.pts + '</td></tr>';
+  });
+  document.getElementById('pgTable').innerHTML = t + '</tbody></table>';
+  const nu = unchecked();
+  document.getElementById('pgNote').textContent = (nu ? nu + ' part' + (nu > 1 ? 's were' : ' was') + ' not checked and earn' + (nu > 1 ? '' : 's') + ' 0 points. ' : '') + 'Grade is based on the most recent Check My Work result for each part.';
+}
+
+/* ---------------------------------------------------------------------
+   ATTEMPT LIMIT (saved per Student ID in this browser)
+--------------------------------------------------------------------- */
+const memAttempts = {};
+function attemptKey(part, last6) { return 'ch1hw-' + EX_CODE + '-attempts-' + last6 + '-' + part; }
+function getAttempts(part, last6) {
+  const key = attemptKey(part, last6 || SCN.last6);
+  let stored = 0;
+  try { stored = parseInt(window.localStorage.getItem(key) || '0', 10) || 0; } catch (e) { /* storage blocked */ }
+  return Math.max(stored, memAttempts[key] || 0);
+}
+function setAttempts(part, n) {
+  const key = attemptKey(part, SCN.last6);
+  memAttempts[key] = n;
+  try { window.localStorage.setItem(key, String(n)); } catch (e) { /* storage blocked */ }
+}
+function lockPart(part, locked) {
+  document.getElementById('part-' + part).querySelectorAll('input, select').forEach(function(el) { el.disabled = locked; });
+}
+function updateAttemptsUI(part) {
+  const used = getAttempts(part);
+  const btn = document.getElementById('btn-' + part);
+  const lab = document.getElementById('attempts-' + part);
+  if (used >= MAX_ATTEMPTS) {
+    btn.disabled = true;
+    lab.className = 'attempts out';
+    lab.textContent = 'No attempts remaining (' + MAX_ATTEMPTS + ' of ' + MAX_ATTEMPTS + ' used). This part is locked.';
+    lockPart(part, true);
+  } else {
+    btn.disabled = false;
+    lab.className = 'attempts';
+    lab.textContent = 'Attempts used: ' + used + ' of ' + MAX_ATTEMPTS;
+    lockPart(part, false);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   RENDERING
+--------------------------------------------------------------------- */
+let SCN = null;
+let MODEL = null;
+const DEFAULT_OVERALL = 'Check every part above to see your combined score.';
+
+function announce(msg) {
+  const el = document.getElementById('announce');
+  el.textContent = '';
+  window.setTimeout(function() { el.textContent = msg; }, 50);
+}
+
+function generateScenario(announceIt) {
+  SCN = buildScenario(document.getElementById('studentId').value.trim());
+  MODEL = buildModel(SCN);
+  renderAll();
+  MODEL.parts.forEach(function(p) { updateAttemptsUI(p.id); });
+  loadResults();
+  renderOverall();
+  if (announceIt) announce('Scenario generated for the Student ID ending in ' + SCN.last6 + '. All answer fields are empty.');
+}
+
+function renderAll() {
+  let html = '';
+  html += '<section aria-labelledby="bg-h"><h2 class="problem-title" id="bg-h">' + (MODEL.bgTitle || 'Background') + '</h2><div class="background-box">' + MODEL.background + '</div></section>';
+  MODEL.sections.forEach(function(sec) {
+    html += '<section aria-labelledby="sec-h-' + sec.id + '">';
+    html += '<h2 class="problem-title" id="sec-h-' + sec.id + '" tabindex="-1">' + sec.title + '</h2>';
+    html += '<div class="background-box">' + sec.intro + '</div>';
+    sec.parts.forEach(function(p) {
+      html += '<section aria-labelledby="part-h-' + p.id + '">';
+      html += '<h3 id="part-h-' + p.id + '">' + p.heading + '</h3>';
+      html += '<p class="part-instructions">' + p.instructions + '</p>';
+      html += '<div id="part-' + p.id + '">' + (p.kind === 'entries' ? renderEntries(p) : p.kind === 'sheet' ? renderSheet(p) : renderGrid(p)) + '</div>';
+      html += '<div class="check-row"><button type="button" id="btn-' + p.id + '" data-part="' + p.id + '" aria-describedby="attempts-' + p.id + '">' + p.btn + '</button>' +
+              '<div class="check-status"><span class="part-score" id="score-' + p.id + '" role="status"></span><span class="attempts" id="attempts-' + p.id + '"></span></div></div>';
+      html += '</section>';
+    });
+    html += '</section>';
+  });
+  document.getElementById('problems').innerHTML = html;
+  sizeScrollers();
+  document.querySelectorAll('#problems button[data-part]').forEach(function(b) {
+    b.addEventListener('click', function() { checkPart(b.getAttribute('data-part')); });
+  });
+}
+
+/* ---- answer grids (rows of items by columns, or a single Amount column) ---- */
+function attrText(s) { return String(s).replace(/<[^>]+>/g, '').replace(/&rsquo;/g, '\u2019').replace(/&mdash;/g, '\u2014').replace(/"/g, ''); }
+
+function gridHasSelect(p) { return p.rows.some(function(r) { return r.ans.some(function(a) { return typeof a === 'string'; }); }); }
+function cellId(p, i, j) { return 'g-' + p.id + '-' + i + '-' + j; }
+
+function renderGrid(p) {
+  const multi = p.cols.length > 1;
+  let head = '<tr><th scope="col">' + p.corner + '</th>' + p.cols.map(function(c) { return '<th scope="col">' + c + '</th>'; }).join('') + '</tr>';
+  let body = '';
+  p.rows.forEach(function(r, i) {
+    body += '<tr><th scope="row">' + r.label + '</th>';
+    r.ans.forEach(function(a, j) {
+      if (a === null) { body += '<td><span aria-hidden="true">\u2014</span><span class="sr-only">Not applicable</span></td>'; return; }
+      const label = attrText(r.label) + (multi ? ', ' + p.cols[j] : '');
+      if (typeof a === 'string') {
+        body += '<td data-label="' + attrText(p.cols[j]) + '"><select id="' + cellId(p, i, j) + '" aria-label="' + label + '" aria-describedby="m-' + cellId(p, i, j) + '" autocomplete="off"><option value="">Select\u2026</option>' +
+                ((p.colOptions && p.colOptions[j]) || r.options || p.options).map(function(o) { return '<option value="' + o.v + '">' + o.t + '</option>'; }).join('') + '</select>' +
+                '<span class="cell-mark" id="m-' + cellId(p, i, j) + '"></span></td>';
+        return;
+      }
+      body += '<td data-label="' + attrText(p.cols[j]) + '"><input type="text" class="amt" inputmode="decimal" autocomplete="off" id="' + cellId(p, i, j) + '" aria-label="' + label + '" aria-describedby="m-' + cellId(p, i, j) + '">' +
+              '<span class="cell-mark" id="m-' + cellId(p, i, j) + '"></span></td>';
+    });
+    body += '</tr>';
+  });
+  return '<div class="entry-block" id="block-' + p.id + '"><div class="table-scroll"><table class="grid-table cols-' + p.cols.length + '"><caption class="sr-only">' + attrText(p.title) + '</caption>' +
+         '<thead>' + head + '</thead><tbody>' + body + '</tbody></table></div><div class="entry-result" id="result-' + p.id + '"></div></div>';
+}
+
+/* ---- amounts: commas are added while typing ---- */
+function parseNum(s) { s = String(s).replace(/[$,\s]/g, '').replace(/\u2212/g, '-'); return /^-?(\d+(\.\d*)?|\.\d+)$/.test(s) ? parseFloat(s) : NaN; }
+function commas(v) {
+  let s = v.replace(/\u2212/g, '-').replace(/^\s*\(/, '-').replace(/[^0-9.\-]/g, '');
+  const neg = s.charAt(0) === '-'; s = s.replace(/-/g, '');
+  const dot = s.indexOf('.'); let whole = dot < 0 ? s : s.slice(0, dot); const dec = dot < 0 ? '' : '.' + s.slice(dot + 1).replace(/\./g, '');
+  whole = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (neg ? '-' : '') + whole + dec;
+}
+document.addEventListener('input', function(e) {
+  const t = e.target; if (!t.classList || !t.classList.contains('amt')) return;
+  const before = t.value.slice(0, t.selectionStart).replace(/^\s*\(/, '-').replace(/\u2212/g, '-').replace(/[^0-9.\-]/g, '').length;
+  const out = commas(t.value); if (out === t.value) return;
+  t.value = out; let pos = 0, seen = 0;
+  while (pos < out.length && seen < before) { if (out.charAt(pos) !== ',') seen++; pos++; }
+  t.setSelectionRange(pos, pos);
+});
+
+/* ---- effect on the accounting equation ---- */
+const ACCT_TYPE = { 'Cash':'A', 'Accounts Receivable':'A', 'Supplies':'A', 'Equipment':'A', 'Prepaid Insurance':'A', 'Prepaid Rent':'A', 'Interest Receivable':'A',
+  'Accumulated Depreciation':'XA', 'Allowance for Uncollectible Accounts':'XA', 'Accounts Payable':'L', 'Notes Payable':'L', 'Interest Payable':'L', 'Salaries Payable':'L', 'Unearned Revenue':'L',
+  'Common Stock':'EQ', 'Retained Earnings':'EQ', 'Service Revenue':'REV', 'Interest Revenue':'REV', 'Dividends':'DIV',
+  'Salaries Expense':'EXP', 'Rent Expense':'EXP', 'Utilities Expense':'EXP', 'Insurance Expense':'EXP', 'Supplies Expense':'EXP', 'Depreciation Expense':'EXP', 'Interest Expense':'EXP', 'Bad Debt Expense':'EXP' };
+const FX = [['A', 'Assets'], ['L', 'Liabilities'], ['E', 'Equity'], ['NI', 'Net income'], ['CF', 'Cash flow']];
+const CF_OPTS = ['Operating inflow', 'Operating outflow', 'Investing inflow', 'Investing outflow', 'Financing inflow', 'Financing outflow', 'No cash effect'];
+function effects(ls) {
+  const t = { A: 0, L: 0, E: 0, NI: 0 }; let cash = 0, other = null;
+  ls.forEach(function(l) {
+    const type = ACCT_TYPE[l.a], d = l.side === 'debit' ? l.amt : -l.amt;   // debit positive
+    if (type === 'A' || type === 'XA') t.A += d; else if (type === 'L') t.L -= d; else t.E -= d;
+    if (type === 'REV' || type === 'EXP') t.NI -= d;
+    if (l.a === 'Cash') cash += d; else other = l.a;
+  });
+  let cf = 'No cash effect';
+  if (cash !== 0) {
+    const act = other === 'Equipment' ? 'Investing' : ['Notes Payable', 'Common Stock', 'Dividends'].indexOf(other) >= 0 ? 'Financing' : 'Operating';
+    cf = act + (cash > 0 ? ' inflow' : ' outflow');
+  }
+  return { A: t.A, L: t.L, E: t.E, NI: t.NI, CF: cf };
+}
+function renderEffects(uid, name) {
+  return '<p class="fx-title">Effects of this transaction</p><table class="fx-table"><caption class="sr-only">' + name + ': effects on the accounting equation, net income and cash flow</caption><thead><tr>' +
+    FX.map(function(f) { return '<th scope="col">' + f[1] + '</th>'; }).join('') + '</tr></thead><tbody><tr>' +
+    FX.map(function(f) {
+      const id = uid + '-fx-' + f[0];
+      const attrs = ' id="' + id + '" aria-label="' + name + ', effect on ' + f[1].toLowerCase() + '" aria-describedby="m-' + id + '" autocomplete="off"';
+      const field = f[0] === 'CF'
+        ? '<select' + attrs + '><option value="">Select\u2026</option>' + CF_OPTS.map(function(o) { return '<option>' + o + '</option>'; }).join('') + '</select>'
+        : '<input type="text" class="amt" inputmode="text"' + attrs + '>';
+      return '<td data-label="' + f[1] + '">' + field + '<span class="cell-mark" id="m-' + id + '"></span></td>';
+    }).join('') + '</tr></tbody></table><p class="fx-title">Journal entry</p>';
+}
+
+/* ---- journal entries ---- */
+function acctOptions() {
+  return ACCOUNTS.map(function(a) { return '<option value="' + a + '">' + a + '</option>'; }).join('');
+}
+function stripTags(str) { return String(str).replace(/<[^>]+>/g, '').replace(/&mdash;/g, '\u2014').replace(/&ldquo;|&rdquo;/g, '"'); }
+
+function renderEntries(p) {
+  let html = '';
+  p.blocks.forEach(function(b) {
+    const uid = p.id + '-' + b.key;
+    const nRows = b.lines.length + 1;     // one spare row so the line count does not give away the answer
+    let rows = '';
+    for (let i = 0; i < nRows; i++) {
+      const ln = p.party + ' entry (' + b.key + '), line ' + (i + 1);
+      rows += '<tr>' +
+        '<td data-label="Account"><select id="' + uid + '-acct-' + i + '" aria-label="' + ln + ', account" autocomplete="off"><option value="">Select account\u2026</option>' + acctOptions() + '</select></td>' +
+        '<td data-label="Debit"><input type="text" class="amt" inputmode="decimal" id="' + uid + '-dr-' + i + '" aria-label="' + ln + ', debit amount" autocomplete="off"></td>' +
+        '<td data-label="Credit"><input type="text" class="amt" inputmode="decimal" id="' + uid + '-cr-' + i + '" aria-label="' + ln + ', credit amount" autocomplete="off"></td>' +
+        '<td class="mark-cell" id="mark-' + uid + '-' + i + '"></td></tr>';
+    }
+    html += '<div class="entry-block" role="group" id="block-' + uid + '" aria-labelledby="recap-' + uid + '">' +
+      '<div class="tx-recap" id="recap-' + uid + '"><span class="letter">(' + b.key + ')</span> ' + b.tx + '</div>' +
+      renderEffects(uid, p.party + ' (' + b.key + ')') +
+      '<div class="table-scroll"><table class="je-table"><caption class="sr-only">' + p.party + ' journal entry (' + b.key + '): ' + stripTags(b.tx) + '</caption>' +
+      '<thead><tr><th scope="col" style="width:55%">Account</th><th scope="col">Debit</th><th scope="col">Credit</th><th scope="col" class="mark-th"><span class="sr-only">Status</span></th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div><div class="entry-result" id="result-' + uid + '"></div></div>';
+  });
+  return html;
+}
+
+function setEntryMark(uid, i, bad) {
+  const m = document.getElementById('mark-' + uid + '-' + i);
+  m.innerHTML = bad ? '<span aria-hidden="true">\u2717</span> <span class="mark-text">Incorrect line</span>' : '';
+  m.parentElement.querySelectorAll('select, input').forEach(function(el) {
+    if (bad) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  });
+}
+
+function checkEntry(uid, b) {
+  const expected = b.lines.slice();
+  const nRows = expected.length + 1;
+  const remaining = expected.slice();
+  let correct = 0, badRows = 0;
+  for (let i = 0; i < nRows; i++) {
+    const acct = document.getElementById(uid + '-acct-' + i).value;
+    const drRaw = document.getElementById(uid + '-dr-' + i).value;
+    const crRaw = document.getElementById(uid + '-cr-' + i).value;
+    const dr = parseNum(drRaw), cr = parseNum(crRaw);
+    const hasDr = !isNaN(dr) && dr > 0, hasCr = !isNaN(cr) && cr > 0;
+    setEntryMark(uid, i, false);
+    if (acct === '' && drRaw === '' && crRaw === '') continue;
+    let ok = false;
+    if (acct && hasDr !== hasCr) {
+      const side = hasDr ? 'debit' : 'credit';
+      const amt = hasDr ? dr : cr;
+      const idx = remaining.findIndex(function(exp) { return exp.a === acct && exp.side === side && Math.abs(exp.amt - amt) <= TOL; });
+      if (idx >= 0) { ok = true; correct++; remaining.splice(idx, 1); }
+    }
+    if (!ok) { badRows++; setEntryMark(uid, i, true); }
+  }
+  const n = expected.length;
+  const fx = checkEffects(uid, b);
+  const block = document.getElementById('block-' + uid);
+  const resultEl = document.getElementById('result-' + uid);
+  if (correct === n && badRows === 0 && fx === 5) {
+    block.className = 'entry-block entry-correct';
+    resultEl.className = 'entry-result ok';
+    resultEl.innerHTML = '<span aria-hidden="true">\u2713</span> All effects and entry lines correct.';
+  } else {
+    block.className = 'entry-block entry-incorrect';
+    resultEl.className = 'entry-result no';
+    let msg = fx + ' of 5 effects and ' + correct + ' of ' + n + ' entry lines correct.';
+    if (badRows) msg += ' Fix the line' + (badRows > 1 ? 's' : '') + ' marked \u201CIncorrect line\u201D.';
+    const missing = n - correct - badRows;
+    if (missing > 0) msg += ' ' + missing + ' more line' + (missing > 1 ? 's are' : ' is') + ' needed.';
+    resultEl.innerHTML = '<span aria-hidden="true">\u2717</span> ' + msg;
+  }
+  return { correct: correct + fx, total: n + 5 };
+}
+
+// A blank counts as 0, but only once something has been entered in that transaction or part,
+// so checking an untouched problem earns nothing.
+function hasEntry(blockId) {
+  return Array.prototype.some.call(document.getElementById(blockId).querySelectorAll('input, select'), function(el) { return el.value.trim() !== ''; });
+}
+
+function checkEffects(uid, b) {
+  const want = effects(b.lines); let c = 0;
+  FX.forEach(function(f) {
+    const id = uid + '-fx-' + f[0], v = document.getElementById(id).value;
+    const ok = f[0] === 'CF' ? v === want.CF : (v.trim() === '' ? want[f[0]] === 0 && hasEntry('block-' + uid) : Math.abs(parseNum(v) - want[f[0]]) <= TOL);
+    if (ok) { c++; setMark(id, ''); } else setMark(id, v === '' ? 'blank' : 'bad');
+  });
+  return c;
+}
+
+function gradeEntries(p) {
+  let c = 0, t = 0;
+  p.blocks.forEach(function(b) { const r = checkEntry(p.id + '-' + b.key, b); c += r.correct; t += r.total; });
+  return { correct: c, total: t, unit: 'items' };
+}
+
+function setMark(id, state) {          // state: '' | 'bad' | 'blank'
+  const m = document.getElementById('m-' + id), el = document.getElementById(id);
+  if (state) {
+    m.innerHTML = '<span aria-hidden="true">\u2717</span> ' + (state === 'blank' ? 'Not answered' : 'Incorrect');
+    el.setAttribute('aria-invalid', 'true');
+  } else {
+    m.innerHTML = '';
+    el.removeAttribute('aria-invalid');
+  }
+}
+
+/* ---- full balance sheet: account dropdown and amount on every line ---- */
+function renderSheet(p) {
+  const options = p.options.map(function(o) { return '<option>' + o + '</option>'; }).join('');
+  const amtCell = function(id, label) { return '<td data-label="Amount"><input type="text" class="amt" inputmode="decimal" autocomplete="off" id="' + id + '" aria-label="' + label + '" aria-describedby="m-' + id + '"><span class="cell-mark" id="m-' + id + '"></span></td>'; };
+  const tables = p.groups.map(function(g, gi) {
+    let body = g.lines.map(function(l, i) {
+      const id = p.id + '-' + gi + '-' + i, name = attrText(g.title) + ', line ' + (i + 1);
+      return '<tr><td data-label="Account"><select id="' + id + '-a" aria-label="' + name + ', account" aria-describedby="m-' + id + '-a" autocomplete="off"><option value="">Select account\u2026</option>' + options + '</select><span class="cell-mark" id="m-' + id + '-a"></span></td>' +
+        amtCell(id + '-v', name + ', amount') + '</tr>';
+    }).join('');
+    body += g.totals.map(function(t, i) {
+      return '<tr><th scope="row">' + t[0] + '</th>' + amtCell(p.id + '-' + gi + '-t' + i, attrText(t[0])) + '</tr>';
+    }).join('');
+    return '<h4 class="sheet-head">' + g.title + '</h4><div class="table-scroll"><table class="grid-table cols-2 sheet-table"><caption class="sr-only">' + attrText(g.title) + '</caption>' +
+      '<thead><tr><th scope="col">Account</th><th scope="col">Amount</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+  }).join('');
+  return '<div class="entry-block sheet-block" id="block-' + p.id + '">' + tables + '<div class="entry-result" id="result-' + p.id + '"></div></div>';
+}
+function gradeSheet(p) {
+  let correct = 0, total = 0;
+  const amount = function(id, want, contra) {
+    const raw = document.getElementById(id).value; let v = parseNum(raw);
+    if (contra) v = Math.abs(v);
+    if (want !== null && !isNaN(v) && Math.abs(v - want) <= TOL) { correct++; setMark(id, ''); }
+    else setMark(id, raw === '' ? 'blank' : 'bad');
+  };
+  p.groups.forEach(function(g, gi) {
+    const left = g.lines.slice();
+    g.lines.forEach(function(l, i) {
+      const id = p.id + '-' + gi + '-' + i, acct = document.getElementById(id + '-a').value;
+      const k = left.findIndex(function(x) { return x[0] === acct; });
+      const hit = k >= 0 ? left.splice(k, 1)[0] : null;
+      total += 2;
+      if (hit) { correct++; setMark(id + '-a', ''); } else setMark(id + '-a', acct === '' ? 'blank' : 'bad');
+      amount(id + '-v', hit ? hit[1] : null, !!hit && hit[0] === 'Accumulated depreciation');
+    });
+    g.totals.forEach(function(t, i) { total++; amount(p.id + '-' + gi + '-t' + i, t[1], false); });
+  });
+  const block = document.getElementById('block-' + p.id), res = document.getElementById('result-' + p.id), ok = correct === total;
+  block.className = 'entry-block sheet-block ' + (ok ? 'entry-correct' : 'entry-incorrect'); res.className = 'entry-result ' + (ok ? 'ok' : 'no');
+  res.innerHTML = ok ? '<span aria-hidden="true">\u2713</span> Balance sheet complete: all ' + total + ' items correct.'
+    : '<span aria-hidden="true">\u2717</span> ' + correct + ' of ' + total + ' items correct. An amount counts only when the account on its line is correct.';
+  return { correct: correct, total: total, unit: 'items' };
+}
+
+function gradeGrid(p) {
+  let correct = 0, total = 0;
+  p.rows.forEach(function(r, i) {
+    r.ans.forEach(function(a, j) {
+      if (a === null) return;
+      total++;
+      const id = cellId(p, i, j);
+      const raw = document.getElementById(id).value;
+      if (typeof a === 'string') {
+        if (raw === '') { setMark(id, 'blank'); return; }
+        if (raw === a) { correct++; setMark(id, ''); } else { setMark(id, 'bad'); }
+        return;
+      }
+      if (raw.trim() === '' && a === 0 && hasEntry('block-' + p.id)) { correct++; setMark(id, ''); return; }
+      const v = parseNum(raw);
+      if (raw === '' || isNaN(v)) { setMark(id, 'blank'); return; }
+      if (Math.abs(v - a) <= (r.tol != null ? r.tol : TOL) + 1e-9) { correct++; setMark(id, ''); }
+      else { setMark(id, 'bad'); }
+    });
+  });
+  const block = document.getElementById('block-' + p.id), res = document.getElementById('result-' + p.id);
+  if (correct === total) {
+    block.className = 'entry-block entry-correct'; res.className = 'entry-result ok';
+    res.innerHTML = '<span aria-hidden="true">\u2713</span> All ' + total + ' ' + (gridHasSelect(p) ? 'answers' : 'amounts') + ' correct.';
+  } else {
+    block.className = 'entry-block entry-incorrect'; res.className = 'entry-result no';
+    res.innerHTML = '<span aria-hidden="true">\u2717</span> ' + correct + ' of ' + total + ' ' + (gridHasSelect(p) ? 'answers' : 'amounts') + ' correct. Fix the ' + (gridHasSelect(p) ? 'answers' : 'amounts') + ' marked &ldquo;Incorrect&rdquo; or &ldquo;Not answered&rdquo;.';
+  }
+  return { correct: correct, total: total, unit: gridHasSelect(p) ? 'answers' : 'amounts' };
+}
+
+/* ---------------------------------------------------------------------
+   CHECKING
+--------------------------------------------------------------------- */
+function partHasInput(part) {
+  let any = false;
+  document.getElementById('part-' + part).querySelectorAll('input, select').forEach(function(el) { if (el.value !== '') any = true; });
+  return any;
+}
+
+function checkPart(partId) {
+  if (!MODEL) { return; }
+  const p = MODEL.parts.find(function(x) { return x.id === partId; });
+  if (getAttempts(partId) >= MAX_ATTEMPTS) { updateAttemptsUI(partId); return; }
+  const scoreEl = document.getElementById('score-' + partId);
+  if (!partHasInput(partId)) {
+    scoreEl.textContent = 'Enter your answers first. This did not use an attempt.';
+    return;
+  }
+  const attempt = getAttempts(partId) + 1;
+  setAttempts(partId, attempt);
+  const r = (p.kind === 'entries') ? gradeEntries(p) : p.kind === 'sheet' ? gradeSheet(p) : gradeGrid(p);
+  saveResult(partId, r.correct, r.total);
+  scoreEl.textContent = r.correct + ' of ' + r.total + ' ' + r.unit + ' correct (attempt ' + attempt + ' of ' + MAX_ATTEMPTS + ')';
+  updateAttemptsUI(partId);
+  updateOverall();
+}
+
+function updateOverall() { renderOverall(); }
+
+/* Editing an amount or a journal entry line clears its Incorrect mark until the next check */
+function clearMark(e) {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  if ((t.tagName === 'INPUT' || t.tagName === 'SELECT') && t.id && t.id.indexOf('g-') === 0) {          // answer grids
+    const m = document.getElementById('m-' + t.id);
+    if (m && m.innerHTML !== '') setMark(t.id, '');
+    return;
+  }
+  if (t.id && t.id.indexOf('-fx-') > 0) { setMark(t.id, ''); return; }        // equation effects
+  const tr = t.closest('tr');                                               // journal entry rows
+  if (!tr) return;
+  const mc = tr.querySelector('.mark-cell');
+  if (mc && mc.innerHTML !== '') {
+    mc.innerHTML = '';
+    tr.querySelectorAll('select, input').forEach(function(el) { el.removeAttribute('aria-invalid'); });
+  }
+}
+document.addEventListener('input', clearMark);
+document.addEventListener('change', clearMark);
+
+/* ---------------------------------------------------------------------
+   INIT
+--------------------------------------------------------------------- */
+document.getElementById('noteCalc').innerHTML = NOTE_CALC;
+document.getElementById('btnPrint').addEventListener('click', function() { refreshPrintGrade(); window.print(); });
+window.addEventListener('beforeprint', refreshPrintGrade);
+/* unused journal entry lines are left off the printout */
+window.addEventListener('beforeprint', function() {
+  document.querySelectorAll('table.je-table tbody tr').forEach(function(tr) {
+    tr.classList.toggle('blank-row', Array.prototype.every.call(tr.querySelectorAll('select, input'), function(el) { return el.value === ''; }));
+  });
+});
+document.getElementById('startForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const nameEl = document.getElementById('studentName'), idEl = document.getElementById('studentId');
+  const name = nameEl.value.trim().replace(/\s+/g, ' '), id = idEl.value.trim();
+  const bad = [];
+  function mark(el, errId, ok, msg) {
+    document.getElementById(errId).textContent = ok ? '' : 'Error: ' + msg;
+    if (ok) el.removeAttribute('aria-invalid'); else { el.setAttribute('aria-invalid', 'true'); bad.push(el); }
+  }
+  mark(nameEl, 'nameErr', name.length >= 2, 'enter your full name.');
+  mark(idEl, 'idErr', /^92\d{7}$/.test(id), 'enter your 9-digit student ID, starting with 92.');
+  if (bad.length) { bad[0].focus(); return; }
+  nameEl.value = name;
+  document.getElementById('start').hidden = true;
+  document.getElementById('work').hidden = false;
+  generateScenario(false);
+  const who = document.getElementById('who');
+  who.innerHTML = '';
+  who.appendChild(document.createTextNode('Working as ' + name + ', ID ' + id + '. '));
+  const out = document.createElement('button'); out.type = 'button'; out.textContent = 'Not you? Start over';
+  out.addEventListener('click', function() { if (window.confirm('Starting over clears what you have typed. Attempts already used still count. Continue?')) window.location.reload(); });
+  who.appendChild(out);
+  window.scrollTo(0, 0); who.focus();
+});
+
+/* problem menu: move keyboard focus to the chosen heading and mark the current problem */
+document.querySelectorAll('.jump a').forEach(function(a) {
+  a.addEventListener('click', function(e) {
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView(); target.focus({ preventScroll: true });
+    setCurrent(a);
+  });
+});
+function setCurrent(a) {
+  document.querySelectorAll('.jump a').forEach(function(x) { x.removeAttribute('aria-current'); });
+  if (a) a.setAttribute('aria-current', 'location');
+}
+window.addEventListener('scroll', function() {
+  let cur = null;
+  document.querySelectorAll('.jump a').forEach(function(a) {
+    const t = document.getElementById(a.getAttribute('href').slice(1));
+    if (t && t.getBoundingClientRect().top < 160) cur = a;
+  });
+  setCurrent(cur);
+}, { passive: true });
+
+/* Tables that are wider than the screen scroll sideways; make them keyboard-focusable only when they actually overflow */
+function sizeScrollers() {
+  let n = 0;
+  document.querySelectorAll('.table-scroll').forEach(function(w) {
+    const cap = w.querySelector('caption');
+    if (w.querySelector('input, select, textarea, button, a[href]')) { return; }
+    if (w.scrollWidth > w.clientWidth + 1) {
+      if (cap && !cap.id) { cap.id = 'tcap-' + (++n); }
+      w.setAttribute('tabindex', '0'); w.setAttribute('role', 'group');
+      if (cap) { w.setAttribute('aria-labelledby', cap.id); }
+    } else { w.removeAttribute('tabindex'); w.removeAttribute('role'); w.removeAttribute('aria-labelledby'); }
+  });
+}
+let scrollTimer;
+window.addEventListener('resize', function() { clearTimeout(scrollTimer); scrollTimer = setTimeout(sizeScrollers, 150); });
+if (document.fonts && document.fonts.ready) { document.fonts.ready.then(sizeScrollers); }
 </script>
+
 </body>
 </html>
